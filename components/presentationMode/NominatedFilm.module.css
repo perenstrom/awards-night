@@ -18,7 +18,6 @@
     "poster bets";
 
   color: var(--color-text-primary);
-  font-family: "Inter", sans-serif;
 }
 
 .poster {
@@ -41,7 +40,7 @@
 
 .nominee {
   grid-area: nominee;
-  font-family: "Charis SIL", serif;
+  font-family: var(--next-font-nominee-serif), serif;
   font-style: italic;
   font-size: 1.3em;
   line-height: 1.2;
@@ -64,7 +63,6 @@
   align-items: center;
   justify-content: center;
 
-  font-family: "Inter", sans-serif;
   font-weight: 500;
   font-size: 1.6em;
 }

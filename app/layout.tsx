@@ -1,7 +1,7 @@
 import './global.css';
 import { Metadata } from 'next';
 import { Auth0Provider } from '@auth0/nextjs-auth0';
-import { Inter, Roboto, Charis_SIL, Bebas_Neue, Cormorant_Garamond } from 'next/font/google';
+import localFont from 'next/font/local';
 import { auth0 } from 'lib/auth0';
 
 const title = 'Awards Night – Social prediction for the Academy Awards';
@@ -9,33 +9,33 @@ export const metadata: Metadata = {
   title: process.env.NODE_ENV !== 'production' ? `DEV: ${title}` : title
 };
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '500', '700'],
-  display: 'swap'
+const inter = localFont({
+  src: [
+    { path: './fonts/Inter.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/Inter.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/Inter.woff2', weight: '700', style: 'normal' }
+  ],
+  variable: '--next-font-inter'
 });
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-  display: 'swap'
+const nomineeSerif = localFont({
+  src: './fonts/NomineeSerif-Italic.woff2',
+  weight: '400',
+  style: 'italic',
+  variable: '--next-font-nominee-serif',
+  adjustFontFallback: 'Times New Roman'
 });
-const charis_SIL = Charis_SIL({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap'
+const bebasNeue = localFont({
+  src: './fonts/BebasNeue-Regular.woff2',
+  weight: '400',
+  style: 'normal',
+  variable: '--next-font-bebas-neue'
 });
-const bebasNeue = Bebas_Neue({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-bebas-neue',
-  display: 'swap'
-});
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant-garamond',
-  display: 'swap'
+const cormorantGaramond = localFont({
+  src: './fonts/CormorantGaramond-Italic.woff2',
+  weight: '400',
+  style: 'italic',
+  variable: '--next-font-cormorant-garamond',
+  adjustFontFallback: 'Times New Roman'
 });
 
 export default async function RootLayout({
@@ -48,7 +48,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.className} ${roboto.className} ${charis_SIL.className} ${bebasNeue.variable} ${cormorantGaramond.variable}`}
+      className={`dark ${inter.variable} ${nomineeSerif.variable} ${bebasNeue.variable} ${cormorantGaramond.variable}`}
     >
       <head>
         <meta
