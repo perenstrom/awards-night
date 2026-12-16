@@ -1,8 +1,8 @@
 import { revalidateTag } from 'next/cache';
 import type { Mock } from 'vitest';
-import { auth0 } from 'lib/auth0';
 import { isAdminKey, playerIdKey } from 'lib/authorization';
 import prisma from 'lib/prisma';
+import { form, logInAs } from 'utils/testHelpers';
 import * as actions from './actions';
 
 vi.mock('lib/auth0', () => ({ auth0: { getSession: vi.fn() } }));
@@ -42,18 +42,6 @@ const databaseCalls = () =>
   Object.values(prisma)
     .flatMap((model) => Object.values<Mock>(model))
     .flatMap((method) => method.mock.calls);
-
-const logInAs = (claims: Record<string, unknown> | null) => {
-  vi.mocked(auth0.getSession).mockResolvedValue(
-    claims && ({ user: { sub: 'auth0|1', ...claims } } as never)
-  );
-};
-
-const form = (fields: Record<string, string>) => {
-  const formData = new FormData();
-  Object.entries(fields).forEach(([key, value]) => formData.set(key, value));
-  return formData;
-};
 
 const callsWithValidInput: Record<
   keyof typeof actions,
