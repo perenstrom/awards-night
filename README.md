@@ -29,5 +29,3 @@ npm run dev:test
 The settings come from `.env.test`, which takes priority over both `.env.local` and variables exported in your shell. It holds only dummy values, so logging in and searching for films don't work.
 
 All clones and worktrees on a machine share the same test database. `npm run dev` and `npm run dev:test` share Next's data cache; run `npm run cache:clear` before going back to `npm run dev`.
-
-If every page fails with `next/font/google queries have exactly one entry`, Google Fonts returned a URL format Next can't read. Restart the app.
