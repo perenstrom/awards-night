@@ -11,6 +11,7 @@ interface Props {
   poster: string;
   nominee: string;
   activeBet?: boolean;
+  pressed: boolean;
   disabled?: boolean;
 }
 
@@ -27,6 +28,7 @@ export const BetItemComponent: React.FC<Props> = ({
   nominee,
   decided,
   activeBet = false,
+  pressed,
   disabled = false
 }) => {
   return (
@@ -36,6 +38,7 @@ export const BetItemComponent: React.FC<Props> = ({
       name="nominationId"
       value={nominationId}
       disabled={disabled}
+      aria-pressed={pressed}
     >
       <li
         className={clsx(
