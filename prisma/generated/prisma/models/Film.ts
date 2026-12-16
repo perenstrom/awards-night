@@ -151,7 +151,7 @@ export type FilmGroupByOutputType = {
   _max: FilmMaxAggregateOutputType | null
 }
 
-type GetFilmGroupByPayload<T extends FilmGroupByArgs> = Prisma.PrismaPromise<
+export type GetFilmGroupByPayload<T extends FilmGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<FilmGroupByOutputType, T['by']> &
       {
@@ -1064,6 +1064,11 @@ export type FilmFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Skip the first `n` Films.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Films.
+   */
   distinct?: Prisma.FilmScalarFieldEnum | Prisma.FilmScalarFieldEnum[]
 }
 

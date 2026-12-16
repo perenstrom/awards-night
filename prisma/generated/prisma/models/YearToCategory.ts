@@ -171,7 +171,7 @@ export type YearToCategoryGroupByOutputType = {
   _max: YearToCategoryMaxAggregateOutputType | null
 }
 
-type GetYearToCategoryGroupByPayload<T extends YearToCategoryGroupByArgs> = Prisma.PrismaPromise<
+export type GetYearToCategoryGroupByPayload<T extends YearToCategoryGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<YearToCategoryGroupByOutputType, T['by']> &
       {
@@ -1170,6 +1170,11 @@ export type YearToCategoryFindManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Skip the first `n` YearToCategories.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of YearToCategories.
+   */
   distinct?: Prisma.YearToCategoryScalarFieldEnum | Prisma.YearToCategoryScalarFieldEnum[]
 }
 
