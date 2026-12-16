@@ -58,12 +58,22 @@ const config = [
       'react/prop-types': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'error',
+      '@typescript-eslint/no-misused-promises': [
+        'error',
+        { checksVoidReturn: false }
+      ],
       '@next/next/no-img-element': 'off',
       '@next/next/no-html-link-for-pages': 'off'
     }
   },
   {
-    ignores: ['.next/**', 'node_modules/**', 'out/**', 'dist/**']
+    ignores: [
+      '.next/**',
+      'node_modules/**',
+      'out/**',
+      'dist/**',
+      'next-env.d.ts'
+    ]
   }
 ];
 

@@ -4,6 +4,10 @@
 - Merging to `develop` deploys staging.
 - Merging `develop` to `master` deploys production.
 
+## Verifying changes
+
+Run `npm run verify` before calling work finished, and fix whatever it reports. It runs typecheck, lint and tests in that order, stops at the first failure, and needs no database.
+
 ## Agent skills
 
 ### Issue tracker
