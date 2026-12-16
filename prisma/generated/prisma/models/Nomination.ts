@@ -210,7 +210,7 @@ export type NominationGroupByOutputType = {
   _max: NominationMaxAggregateOutputType | null
 }
 
-type GetNominationGroupByPayload<T extends NominationGroupByArgs> = Prisma.PrismaPromise<
+export type GetNominationGroupByPayload<T extends NominationGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<NominationGroupByOutputType, T['by']> &
       {
@@ -1628,6 +1628,11 @@ export type NominationFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` Nominations.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Nominations.
+   */
   distinct?: Prisma.NominationScalarFieldEnum | Prisma.NominationScalarFieldEnum[]
 }
 

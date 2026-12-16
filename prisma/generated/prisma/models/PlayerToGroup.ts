@@ -175,7 +175,7 @@ export type PlayerToGroupGroupByOutputType = {
   _max: PlayerToGroupMaxAggregateOutputType | null
 }
 
-type GetPlayerToGroupGroupByPayload<T extends PlayerToGroupGroupByArgs> = Prisma.PrismaPromise<
+export type GetPlayerToGroupGroupByPayload<T extends PlayerToGroupGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<PlayerToGroupGroupByOutputType, T['by']> &
       {
@@ -1176,6 +1176,11 @@ export type PlayerToGroupFindManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Skip the first `n` PlayerToGroups.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of PlayerToGroups.
+   */
   distinct?: Prisma.PlayerToGroupScalarFieldEnum | Prisma.PlayerToGroupScalarFieldEnum[]
 }
 
