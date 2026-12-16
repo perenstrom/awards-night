@@ -17,6 +17,22 @@ npm run test:database
 
 They run every `*.database.test.ts` file against the test database, and replace its data before each test. Run `npm run db:test:reseed` before using the app against it again. To run one file, add its path: `npm run test:database -- app/me/bets`.
 
+When a change affects pages, forms, login or redirects, also run the browser tests. Install the browser once, and again after a Playwright upgrade:
+
+```bash
+npx playwright install chromium
+```
+
+With Docker running and `npm run dev` and `npm run dev:test` stopped:
+
+```bash
+npm run test:browser
+```
+
+This resets and seeds the test database, builds the app, runs it on port 3400 with a fake TMDB on port 3401, runs every `browser-tests/*.browser.test.ts` file, and stops both servers. To run one file, add its name: `npm run test:browser -- bets`. A failed test leaves a screenshot and a trace in `test-results/`; open the trace with `npx playwright show-trace <path to trace.zip>`. In a pull request, download them from the workflow run as `browser-test-results`.
+
+The tests share one database and can run in any order, so give each test data that no other test changes.
+
 ## Checking a change in the browser
 
 1. Start the app against the seeded test database by following "Running locally with a test database" in `README.md`. Leave `npm run dev:test` running in the background. The same section covers resetting the data.
