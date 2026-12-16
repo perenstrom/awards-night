@@ -1,0 +1,13 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: awards_night
+    ports:
+      - '127.0.0.1:54338:5432'
+    healthcheck:
+      test: pg_isready --host 127.0.0.1 --username postgres --dbname awards_night
+      interval: 1s
+      retries: 60
