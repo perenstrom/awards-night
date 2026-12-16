@@ -10,7 +10,11 @@ export function assertLocalDatabase(
 
   const url = URL.parse(connectionString);
 
-  if (!url || !['postgres:', 'postgresql:'].includes(url.protocol)) {
+  if (
+    !url ||
+    /\s/.test(connectionString) ||
+    !['postgres:', 'postgresql:'].includes(url.protocol)
+  ) {
     throw new Error('DB_CONNECTION_STRING is not a valid PostgreSQL URL.');
   }
 

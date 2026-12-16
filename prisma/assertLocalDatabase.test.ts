@@ -29,6 +29,7 @@ describe('assertLocalDatabase', () => {
     ['no host', 'postgresql:///app'],
     ['another protocol', 'https://user:secret@localhost/app'],
     ['text that is not a URL', 'localhost secret'],
+    ['leading whitespace', ' postgresql://user:secret@localhost/app'],
     ['an empty string', ''],
     ['a missing value', undefined]
   ])('rejects %s', (_name, connectionString) => {
