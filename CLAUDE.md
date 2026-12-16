@@ -8,6 +8,28 @@
 
 Run `npm run verify` before calling work finished, and fix whatever it reports. It runs typecheck, lint and tests in that order, stops at the first failure, and needs no database.
 
+## Checking a change in the browser
+
+1. Start the app against the seeded test database by following "Running locally with a test database" in `README.md`. Leave `npm run dev:test` running in the background. The same section covers resetting the data.
+2. Open http://localhost:3400/auth/logout to clear any old session. Its 500 error page is expected, since there is no real Auth0; the session is still cleared.
+3. Create a session cookie for a role, `player` (Rolf Regular) or `admin` (Astrid Admin):
+
+   ```bash
+   npm run --silent login:test player
+   ```
+
+4. Run this JavaScript on any page of the app, with the printed line in place of `<cookie>`:
+
+   ```js
+   document.cookie = '<cookie>; path=/';
+   ```
+
+5. Open the page you changed. The player can open `/me/bets/2026`, where betting is open, but is redirected from `/admin` to `/`. The admin can open both. `prisma/seedData.ts` lists the other years and players.
+
+To switch roles, repeat steps 2–4. Setting a new cookie without logging out first silently keeps the old role, because the app makes the cookie unreadable to JavaScript.
+
+A new cookie lasts one hour, and visiting any page outside `/me/` extends it. When it has expired, pages that need a login redirect to `/`; repeat steps 2–4 to log in again.
+
 ## Agent skills
 
 ### Issue tracker
