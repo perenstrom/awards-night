@@ -29,7 +29,7 @@ export const createFilm = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const imdb = formData.get('imdbId') as string;
   if (!imdb) return;
@@ -44,7 +44,7 @@ export const createFilmByTmdb = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const tmdbId = formData.get('tmdbId') as string;
   if (!tmdbId) return;
@@ -59,7 +59,7 @@ export const searchFilms = async (
   previousState: Maybe<TmdbFilmResult[]> | undefined | null,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const query = formData.get('filmQuery') as string;
   if (!query) return;
@@ -76,7 +76,7 @@ export const createNominations = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const year = formData.get('year') as string;
   const category = formData.get('category') as string;
@@ -102,7 +102,7 @@ export const setNominationsCount = async (
   previousState: number | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const nominationCount = formData.get('nominationCount') as string;
   if (!nominationCount) return 5;
@@ -111,7 +111,7 @@ export const setNominationsCount = async (
 };
 
 export const setWinner = async (formData: FormData) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawNominationId = formData.get('nominationId') as string;
   if (!rawNominationId) return;
@@ -174,7 +174,7 @@ export const setWinner = async (formData: FormData) => {
 };
 
 export const closeYear = async (formData: FormData) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawYear = formData.get('year') as string;
   if (!rawYear) return;
@@ -186,7 +186,7 @@ export const closeYear = async (formData: FormData) => {
 };
 
 export const closeBetting = async (formData: FormData) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawYear = formData.get('year') as string;
   if (!rawYear) return;
@@ -201,7 +201,7 @@ export const revalidateTag = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const tag = formData.get('tag') as string;
   if (!tag) return;
@@ -215,7 +215,7 @@ export const createGroup = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawName = formData.get('groupName') as string;
   const rawSlug = formData.get('groupSlug') as string;
@@ -253,7 +253,7 @@ export const addPlayerToGroup = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawPlayerId = formData.get('playerId') as string;
   const rawGroupId = formData.get('groupId') as string;
@@ -290,7 +290,7 @@ export const removePlayerFromGroup = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawPlayerId = formData.get('playerId') as string;
   const rawGroupId = formData.get('groupId') as string;
@@ -322,7 +322,7 @@ export const deleteGroup = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawGroupId = formData.get('groupId') as string;
 
@@ -350,7 +350,7 @@ export const createYear = async (
   previousState: StatusMessage | null | undefined,
   formData: FormData
 ) => {
-  if (!isAdmin()) return;
+  if (!(await isAdmin())) return;
 
   const rawYear = formData.get('year') as string;
   const name = formData.get('name') as string;
