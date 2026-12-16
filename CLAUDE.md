@@ -1,3 +1,9 @@
+## Git flow
+
+- Branch features off `develop` as `feature/<name>`, and target PRs at `develop`, even though the default branch on GitHub is `master`.
+- Merging to `develop` deploys staging.
+- Merging `develop` to `master` deploys production.
+
 ## Agent skills
 
 ### Issue tracker
