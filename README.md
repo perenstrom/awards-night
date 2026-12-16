@@ -12,3 +12,22 @@ Each category is displayed on its own, and updated every few seconds to check wi
 
 ## Technology
 Awards Night uses NextJS for both frontend and backend functionality. Data is stored in PostgreSQL and accessed via PrismaJS. Movie posters are fetched from The Movie DB API.
+
+## Running locally with a test database
+With Docker running, these commands start the app on http://localhost:3400 against an empty, disposable database. They need no `.env.local` and no real credentials.
+
+```bash
+npm ci
+npm run db:test:start
+npm run dev:test
+```
+
+- `npm run db:test:start` starts Postgres 17 on `127.0.0.1:54338` and applies all migrations. It is safe to run again.
+- `npm run dev:test` runs the app against it.
+- `npm run db:test:reset` deletes the database, recreates it and applies all migrations. Stop the app first, since a running app keeps old data in memory.
+
+The settings come from `.env.test`, which takes priority over both `.env.local` and variables exported in your shell. It holds only dummy values, so logging in and searching for films don't work.
+
+All clones and worktrees on a machine share the same test database. `npm run dev` and `npm run dev:test` share Next's data cache; run `npm run cache:clear` before going back to `npm run dev`.
+
+If every page fails with `next/font/google queries have exactly one entry`, Google Fonts returned a URL format Next can't read. Restart the app.
