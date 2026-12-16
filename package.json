@@ -16,6 +16,7 @@
     "lint": "eslint .",
     "tsc": "tsc --noemit",
     "verify": "npm run tsc && npm run lint && npm run test",
+    "login:test": "tsx scripts/testLogin.ts",
     "cache:clear": "rm -rf .next/cache/fetch-cache",
     "db:test:start": "dotenv -o -e .env.test -- tsx prisma/testDatabase.ts start",
     "db:test:reset": "dotenv -o -e .env.test -- tsx prisma/testDatabase.ts reset && npm run cache:clear",

@@ -27,7 +27,7 @@ npm run dev:test
 - `npm run dev:test` runs the app against it.
 - `npm run db:test:reset` deletes the database, recreates it and applies all migrations, leaving it empty. Stop the app first here too.
 
-The settings come from `.env.test`, which takes priority over both `.env.local` and variables exported in your shell. It holds only dummy values, so logging in and searching for films don't work.
+The settings come from `.env.test`, which takes priority over both `.env.local` and variables exported in your shell. It holds only dummy values, so the Auth0 login and searching for films don't work. To log in as a seeded player or admin without Auth0, see "Checking a change in the browser" in `CLAUDE.md`.
 
 The seed only runs against an empty, local database, so it never overwrites existing data. The IDs, names and Auth0 IDs in `prisma/seedData.ts` are fixed, and tests can import them.
 
