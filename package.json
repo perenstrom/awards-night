@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:database": "dotenv -o -e .env.test -- vitest run --config vitest.database.config.js",
+    "test:browser": "npm run db:test:reseed && dotenv -o -e .env.test -- playwright test",
     "lint": "eslint .",
     "tsc": "tsc --noemit",
     "verify": "npm run tsc && npm run lint && npm run test",
@@ -50,6 +51,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.1.13",
     "@types/node": "^22.10.2",
     "@types/pg": "^8.16.0",

@@ -31,7 +31,7 @@ export const NominatedFilm: React.FC<NominationsProps> = ({
       </div>
       {won && (
         <div className={styles.trophy}>
-          <img src="/images/trophy.svg" alt="" />
+          <img src="/images/trophy.svg" alt="Winner" />
         </div>
       )}
       <div className={styles.title}>
