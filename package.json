@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
+    "test:database": "dotenv -o -e .env.test -- vitest run --config vitest.database.config.js",
     "lint": "eslint .",
     "tsc": "tsc --noemit",
     "verify": "npm run tsc && npm run lint && npm run test",

@@ -8,6 +8,15 @@
 
 Run `npm run verify` before calling work finished, and fix whatever it reports. It runs typecheck, lint and tests in that order, stops at the first failure, and needs no database.
 
+When a change affects bets, winners or their queries, also run the database tests. With Docker running and `npm run dev:test` stopped:
+
+```bash
+npm run db:test:start
+npm run test:database
+```
+
+They run every `*.database.test.ts` file against the test database, and replace its data before each test. Run `npm run db:test:reseed` before using the app against it again. To run one file, add its path: `npm run test:database -- app/me/bets`.
+
 ## Checking a change in the browser
 
 1. Start the app against the seeded test database by following "Running locally with a test database" in `README.md`. Leave `npm run dev:test` running in the background. The same section covers resetting the data.
