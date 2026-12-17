@@ -1,6 +1,6 @@
 import { cache } from 'react';
-import { ExternalFilm, TmdbFilmResult } from 'types/nominations';
-import { Nullable } from 'types/utilityTypes';
+import { ExternalFilm, TmdbFilmResult } from '@/types/nominations';
+import { Nullable } from '@/types/utilityTypes';
 import { MovieDetails, MovieResult, MovieSearchResults } from './tmdb.types';
 
 export const getPoster = cache((imdbId: string): Promise<Nullable<string>> => {

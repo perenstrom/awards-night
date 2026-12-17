@@ -1,4 +1,4 @@
-import { Severity } from 'types/utilityTypes';
+import { Severity } from '@/types/utilityTypes';
 
 type Props = {
   severity: Severity;

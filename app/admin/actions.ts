@@ -1,29 +1,29 @@
 'use server';
 
 import { updateTag } from 'next/cache';
-import { isAdmin } from 'lib/authorization';
-import { saveFilm, saveFilmByTmdbId } from 'lib/saveFilm';
-import { saveNominations } from 'lib/saveNominations';
-import { searchFilms as searchFilmsTmdb } from 'services/tmdb';
-import { TmdbFilmResult } from 'types/nominations';
-import { Maybe, StatusMessage } from 'types/utilityTypes';
-import { ERROR_CODES, getError } from 'utils/errors';
-import { createError, createSuccess } from 'utils/maybeHelper';
+import { isAdmin } from '@/lib/authorization';
+import { saveFilm, saveFilmByTmdbId } from '@/lib/saveFilm';
+import { saveNominations } from '@/lib/saveNominations';
+import { searchFilms as searchFilmsTmdb } from '@/services/tmdb';
+import { TmdbFilmResult } from '@/types/nominations';
+import { Maybe, StatusMessage } from '@/types/utilityTypes';
+import { ERROR_CODES, getError } from '@/utils/errors';
+import { createError, createSuccess } from '@/utils/maybeHelper';
 import {
   CATEGORIES_CACHE_KEY,
   FILMS_CACHE_KEY,
   NOMINATIONS_CACHE_KEY,
   YEAR_CACHE_KEY
-} from 'lib/getNominationData';
-import { getNomination, updateNomination } from 'services/prisma/nominations';
-import { getStatusMessage } from 'utils/statusMessages';
-import { getCategoryWithNominationsForYear } from 'services/prisma/categories';
+} from '@/lib/getNominationData';
+import { getNomination, updateNomination } from '@/services/prisma/nominations';
+import { getStatusMessage } from '@/utils/statusMessages';
+import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
 import {
   closeYear as closeYearPrisma,
   closeBetting as closeBettingPrisma,
   createYear as createYearPrisma,
   getYear
-} from 'services/prisma/years';
+} from '@/services/prisma/years';
 
 export const createFilm = async (
   previousState: StatusMessage | null | undefined,
@@ -232,7 +232,7 @@ export const createGroup = async (
 
   try {
     const { createGroup: createGroupService } = await import(
-      'services/prisma/groups'
+      '@/services/prisma/groups'
     );
 
     await createGroupService(rawName, rawSlug, ownerId);
@@ -265,7 +265,7 @@ export const addPlayerToGroup = async (
     const groupId = parseInt(rawGroupId, 10);
 
     const { addPlayerToGroup: addPlayerToGroupService } = await import(
-      'services/prisma/groups'
+      '@/services/prisma/groups'
     );
 
     await addPlayerToGroupService(playerId, groupId);
@@ -302,7 +302,7 @@ export const removePlayerFromGroup = async (
     const groupId = parseInt(rawGroupId, 10);
 
     const { removePlayerFromGroup: removePlayerFromGroupService } =
-      await import('services/prisma/groups');
+      await import('@/services/prisma/groups');
 
     await removePlayerFromGroupService(playerId, groupId);
 
@@ -332,7 +332,7 @@ export const deleteGroup = async (
     const groupId = parseInt(rawGroupId, 10);
 
     const { deleteGroup: deleteGroupService } = await import(
-      'services/prisma/groups'
+      '@/services/prisma/groups'
     );
 
     await deleteGroupService(groupId);

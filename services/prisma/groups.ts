@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache';
-import prisma from 'lib/prisma';
-import { Group, Player } from 'types/nominations';
-import { prismaMap } from 'services/maps/prismaMap';
+import prisma from '@/lib/prisma';
+import { Group, Player } from '@/types/nominations';
+import { prismaMap } from '@/services/maps/prismaMap';
 
 export const GROUP_BY_SLUG_CACHE_KEY = 'GROUP_BY_SLUG_CACHE_KEY';
 export const GROUPS_FOR_PLAYER_CACHE_KEY = 'GROUPS_FOR_PLAYER_CACHE_KEY';

@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import { z } from 'zod';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { MainContainer } from 'components/MainContainer';
-import { getNominationData } from 'lib/getNominationData';
-import { Typography } from 'components/base/Typography';
+import { MainContainer } from '@/components/MainContainer';
+import { getNominationData } from '@/lib/getNominationData';
+import { Typography } from '@/components/base/Typography';
 
 type Props = {
   params: Promise<{ year: number }>;

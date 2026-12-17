@@ -1,4 +1,4 @@
-import { auth0 } from 'lib/auth0';
+import { auth0 } from '@/lib/auth0';
 
 export const logInAs = (claims: Record<string, unknown> | null) => {
   vi.mocked(auth0.getSession).mockResolvedValue(

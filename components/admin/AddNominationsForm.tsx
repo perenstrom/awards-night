@@ -7,12 +7,12 @@ import React, {
   useActionState
 } from 'react';
 import { useFormStatus } from 'react-dom';
-import { BaseYear, Category, Film } from 'types/nominations';
+import { BaseYear, Category, Film } from '@/types/nominations';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { AdminFieldRow } from 'components/admin/AdminFieldRow';
-import { AdminSection } from 'components/admin/AdminSection';
+import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
+import { AdminSection } from '@/components/admin/AdminSection';
 import {
   Select,
   SelectContent,
@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import { Alert } from 'components/base/Alert';
+import { Alert } from '@/components/base/Alert';
 import {
   createNominations,
   setNominationsCount

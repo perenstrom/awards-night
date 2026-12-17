@@ -1,7 +1,7 @@
-import { isAdminKey } from 'lib/authorization';
-import prisma from 'lib/prisma';
+import { isAdminKey } from '@/lib/authorization';
+import prisma from '@/lib/prisma';
 import { categories, players, years } from '@/prisma/seedData';
-import { form, logInAs } from 'utils/testHelpers';
+import { form, logInAs } from '@/utils/testHelpers';
 import { setWinner } from './actions';
 
 const { year } = years.ceremony;

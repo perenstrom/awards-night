@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { clsx } from 'clsx';
-import { getNominationData } from 'lib/getNominationData';
-import { BetIcon, BettingData, Nomination } from 'types/nominations';
-import { NominatedFilm } from 'components/presentationMode/NominatedFilm';
-import { getLoggedInPlayer } from 'lib/player';
-import { getBettingData, getBettingDataBySlug } from 'lib/getBettingData';
-import { getGroupsForPlayer } from 'services/prisma/groups';
-import { normalizeBets, normalizePlayers } from 'utils/normalizer';
+import { getNominationData } from '@/lib/getNominationData';
+import { BetIcon, BettingData, Nomination } from '@/types/nominations';
+import { NominatedFilm } from '@/components/presentationMode/NominatedFilm';
+import { getLoggedInPlayer } from '@/lib/player';
+import { getBettingData, getBettingDataBySlug } from '@/lib/getBettingData';
+import { getGroupsForPlayer } from '@/services/prisma/groups';
+import { normalizeBets, normalizePlayers } from '@/utils/normalizer';
 
 interface Props {
   params: Promise<{ year: string; category: string; groupSlug?: string[] }>;

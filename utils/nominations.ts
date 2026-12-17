@@ -3,8 +3,8 @@ import {
   Category,
   NormalizedNominations,
   Player
-} from 'types/nominations';
-import { NumberRecord } from 'types/utilityTypes';
+} from '@/types/nominations';
+import { NumberRecord } from '@/types/utilityTypes';
 
 export const addPlayersWinnings = (
   players: Player[],

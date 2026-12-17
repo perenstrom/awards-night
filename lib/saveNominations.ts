@@ -1,12 +1,11 @@
-import { getYear } from 'services/prisma';
-import { getCategoriesWithNominationsForYear } from 'services/prisma/categories';
-import { createNominations } from 'services/prisma/nominations';
-import { connectCategoryToYear } from 'services/prisma/years';
-import { getGenericErrorMessage } from 'utils/statusMessages';
-//import { triggerDeploy } from 'utils/triggerDeploy';
+import { getYear } from '@/services/prisma';
+import { getCategoriesWithNominationsForYear } from '@/services/prisma/categories';
+import { createNominations } from '@/services/prisma/nominations';
+import { connectCategoryToYear } from '@/services/prisma/years';
+import { getGenericErrorMessage } from '@/utils/statusMessages';
 
-import type { Nomination } from 'types/nominations';
-import type { PartialBy, StatusMessage } from 'types/utilityTypes';
+import type { Nomination } from '@/types/nominations';
+import type { PartialBy, StatusMessage } from '@/types/utilityTypes';
 
 const getData = async (data: { category: string; year: number }) => {
   const { category, year } = data;
@@ -107,7 +106,6 @@ export const saveNominations = async (data: {
   }
 
   if (saveNominationsResult) {
-    // await triggerDeploy();
     return {
       severity: 'success',
       message: 'Nominations added.'

@@ -1,4 +1,4 @@
-import { getPlayerByAuth0Id } from 'services/prisma/players';
+import { getPlayerByAuth0Id } from '@/services/prisma/players';
 import { auth0 } from './auth0';
 
 export const getLoggedInPlayer = async () => {

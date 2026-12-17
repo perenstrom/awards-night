@@ -1,20 +1,20 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { auth0 } from 'lib/auth0';
-import { NominationsWrapper } from 'components/presentationMode/NominationsWrapper';
-import { getLoggedInPlayer } from 'lib/player';
-import { BettingData } from 'types/nominations';
-import { getBettingData, getBettingDataBySlug } from 'lib/getBettingData';
-import { getNominationData } from 'lib/getNominationData';
-import { getGroupsForPlayer } from 'services/prisma/groups';
-import { LeaderboardItemSmall } from 'components/presentationMode/LeaderboardItemSmall';
-import { LeaderboardItemRest } from 'components/presentationMode/LeaderboardItemSmallRest';
-import { LeaderboardItem } from 'components/presentationMode/LeaderboardItem';
-import { NominationsPoller } from 'components/presentationMode/NominationsPoller';
-import { GroupSelector } from 'components/presentationMode/GroupSelector';
-import { SidebarHeading } from 'components/presentationMode/SidebarHeading';
-import { CategoryNavList } from 'components/presentationMode/CategoryNavList';
+import { auth0 } from '@/lib/auth0';
+import { NominationsWrapper } from '@/components/presentationMode/NominationsWrapper';
+import { getLoggedInPlayer } from '@/lib/player';
+import { BettingData } from '@/types/nominations';
+import { getBettingData, getBettingDataBySlug } from '@/lib/getBettingData';
+import { getNominationData } from '@/lib/getNominationData';
+import { getGroupsForPlayer } from '@/services/prisma/groups';
+import { LeaderboardItemSmall } from '@/components/presentationMode/LeaderboardItemSmall';
+import { LeaderboardItemRest } from '@/components/presentationMode/LeaderboardItemSmallRest';
+import { LeaderboardItem } from '@/components/presentationMode/LeaderboardItem';
+import { NominationsPoller } from '@/components/presentationMode/NominationsPoller';
+import { GroupSelector } from '@/components/presentationMode/GroupSelector';
+import { SidebarHeading } from '@/components/presentationMode/SidebarHeading';
+import { CategoryNavList } from '@/components/presentationMode/CategoryNavList';
 
 interface Props {
   params: Promise<{ year: string; category: string; groupSlug?: string[] }>;

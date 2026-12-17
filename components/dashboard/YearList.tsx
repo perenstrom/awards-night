@@ -1,10 +1,10 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
-import { getAllNominationData } from 'lib/getNominationData';
-import { playerIdKey } from 'lib/authorization';
-import { getBettingDataForPlayer } from 'lib/getBettingData';
-import { YearCard } from 'components/dashboard/YearCard';
-import { auth0 } from 'lib/auth0';
+import { getAllNominationData } from '@/lib/getNominationData';
+import { playerIdKey } from '@/lib/authorization';
+import { getBettingDataForPlayer } from '@/lib/getBettingData';
+import { YearCard } from '@/components/dashboard/YearCard';
+import { auth0 } from '@/lib/auth0';
 import YearListWrapper from './YearListWrapper';
 
 const betsForYear = (

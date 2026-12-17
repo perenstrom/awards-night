@@ -1,4 +1,4 @@
-import { ErrorMessage } from 'types/utilityTypes';
+import { ErrorMessage } from '@/types/utilityTypes';
 
 export const ERROR_CODES = {
   TMDB_SEARCH_ERROR: 'TMDBSRCH'

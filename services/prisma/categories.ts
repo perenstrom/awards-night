@@ -1,8 +1,8 @@
 import { cache } from 'react';
 import { Prisma } from '@prisma/generated';
-import { prismaMap } from 'services/maps/prismaMap';
-import type { Category, Nomination } from 'types/nominations';
-import prisma from 'lib/prisma';
+import { prismaMap } from '@/services/maps/prismaMap';
+import type { Category, Nomination } from '@/types/nominations';
+import prisma from '@/lib/prisma';
 import type { CategoryWithYears } from './prisma.types';
 
 export const getCategoryWithNominationsForYear = cache(

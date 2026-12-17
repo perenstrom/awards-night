@@ -1,18 +1,18 @@
 import { updateTag } from 'next/cache';
 import type { Mock } from 'vitest';
-import { isAdminKey, playerIdKey } from 'lib/authorization';
-import prisma from 'lib/prisma';
-import { form, logInAs } from 'utils/testHelpers';
+import { isAdminKey, playerIdKey } from '@/lib/authorization';
+import prisma from '@/lib/prisma';
+import { form, logInAs } from '@/utils/testHelpers';
 import * as actions from './actions';
 
-vi.mock('lib/auth0', () => ({ auth0: { getSession: vi.fn() } }));
+vi.mock('@/lib/auth0', () => ({ auth0: { getSession: vi.fn() } }));
 
 vi.mock('next/cache', () => ({
   updateTag: vi.fn(),
   unstable_cache: (fn: unknown) => fn
 }));
 
-vi.mock('lib/prisma', () => {
+vi.mock('@/lib/prisma', () => {
   const model = () => ({
     findUnique: vi.fn(),
     findMany: vi.fn(),

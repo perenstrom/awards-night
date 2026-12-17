@@ -4,7 +4,7 @@ import {
   ALL_PLAYERS_CACHE_KEY,
   getAllGroups,
   getAllPlayers
-} from 'services/prisma/groups';
+} from '@/services/prisma/groups';
 import { GroupAdminClient } from './GroupAdminClient';
 
 const getCachedGroups = unstable_cache(async () => getAllGroups(), [], {

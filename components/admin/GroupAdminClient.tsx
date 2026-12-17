@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useEffect, useActionState } from 'react';
-import { Group, Player } from 'types/nominations';
+import { Group, Player } from '@/types/nominations';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { AdminFieldRow } from 'components/admin/AdminFieldRow';
+import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { Card, CardContent } from '@/components/ui/card';
-import { Alert } from 'components/base/Alert';
-import { AdminSection } from 'components/admin/AdminSection';
+import { Alert } from '@/components/base/Alert';
+import { AdminSection } from '@/components/admin/AdminSection';
 import {
   Select,
   SelectContent,
@@ -16,13 +16,13 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import { StatusMessage } from 'types/utilityTypes';
+import { StatusMessage } from '@/types/utilityTypes';
 import {
   addPlayerToGroup,
   createGroup,
   deleteGroup,
   removePlayerFromGroup
-} from 'app/admin/actions';
+} from '@/app/admin/actions';
 
 interface Props {
   groups: Group[];

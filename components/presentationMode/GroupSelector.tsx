@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { usePathname } from 'next/navigation';
-import { Group } from 'types/nominations';
+import { Group } from '@/types/nominations';
 
 interface GroupSelectorProps {
   groups: Group[];

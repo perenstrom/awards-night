@@ -2,15 +2,15 @@
 
 import React, { useEffect, useRef, useState, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { Nullable, StatusMessage } from 'types/utilityTypes';
-import { TmdbFilmResult } from 'types/nominations';
+import { Nullable, StatusMessage } from '@/types/utilityTypes';
+import { TmdbFilmResult } from '@/types/nominations';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { Alert } from 'components/base/Alert';
-import { AdminSection } from 'components/admin/AdminSection';
-import { AdminFieldRow } from 'components/admin/AdminFieldRow';
+import { Alert } from '@/components/base/Alert';
+import { AdminSection } from '@/components/admin/AdminSection';
+import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { createFilmByTmdb, searchFilms } from '../../app/admin/actions';
 
 const SearchFormContent: React.FC<{

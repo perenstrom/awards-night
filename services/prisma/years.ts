@@ -1,9 +1,9 @@
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
-import { prismaMap } from 'services/maps/prismaMap';
-import type { Nullable } from 'types/utilityTypes';
-import type { BaseYear, Year } from 'types/nominations';
-import prisma from 'lib/prisma';
+import { prismaMap } from '@/services/maps/prismaMap';
+import type { Nullable } from '@/types/utilityTypes';
+import type { BaseYear, Year } from '@/types/nominations';
+import prisma from '@/lib/prisma';
 
 export const getYear = cache(async (year: number): Promise<Nullable<Year>> => {
   console.log(`Finding year ${year}`);
