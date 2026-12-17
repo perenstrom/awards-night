@@ -1,6 +1,6 @@
-import prisma from 'lib/prisma';
+import prisma from '@/lib/prisma';
 import { bets, players, years } from '@/prisma/seedData';
-import { form, logInAs } from 'utils/testHelpers';
+import { form, logInAs } from '@/utils/testHelpers';
 import { setBet } from './actions';
 
 const regularsPick = 26;

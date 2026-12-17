@@ -1,6 +1,6 @@
-import { prismaMap } from 'services/maps/prismaMap';
-import type { NormalizedNominations } from 'types/nominations';
-import { addPlayersWinnings } from 'utils/nominations';
+import { prismaMap } from '@/services/maps/prismaMap';
+import type { NormalizedNominations } from '@/types/nominations';
+import { addPlayersWinnings } from '@/utils/nominations';
 import {
   bets,
   films,

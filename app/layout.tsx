@@ -2,7 +2,7 @@ import './global.css';
 import { Metadata } from 'next';
 import { Auth0Provider } from '@auth0/nextjs-auth0';
 import localFont from 'next/font/local';
-import { auth0 } from 'lib/auth0';
+import { auth0 } from '@/lib/auth0';
 
 const title = 'Awards Night – Social prediction for the Academy Awards';
 export const metadata: Metadata = {

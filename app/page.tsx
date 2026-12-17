@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react';
-import { LoginLink } from 'components/LoginLink';
+import { LoginLink } from '@/components/LoginLink';
 import { GetStartedButton } from './_components/GetStartedButton';
 
 const features = [

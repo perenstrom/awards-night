@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { getPlayerByAuth0Id } from 'services/prisma/players';
-import { auth0 } from 'lib/auth0';
+import { getPlayerByAuth0Id } from '@/services/prisma/players';
+import { auth0 } from '@/lib/auth0';
 
 interface LoginLinkProps {
   className?: string;

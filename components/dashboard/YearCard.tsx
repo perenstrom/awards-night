@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import Link from 'next/link';
-import { Bet, NominationData } from 'types/nominations';
+import { Bet, NominationData } from '@/types/nominations';
 import styles from './YearCard.module.css';
 import { YearCardWrapper } from './YearCardWrapper';
 import { YearCardChevron } from './YearCardChevron';

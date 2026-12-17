@@ -12,11 +12,7 @@ export default defineConfig({
         find: /^@prisma\/generated$/,
         replacement: `${root}prisma/generated/prisma/client`
       },
-      { find: /^@\//, replacement: root },
-      {
-        find: /^(app|components|lib|services|types|utils)\//,
-        replacement: `${root}$1/`
-      }
+      { find: /^@\//, replacement: root }
     ]
   },
   test: {

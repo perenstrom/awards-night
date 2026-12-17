@@ -1,4 +1,4 @@
-import { Severity, StatusMessage } from 'types/utilityTypes';
+import { Severity, StatusMessage } from '@/types/utilityTypes';
 
 export const getStatusMessage = (
   severity: Severity,

@@ -1,7 +1,7 @@
 'use client';
 
 import { Field, FieldLabel } from '@/components/ui/field';
-import { AdminFieldRow } from 'components/admin/AdminFieldRow';
+import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import {
   Select,
   SelectContent,
@@ -10,7 +10,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { Film } from 'types/nominations';
+import { Film } from '@/types/nominations';
 
 interface Props {
   availableFilms: Film[];

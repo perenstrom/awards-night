@@ -3,8 +3,8 @@ import {
   getCategories as prismaGetCategories,
   getFilms,
   getYears
-} from 'services/prisma';
-import { CATEGORIES_CACHE_KEY } from 'lib/getNominationData';
+} from '@/services/prisma';
+import { CATEGORIES_CACHE_KEY } from '@/lib/getNominationData';
 import { AddNominationsForm } from './AddNominationsForm';
 
 const getCategories = unstable_cache(

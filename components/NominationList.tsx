@@ -1,6 +1,6 @@
-import { Bet, Category, NominationData } from 'types/nominations';
-import { FormAction } from 'types/utilityTypes';
-import { getBetForNomination } from 'utils/nominations';
+import { Bet, Category, NominationData } from '@/types/nominations';
+import { FormAction } from '@/types/utilityTypes';
+import { getBetForNomination } from '@/utils/nominations';
 import { BetItem } from './BetItem';
 import { Typography } from './base/Typography';
 

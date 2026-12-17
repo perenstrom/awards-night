@@ -1,4 +1,4 @@
-import { ErrorMessage, ErrorResult, SuccessResult } from 'types/utilityTypes';
+import { ErrorMessage, ErrorResult, SuccessResult } from '@/types/utilityTypes';
 
 export const createSuccess = <T>(data: T): SuccessResult<T> => ({
   success: true,

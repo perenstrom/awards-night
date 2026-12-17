@@ -3,7 +3,7 @@ import {
   Category,
   NormalizedNominations,
   Player
-} from 'types/nominations';
+} from '@/types/nominations';
 import {
   calculateCompletedCategories,
   addPlayersWinnings

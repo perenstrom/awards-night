@@ -1,5 +1,5 @@
-import { auth0 } from 'lib/auth0';
-import { getPlayerByAuth0Id } from 'services/prisma/players';
+import { auth0 } from '@/lib/auth0';
+import { getPlayerByAuth0Id } from '@/services/prisma/players';
 
 export const GetStartedButton = async () => {
   const session = await auth0.getSession();

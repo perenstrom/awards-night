@@ -1,4 +1,4 @@
-import { TruncatedText } from 'components/base/TruncatedText';
+import { TruncatedText } from '@/components/base/TruncatedText';
 
 interface props {
   name: string;

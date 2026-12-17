@@ -2,12 +2,12 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { getNominationData } from 'lib/getNominationData';
-import { MainContainer } from 'components/MainContainer';
-import { getLoggedInPlayer } from 'lib/player';
-import { NominationList } from 'components/NominationList';
-import { getBetsForPlayerCached } from 'services/prisma/bets';
-import { Typography } from 'components/base/Typography';
+import { getNominationData } from '@/lib/getNominationData';
+import { MainContainer } from '@/components/MainContainer';
+import { getLoggedInPlayer } from '@/lib/player';
+import { NominationList } from '@/components/NominationList';
+import { getBetsForPlayerCached } from '@/services/prisma/bets';
+import { Typography } from '@/components/base/Typography';
 import { Button } from '@/components/ui/button';
 import { setBet } from '../actions';
 

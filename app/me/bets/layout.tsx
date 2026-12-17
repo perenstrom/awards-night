@@ -1,7 +1,7 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
-import YearList from 'components/dashboard/YearList';
-import { auth0 } from 'lib/auth0';
+import YearList from '@/components/dashboard/YearList';
+import { auth0 } from '@/lib/auth0';
 
 export default async function BetsLayout({
   children

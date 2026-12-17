@@ -9,7 +9,7 @@ import {
   NormalizedNominations,
   NormalizedPlayers,
   Player
-} from 'types/nominations';
+} from '@/types/nominations';
 
 export const normalizeBets = (bets: Bet[]) => {
   if (bets.length === 0) {

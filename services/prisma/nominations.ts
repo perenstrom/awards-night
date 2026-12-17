@@ -1,9 +1,9 @@
 import { cache } from 'react';
 import { Nomination as PrismaNomination, Prisma } from '@prisma/generated';
-import { prismaMap } from 'services/maps/prismaMap';
-import type { Nomination } from 'types/nominations';
-import type { PartialBy } from 'types/utilityTypes';
-import prisma from 'lib/prisma';
+import { prismaMap } from '@/services/maps/prismaMap';
+import type { Nomination } from '@/types/nominations';
+import type { PartialBy } from '@/types/utilityTypes';
+import prisma from '@/lib/prisma';
 
 export const createNominations = async (
   nominations: PartialBy<Nomination, 'id'>[]

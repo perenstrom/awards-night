@@ -2,17 +2,17 @@ import { cache } from 'react';
 import {
   getBetsForNominations,
   getBetsForPlayerCached
-} from 'services/prisma/bets';
-import { getPlayersWithBetsForGroup } from 'services/prisma/players';
-import { getGroupBySlug } from 'services/prisma/groups';
+} from '@/services/prisma/bets';
+import { getPlayersWithBetsForGroup } from '@/services/prisma/players';
+import { getGroupBySlug } from '@/services/prisma/groups';
 import {
   Bet,
   BettingData,
   NominationBets,
   NominationData,
   Player
-} from 'types/nominations';
-import { addPlayersWinnings } from 'utils/nominations';
+} from '@/types/nominations';
+import { addPlayersWinnings } from '@/utils/nominations';
 
 const calculateNominationBets = (bets: Bet[]) => {
   const nominationBets: NominationBets = {};

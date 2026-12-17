@@ -1,11 +1,11 @@
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import { Prisma } from '@prisma/generated';
-import { prismaMap } from 'services/maps/prismaMap';
+import { prismaMap } from '@/services/maps/prismaMap';
 
-import type { Film } from 'types/nominations';
-import type { Nullable } from 'types/utilityTypes';
-import prisma from 'lib/prisma';
+import type { Film } from '@/types/nominations';
+import type { Nullable } from '@/types/utilityTypes';
+import prisma from '@/lib/prisma';
 
 export const createFilm = async (film: Film): Promise<Nullable<Film>> => {
   console.log('Creating film');

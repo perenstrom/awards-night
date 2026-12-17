@@ -1,9 +1,9 @@
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
-import { prismaMap } from 'services/maps/prismaMap';
-import { Player } from 'types/nominations';
-import { Nullable } from 'types/utilityTypes';
-import prisma from 'lib/prisma';
+import { prismaMap } from '@/services/maps/prismaMap';
+import { Player } from '@/types/nominations';
+import { Nullable } from '@/types/utilityTypes';
+import prisma from '@/lib/prisma';
 
 export const PLAYERS_WITH_BETS_CACHE_KEY = 'PLAYERS_WITH_BETS_CACHE_KEY';
 export const getPlayersWithBetsForGroup = unstable_cache(

@@ -5,17 +5,17 @@ import {
   getFilm,
   getYear as prismaGetYear,
   getYears
-} from 'services/prisma';
-import { getNomination } from 'services/prisma/nominations';
+} from '@/services/prisma';
+import { getNomination } from '@/services/prisma/nominations';
 import {
   NormalizedCategories,
   NormalizedFilms,
   NormalizedNominations,
   // Year,
   NominationData
-} from 'types/nominations';
-import { Nullable } from 'types/utilityTypes';
-import { calculateCompletedCategories } from 'utils/nominations';
+} from '@/types/nominations';
+import { Nullable } from '@/types/utilityTypes';
+import { calculateCompletedCategories } from '@/utils/nominations';
 
 export const YEAR_CACHE_KEY = 'YEAR_CACHE_KEY';
 const getYear = unstable_cache(

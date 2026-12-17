@@ -1,7 +1,7 @@
 'use server';
 
 import { unstable_cache, updateTag } from 'next/cache';
-import { getLoggedInPlayer } from 'lib/player';
+import { getLoggedInPlayer } from '@/lib/player';
 import {
   BETS_FOR_NOMINATIONS_CACHE_KEY,
   BETS_FOR_PLAYER_CACHE_KEY,
@@ -9,14 +9,14 @@ import {
   deleteBet,
   getBetsForPlayer,
   updateBet
-} from 'services/prisma/bets';
-import { PLAYERS_WITH_BETS_CACHE_KEY } from 'services/prisma/players';
-import { getNomination } from 'services/prisma/nominations';
-import { getCategoryWithNominationsForYear } from 'services/prisma/categories';
+} from '@/services/prisma/bets';
+import { PLAYERS_WITH_BETS_CACHE_KEY } from '@/services/prisma/players';
+import { getNomination } from '@/services/prisma/nominations';
+import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
 import {
   CATEGORIES_CACHE_KEY,
   NOMINATIONS_CACHE_KEY
-} from 'lib/getNominationData';
+} from '@/lib/getNominationData';
 
 const getNominationCached = unstable_cache(getNomination, [], {
   tags: [NOMINATIONS_CACHE_KEY]

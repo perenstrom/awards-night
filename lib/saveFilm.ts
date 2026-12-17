@@ -1,11 +1,14 @@
-import { Film } from 'types/nominations';
-import { Nullable, StatusMessage } from 'types/utilityTypes';
+import { Film } from '@/types/nominations';
+import { Nullable, StatusMessage } from '@/types/utilityTypes';
 import {
   getFilmByImdb as getFilmFromTmdbByImdbId,
   getFilm as getFilmFromTmdbByTmdbId
-} from 'services/tmdb';
-import { getGenericErrorMessage, getStatusMessage } from 'utils/statusMessages';
-import { createFilm, getFilm } from 'services/prisma/films';
+} from '@/services/tmdb';
+import {
+  getGenericErrorMessage,
+  getStatusMessage
+} from '@/utils/statusMessages';
+import { createFilm, getFilm } from '@/services/prisma/films';
 
 export const saveFilm = async (imdbId: string): Promise<StatusMessage> => {
   let film: Nullable<Film>;

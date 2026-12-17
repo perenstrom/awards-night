@@ -1,12 +1,12 @@
 import { Metadata } from 'next';
 import { z } from 'zod';
 import { redirect } from 'next/navigation';
-import { MainContainer } from 'components/MainContainer';
-import { getNominationData } from 'lib/getNominationData';
-import { closeBetting, closeYear, setWinner } from 'app/admin/actions';
-import { NominationList } from 'components/NominationList';
-import { isAdmin } from 'lib/authorization';
-import { Typography } from 'components/base/Typography';
+import { MainContainer } from '@/components/MainContainer';
+import { getNominationData } from '@/lib/getNominationData';
+import { closeBetting, closeYear, setWinner } from '@/app/admin/actions';
+import { NominationList } from '@/components/NominationList';
+import { isAdmin } from '@/lib/authorization';
+import { Typography } from '@/components/base/Typography';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {

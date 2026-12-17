@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { MainContainer } from 'components/MainContainer';
-import { Typography } from 'components/base/Typography';
-import { Button } from 'components/ui/button';
+import { MainContainer } from '@/components/MainContainer';
+import { Typography } from '@/components/base/Typography';
+import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
   title: 'Dashboard – Awards Night'

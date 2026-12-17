@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { Alert } from 'components/base/Alert';
-import { AdminSection } from 'components/admin/AdminSection';
-import { AdminFieldRow } from 'components/admin/AdminFieldRow';
+import { Alert } from '@/components/base/Alert';
+import { AdminSection } from '@/components/admin/AdminSection';
+import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { revalidateTag } from '../../app/admin/actions';
 
 const FormContent: React.FC<{

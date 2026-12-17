@@ -14,7 +14,7 @@ import {
   PlayerWithBets,
   PlayerWithGroups,
   YearWithNominationsAndCategories
-} from 'services/prisma/prisma.types';
+} from '@/services/prisma/prisma.types';
 import {
   BaseYear,
   Bet,
@@ -24,8 +24,8 @@ import {
   Nomination,
   Player,
   Year
-} from 'types/nominations';
-import { PartialBy } from 'types/utilityTypes';
+} from '@/types/nominations';
+import { PartialBy } from '@/types/utilityTypes';
 
 export const prismaMap = {
   baseYear: {

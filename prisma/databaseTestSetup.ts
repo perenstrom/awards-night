@@ -1,7 +1,7 @@
-import prisma from 'lib/prisma';
+import prisma from '@/lib/prisma';
 import { insertSeedData } from './insertSeedData';
 
-vi.mock('lib/auth0', () => ({ auth0: { getSession: vi.fn() } }));
+vi.mock('@/lib/auth0', () => ({ auth0: { getSession: vi.fn() } }));
 
 vi.mock('next/cache', () => ({
   updateTag: vi.fn(),

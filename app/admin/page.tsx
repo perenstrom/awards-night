@@ -1,14 +1,14 @@
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { MainContainer } from 'components/MainContainer';
-import { AddYear } from 'components/admin/AddYear';
-import { AddFilm } from 'components/admin/AddFilm';
-import { AddFilmBySearch } from 'components/admin/AddFilmBySearch';
-import { AddNominations } from 'components/admin/AddNominations';
-import { isAdmin } from 'lib/authorization';
-import { Typography } from 'components/base/Typography';
-import { RevalidateTag } from 'components/admin/RevalidateTag';
-import { GroupAdmin } from 'components/admin/GroupAdmin';
+import { MainContainer } from '@/components/MainContainer';
+import { AddYear } from '@/components/admin/AddYear';
+import { AddFilm } from '@/components/admin/AddFilm';
+import { AddFilmBySearch } from '@/components/admin/AddFilmBySearch';
+import { AddNominations } from '@/components/admin/AddNominations';
+import { isAdmin } from '@/lib/authorization';
+import { Typography } from '@/components/base/Typography';
+import { RevalidateTag } from '@/components/admin/RevalidateTag';
+import { GroupAdmin } from '@/components/admin/GroupAdmin';
 
 export const metadata: Metadata = {
   title: 'Admin dashboard – Awards Night'

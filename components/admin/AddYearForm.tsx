@@ -2,7 +2,7 @@
 
 import React, { RefObject, useEffect, useRef, useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { Category } from 'types/nominations';
+import { Category } from '@/types/nominations';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -11,9 +11,9 @@ import {
   FieldGroup,
   FieldLabel
 } from '@/components/ui/field';
-import { Alert } from 'components/base/Alert';
-import { AdminSection } from 'components/admin/AdminSection';
-import { AdminFieldRow } from 'components/admin/AdminFieldRow';
+import { Alert } from '@/components/base/Alert';
+import { AdminSection } from '@/components/admin/AdminSection';
+import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { createYear } from '../../app/admin/actions';
 
 const FormContent: React.FC<{

@@ -1,4 +1,4 @@
-import { BetIcon as BetIconType } from 'types/nominations';
+import { BetIcon as BetIconType } from '@/types/nominations';
 import styles from './NominatedFilm.module.css';
 
 interface NominationsProps {
