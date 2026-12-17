@@ -136,6 +136,13 @@ export const AddYearForm: React.FC<AddYearFormProps> = ({
     setAllSelected(newState);
   };
 
+  const [previousStatusMessage, setPreviousStatusMessage] =
+    useState(statusMessage);
+  if (statusMessage !== previousStatusMessage) {
+    setPreviousStatusMessage(statusMessage);
+    if (statusMessage?.severity === 'success') setAllSelected(false);
+  }
+
   useEffect(() => {
     if (statusMessage?.severity === 'success') {
       if (yearInputRef.current) yearInputRef.current.value = '';
@@ -146,8 +153,6 @@ export const AddYearForm: React.FC<AddYearFormProps> = ({
       checkboxes.forEach((checkbox) => {
         (checkbox as HTMLInputElement).checked = false;
       });
-
-      setAllSelected(false);
 
       if (yearInputRef.current) yearInputRef.current.focus();
     }

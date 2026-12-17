@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidateTag, unstable_cache } from 'next/cache';
+import { unstable_cache, updateTag } from 'next/cache';
 import { getLoggedInPlayer } from 'lib/player';
 import {
   BETS_FOR_NOMINATIONS_CACHE_KEY,
@@ -78,7 +78,7 @@ export const setBet = async (formData: FormData) => {
     });
   }
 
-  revalidateTag(PLAYERS_WITH_BETS_CACHE_KEY);
-  revalidateTag(BETS_FOR_PLAYER_CACHE_KEY);
-  revalidateTag(BETS_FOR_NOMINATIONS_CACHE_KEY);
+  updateTag(PLAYERS_WITH_BETS_CACHE_KEY);
+  updateTag(BETS_FOR_PLAYER_CACHE_KEY);
+  updateTag(BETS_FOR_NOMINATIONS_CACHE_KEY);
 };

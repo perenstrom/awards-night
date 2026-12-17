@@ -1,4 +1,4 @@
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 import type { Mock } from 'vitest';
 import { isAdminKey, playerIdKey } from 'lib/authorization';
 import prisma from 'lib/prisma';
@@ -8,7 +8,7 @@ import * as actions from './actions';
 vi.mock('lib/auth0', () => ({ auth0: { getSession: vi.fn() } }));
 
 vi.mock('next/cache', () => ({
-  revalidateTag: vi.fn(),
+  updateTag: vi.fn(),
   unstable_cache: (fn: unknown) => fn
 }));
 
@@ -118,7 +118,7 @@ describe.each([
       expect(result).toBeUndefined();
       expect(databaseCalls()).toEqual([]);
       expect(fetchMock).not.toHaveBeenCalled();
-      expect(revalidateTag).not.toHaveBeenCalled();
+      expect(updateTag).not.toHaveBeenCalled();
     }
   );
 });
@@ -133,7 +133,7 @@ describe('called by an admin', () => {
       where: { year: 2026 },
       data: { bettingOpen: false }
     });
-    expect(revalidateTag).toHaveBeenCalledWith('YEAR_CACHE_KEY');
+    expect(updateTag).toHaveBeenCalledWith('YEAR_CACHE_KEY');
   });
 
   it('setWinner marks the winner and decides the whole category', async () => {
@@ -165,6 +165,6 @@ describe('called by an admin', () => {
       where: { id: 2 },
       data: { decided: true }
     });
-    expect(revalidateTag).toHaveBeenCalledWith('NOMINATIONS_CACHE_KEY');
+    expect(updateTag).toHaveBeenCalledWith('NOMINATIONS_CACHE_KEY');
   });
 });

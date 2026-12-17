@@ -75,7 +75,10 @@ export const AddFilmBySearch = () => {
   const [searchResults, setSearchResults] =
     useState<Nullable<TmdbFilmResult[]>>(null);
 
-  useEffect(() => {
+  const [previousSearchResultsResponse, setPreviousSearchResultsResponse] =
+    useState(searchResultsResponse);
+  if (searchResultsResponse !== previousSearchResultsResponse) {
+    setPreviousSearchResultsResponse(searchResultsResponse);
     if (searchResultsResponse && !searchResultsResponse.success) {
       setStatusMessage({
         severity: 'error',
@@ -87,7 +90,15 @@ export const AddFilmBySearch = () => {
       setSearchResults(searchResultsResponse.data);
       setStatusMessage(null);
     }
-  }, [searchResultsResponse]);
+  }
+
+  const [previousStatusMessageCreate, setPreviousStatusMessageCreate] =
+    useState(statusMessageCreate);
+  if (statusMessageCreate !== previousStatusMessageCreate) {
+    setPreviousStatusMessageCreate(statusMessageCreate);
+    if (statusMessageCreate?.severity !== 'error') setSearchResults([]);
+    if (statusMessageCreate) setStatusMessage(statusMessageCreate);
+  }
 
   const searchFilmInputElement = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -95,12 +106,9 @@ export const AddFilmBySearch = () => {
       statusMessageCreate?.severity !== 'error' &&
       searchFilmInputElement.current
     ) {
-      setSearchResults([]);
       searchFilmInputElement.current.value = '';
       searchFilmInputElement.current.focus();
     }
-
-    if (statusMessageCreate) setStatusMessage(statusMessageCreate);
   }, [statusMessageCreate]);
 
   return (
