@@ -1,34 +1,43 @@
-import 'dotenv/config';
-import { PrismaClient } from '@prisma/generated';
 import { PrismaPg } from '@prisma/adapter-pg';
-import pg from 'pg';
+import { PrismaClient, type Prisma } from '@prisma/generated';
+import { assertLocalDatabase } from './assertLocalDatabase';
+import { insertSeedData } from './insertSeedData';
 
-const { Pool } = pg;
+const assertEmpty = async (tx: Prisma.TransactionClient) => {
+  // Rows in all other tables require a row in one of these.
+  const rowCount =
+    (await tx.player.count()) +
+    (await tx.year.count()) +
+    (await tx.category.count()) +
+    (await tx.film.count());
 
-const pool = new Pool({
-  connectionString: process.env.DB_CONNECTION_STRING,
-});
+  if (rowCount > 0) {
+    throw new Error('The database already has data. Nothing was changed.');
+  }
+};
 
-const adapter = new PrismaPg(pool);
-const prisma = new PrismaClient({ adapter });
+const seed = async () => {
+  const connectionString = process.env.DB_CONNECTION_STRING;
+  assertLocalDatabase(connectionString);
 
-async function main() {
-  // Add your seed data here
-  console.log('Seeding database...');
-  
-  // Example:
-  // await prisma.user.create({
-  //   data: { name: 'Alice' }
-  // });
-  
-  console.log('Seeding completed!');
-}
-
-main()
-  .catch((e) => {
-    console.error('Error during seeding:', e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
+  const prisma = new PrismaClient({
+    adapter: new PrismaPg({ connectionString })
   });
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      await assertEmpty(tx);
+      await insertSeedData(tx);
+    });
+  } finally {
+    await prisma.$disconnect();
+  }
+};
+
+try {
+  await seed();
+  console.log('Seeded the database.');
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+}

@@ -22,6 +22,9 @@ export const NominationList: React.FC<{
         <ul className="flex flex-col gap-4 p-0">
           {category.nominations.map((nominationId) => {
             const nomination = nominations[nominationId];
+            const activeBet = playerBets
+              ? !!getBetForNomination(playerBets, nomination.id)
+              : false;
 
             return (
               <BetItem
@@ -32,11 +35,8 @@ export const NominationList: React.FC<{
                 filmName={films[nomination.film].name}
                 poster={films[nomination.film].poster}
                 nominee={nomination.nominee}
-                activeBet={
-                  playerBets
-                    ? !!getBetForNomination(playerBets, nomination.id)
-                    : false
-                }
+                activeBet={activeBet}
+                pressed={playerBets ? activeBet : nomination.won}
                 disabled={actionDisabled}
               />
             );

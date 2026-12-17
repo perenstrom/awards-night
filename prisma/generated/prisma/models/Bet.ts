@@ -186,7 +186,7 @@ export type BetGroupByOutputType = {
   _max: BetMaxAggregateOutputType | null
 }
 
-type GetBetGroupByPayload<T extends BetGroupByArgs> = Prisma.PrismaPromise<
+export type GetBetGroupByPayload<T extends BetGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<BetGroupByOutputType, T['by']> &
       {
@@ -1218,6 +1218,11 @@ export type BetFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Skip the first `n` Bets.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Bets.
+   */
   distinct?: Prisma.BetScalarFieldEnum | Prisma.BetScalarFieldEnum[]
 }
 

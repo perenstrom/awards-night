@@ -80,8 +80,7 @@ export const getBettingData = cache(
         bets
       );
 
-      // Filter nominationBets to only include bets from players in the current group
-      const playerIds = new Set(playingPlayers.map((p) => p.id));
+      const groupPlayerIds = new Set(playingPlayers.map((p) => p.id));
       const filteredNominationBets: NominationBets = {};
       Object.keys(nominationBets).forEach((nominationId) => {
         const nominationIdNum = parseInt(nominationId, 10);
@@ -89,12 +88,12 @@ export const getBettingData = cache(
           nominationIdNum
         ].filter((betId) => {
           const bet = bets.find((b) => b.id === betId);
-          return bet && playerIds.has(bet.player);
+          return bet && groupPlayerIds.has(bet.player);
         });
       });
 
       return {
-        bets: bets,
+        bets: bets.filter((bet) => groupPlayerIds.has(bet.player)),
         players: addStylesToPlayer(playersWithWins),
         nominationBets: filteredNominationBets
       };
