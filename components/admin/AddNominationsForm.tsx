@@ -110,11 +110,14 @@ export const AddNominationsForm: React.FC<Props> = ({
     availableYears[0]?.year || new Date().getFullYear()
   );
 
-  useEffect(() => {
+  const [previousNominationCountResult, setPreviousNominationCountResult] =
+    useState(nominationCountResult);
+  if (nominationCountResult !== previousNominationCountResult) {
+    setPreviousNominationCountResult(nominationCountResult);
     if (nominationCountResult) {
       setNominationCountSelectValue(String(nominationCountResult));
     }
-  }, [nominationCountResult]);
+  }
 
   const filteredFilms = useMemo(() => {
     return availableFilms.filter((film) => {
