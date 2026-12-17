@@ -1,5 +1,32 @@
 # Changelog
 
+## [4.8.0](https://github.com/perenstrom/awards-night/compare/v4.7.0...v4.8.0) (2026-12-17)
+
+
+### Features
+
+* **a11y:** expose selected bets and winners to assistive technology ([45e38ac](https://github.com/perenstrom/awards-night/commit/45e38ac7ae8e9ea6c5dfe8e5d0c955405f464adc))
+* **dev:** add disposable test database and environment ([94e7861](https://github.com/perenstrom/awards-night/commit/94e7861f64c6f12470270e510d5d13382501132d))
+* **dev:** add disposable test database and environment ([a891f93](https://github.com/perenstrom/awards-night/commit/a891f93130b3e057f645b2a7842780ae149126b6))
+* **dev:** add test login for seeded player and admin ([9bd15c9](https://github.com/perenstrom/awards-night/commit/9bd15c9ccfe0c0105b4789fbe9b46cee03164d85))
+* **dev:** add test login for seeded player and admin ([12d7f5d](https://github.com/perenstrom/awards-night/commit/12d7f5dbfadbcf74282c385badf02d88803177c6))
+* **seed:** replace broken seed with fixed, made-up test data ([1a94571](https://github.com/perenstrom/awards-night/commit/1a9457121510101ecd026b9f68a1067bd9be8077))
+* **seed:** replace broken seed with fixed, made-up test data ([702d1d4](https://github.com/perenstrom/awards-night/commit/702d1d457b69b8d23ec407e619b8801b0642d373))
+
+
+### Bug Fixes
+
+* **admin:** await admin check in server actions ([7b340d2](https://github.com/perenstrom/awards-night/commit/7b340d2782ef3154933631da47850e3d6ce72ad8))
+* **admin:** await admin check in server actions ([50f242d](https://github.com/perenstrom/awards-night/commit/50f242d2d23c9f3474737348bcb4a9b31e7c993c))
+* **bets:** leave other groups' bets out of betting data ([37a65ef](https://github.com/perenstrom/awards-night/commit/37a65efa0d28b0230b37a2305626a671bbdeefde))
+* **deps:** update dependencies within current majors ([77a97e2](https://github.com/perenstrom/awards-night/commit/77a97e2e0fb3aad63a350a00d59b270790408d6a))
+* **deps:** update dependencies within current majors ([0622314](https://github.com/perenstrom/awards-night/commit/0622314a04a0df7c7d7adf74983f71b0322ed2d9))
+* **dev:** reject connection strings containing whitespace ([ad4584d](https://github.com/perenstrom/awards-night/commit/ad4584d792ec9e08980d4081ef1717a81443ccd0))
+* **fonts:** serve fonts from the repo instead of Google Fonts ([7cf8771](https://github.com/perenstrom/awards-night/commit/7cf8771dd2409003e3a0f23ed3efdc6b3529135d))
+* **fonts:** serve fonts from the repo instead of Google Fonts ([6c44a33](https://github.com/perenstrom/awards-night/commit/6c44a339878794ebb778b5d9ad5b798a4ecded4a))
+* **prisma:** stop npm install from running migrations ([63b817e](https://github.com/perenstrom/awards-night/commit/63b817e90a3ab32b815a9b63d3888aecea214920))
+* **prisma:** stop npm install from running migrations ([fccaf26](https://github.com/perenstrom/awards-night/commit/fccaf26e2954336a96537224cad619ccd00971ba))
+
 ## 4.7.0
 
 - Redesign start page
