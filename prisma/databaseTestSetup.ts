@@ -4,7 +4,7 @@ import { insertSeedData } from './insertSeedData';
 vi.mock('lib/auth0', () => ({ auth0: { getSession: vi.fn() } }));
 
 vi.mock('next/cache', () => ({
-  revalidateTag: vi.fn(),
+  updateTag: vi.fn(),
   unstable_cache: (fn: unknown) => fn
 }));
 

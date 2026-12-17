@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidateTag as nextRevalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 import { isAdmin } from 'lib/authorization';
 import { saveFilm, saveFilmByTmdbId } from 'lib/saveFilm';
 import { saveNominations } from 'lib/saveNominations';
@@ -35,7 +35,7 @@ export const createFilm = async (
   if (!imdb) return;
 
   const result = await saveFilm(imdb);
-  nextRevalidateTag(FILMS_CACHE_KEY);
+  updateTag(FILMS_CACHE_KEY);
 
   return result;
 };
@@ -50,7 +50,7 @@ export const createFilmByTmdb = async (
   if (!tmdbId) return;
 
   const result = await saveFilmByTmdbId(tmdbId);
-  nextRevalidateTag(FILMS_CACHE_KEY);
+  updateTag(FILMS_CACHE_KEY);
 
   return result;
 };
@@ -92,9 +92,9 @@ export const createNominations = async (
     nominees
   });
 
-  nextRevalidateTag(NOMINATIONS_CACHE_KEY);
-  nextRevalidateTag(YEAR_CACHE_KEY);
-  nextRevalidateTag(CATEGORIES_CACHE_KEY);
+  updateTag(NOMINATIONS_CACHE_KEY);
+  updateTag(YEAR_CACHE_KEY);
+  updateTag(CATEGORIES_CACHE_KEY);
   return result;
 };
 
@@ -168,9 +168,9 @@ export const setWinner = async (formData: FormData) => {
     ]);
   }
 
-  nextRevalidateTag(NOMINATIONS_CACHE_KEY);
-  nextRevalidateTag(YEAR_CACHE_KEY);
-  nextRevalidateTag(CATEGORIES_CACHE_KEY);
+  updateTag(NOMINATIONS_CACHE_KEY);
+  updateTag(YEAR_CACHE_KEY);
+  updateTag(CATEGORIES_CACHE_KEY);
 };
 
 export const closeYear = async (formData: FormData) => {
@@ -182,7 +182,7 @@ export const closeYear = async (formData: FormData) => {
 
   await closeYearPrisma(year);
 
-  nextRevalidateTag(YEAR_CACHE_KEY);
+  updateTag(YEAR_CACHE_KEY);
 };
 
 export const closeBetting = async (formData: FormData) => {
@@ -194,7 +194,7 @@ export const closeBetting = async (formData: FormData) => {
 
   await closeBettingPrisma(year);
 
-  nextRevalidateTag(YEAR_CACHE_KEY);
+  updateTag(YEAR_CACHE_KEY);
 };
 
 export const revalidateTag = async (
@@ -206,7 +206,7 @@ export const revalidateTag = async (
   const tag = formData.get('tag') as string;
   if (!tag) return;
 
-  nextRevalidateTag(tag);
+  updateTag(tag);
 
   return getStatusMessage('info', `Tag ${tag} revalidated.`);
 };
@@ -237,7 +237,7 @@ export const createGroup = async (
 
     await createGroupService(rawName, rawSlug, ownerId);
 
-    nextRevalidateTag('ALL_GROUPS_CACHE_KEY');
+    updateTag('ALL_GROUPS_CACHE_KEY');
     return getStatusMessage(
       'success',
       `Group "${rawName}" created successfully.`
@@ -270,8 +270,8 @@ export const addPlayerToGroup = async (
 
     await addPlayerToGroupService(playerId, groupId);
 
-    nextRevalidateTag('ALL_GROUPS_CACHE_KEY');
-    nextRevalidateTag('ALL_PLAYERS_CACHE_KEY');
+    updateTag('ALL_GROUPS_CACHE_KEY');
+    updateTag('ALL_PLAYERS_CACHE_KEY');
     return getStatusMessage('success', 'Player added to group.');
   } catch (error) {
     const errorMessage =
@@ -306,8 +306,8 @@ export const removePlayerFromGroup = async (
 
     await removePlayerFromGroupService(playerId, groupId);
 
-    nextRevalidateTag('ALL_GROUPS_CACHE_KEY');
-    nextRevalidateTag('ALL_PLAYERS_CACHE_KEY');
+    updateTag('ALL_GROUPS_CACHE_KEY');
+    updateTag('ALL_PLAYERS_CACHE_KEY');
     return getStatusMessage('success', 'Player removed from group.');
   } catch (error) {
     const errorMessage =
@@ -337,7 +337,7 @@ export const deleteGroup = async (
 
     await deleteGroupService(groupId);
 
-    nextRevalidateTag('ALL_GROUPS_CACHE_KEY');
+    updateTag('ALL_GROUPS_CACHE_KEY');
     return getStatusMessage('success', 'Group deleted successfully.');
   } catch (error) {
     const errorMessage =
@@ -403,9 +403,9 @@ export const createYear = async (
       return getStatusMessage('error', 'Failed to create year.');
     }
 
-    nextRevalidateTag(YEAR_CACHE_KEY);
-    nextRevalidateTag(CATEGORIES_CACHE_KEY);
-    nextRevalidateTag(NOMINATIONS_CACHE_KEY);
+    updateTag(YEAR_CACHE_KEY);
+    updateTag(CATEGORIES_CACHE_KEY);
+    updateTag(NOMINATIONS_CACHE_KEY);
 
     return getStatusMessage('success', `Year ${year} created successfully.`);
   } catch (error) {
