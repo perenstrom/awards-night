@@ -1,8 +1,8 @@
 ## Git flow
 
-- Branch features off `develop` as `feature/<name>`, and target PRs at `develop`, even though the default branch on GitHub is `master`.
-- Merging to `develop` deploys staging.
-- Merging `develop` to `master` deploys production.
+- Branch features off `main` as `feature/<name>`, and target PRs at `main`. PRs are squash-merged, and the PR title must be a Conventional Commit.
+- Merging to `main` deploys staging once the checks pass.
+- Merging the release PR that release-please keeps open releases and deploys production. See "Deploying" and "Releasing" in `README.md`.
 
 ## Verifying changes
 
