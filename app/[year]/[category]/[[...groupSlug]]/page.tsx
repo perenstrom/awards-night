@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { clsx } from 'clsx';
+import { yearParam } from '@/lib/yearParam';
 import { getNominationData } from '@/lib/getNominationData';
 import { BetIcon, BettingData, Nomination } from '@/types/nominations';
 import { NominatedFilm } from '@/components/presentationMode/NominatedFilm';
@@ -25,7 +26,7 @@ export default async function Page(props: Props) {
   const rawParams = await props.params;
   const params = z
     .object({
-      year: z.string(),
+      year: yearParam,
       category: z.string(),
       groupSlug: z.array(z.string()).optional()
     })
@@ -33,9 +34,7 @@ export default async function Page(props: Props) {
 
   if (params.success === false) redirect('/');
 
-  const nominationData = await getNominationData(
-    parseInt(params.data.year, 10)
-  );
+  const nominationData = await getNominationData(params.data.year);
   if (!nominationData) redirect('/');
   const {
     films,

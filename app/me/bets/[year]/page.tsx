@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { yearParam } from '@/lib/yearParam';
 import { getNominationData } from '@/lib/getNominationData';
 import { MainContainer } from '@/components/MainContainer';
 import { getLoggedInPlayer } from '@/lib/player';
@@ -23,14 +24,13 @@ export default async function Page(props: Props) {
   const rawParams = await props.params;
   const params = z
     .object({
-      year: z.string()
+      year: yearParam
     })
     .safeParse(rawParams);
 
   if (params.success === false) redirect('/admin');
-  const yearParam = params.data.year;
 
-  const nominationData = await getNominationData(parseInt(yearParam, 10));
+  const nominationData = await getNominationData(params.data.year);
   if (!nominationData) redirect('/admin');
 
   const player = await getLoggedInPlayer();

@@ -1,6 +1,7 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { yearParam } from '@/lib/yearParam';
 import { auth0 } from '@/lib/auth0';
 import { NominationsWrapper } from '@/components/presentationMode/NominationsWrapper';
 import { getLoggedInPlayer } from '@/lib/player';
@@ -31,7 +32,7 @@ export default async function CategoryLayout(
   const rawParams = await props.params;
   const params = z
     .object({
-      year: z.string(),
+      year: yearParam,
       category: z.string(),
       groupSlug: z.array(z.string()).optional()
     })
@@ -45,9 +46,7 @@ export default async function CategoryLayout(
   const player = await getLoggedInPlayer();
   if (!player) redirect('/');
 
-  const nominationData = await getNominationData(
-    parseInt(params.data.year, 10)
-  );
+  const nominationData = await getNominationData(params.data.year);
   if (!nominationData) redirect('/');
   const { year, categories: normalizedCategories } = nominationData;
 
