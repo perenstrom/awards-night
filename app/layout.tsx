@@ -2,6 +2,11 @@ import './global.css';
 import { Metadata } from 'next';
 import localFont from 'next/font/local';
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const title = 'Awards Night – Social prediction for the Academy Awards';
 export const metadata: Metadata = {
   title: process.env.NODE_ENV !== 'production' ? `DEV: ${title}` : title
