@@ -21,6 +21,7 @@ import { getCategoryWithNominationsForYear } from '@/services/prisma/categories'
 import {
   ALL_GROUPS_CACHE_KEY,
   ALL_PLAYERS_CACHE_KEY,
+  GROUPS_FOR_PLAYER_CACHE_KEY,
   addPlayerToGroup as addPlayerToGroupPrisma,
   createGroup as createGroupPrisma,
   deleteGroup as deleteGroupPrisma,
@@ -30,8 +31,10 @@ import {
   closeYear as closeYearPrisma,
   closeBetting as closeBettingPrisma,
   createYear as createYearPrisma,
-  getYear
+  getYear,
+  YEARS_CACHE_KEY
 } from '@/services/prisma/years';
+import { PLAYERS_WITH_BETS_CACHE_KEY } from '@/services/prisma/players';
 
 export const createFilm = async (
   previousState: StatusMessage | null | undefined,
@@ -272,6 +275,8 @@ export const addPlayerToGroup = async (
 
     updateTag(ALL_GROUPS_CACHE_KEY);
     updateTag(ALL_PLAYERS_CACHE_KEY);
+    updateTag(GROUPS_FOR_PLAYER_CACHE_KEY);
+    updateTag(PLAYERS_WITH_BETS_CACHE_KEY);
     return getStatusMessage('success', 'Player added to group.');
   } catch (error) {
     const errorMessage =
@@ -305,6 +310,8 @@ export const removePlayerFromGroup = async (
 
     updateTag(ALL_GROUPS_CACHE_KEY);
     updateTag(ALL_PLAYERS_CACHE_KEY);
+    updateTag(GROUPS_FOR_PLAYER_CACHE_KEY);
+    updateTag(PLAYERS_WITH_BETS_CACHE_KEY);
     return getStatusMessage('success', 'Player removed from group.');
   } catch (error) {
     const errorMessage =
@@ -397,6 +404,7 @@ export const createYear = async (
     }
 
     updateTag(YEAR_CACHE_KEY);
+    updateTag(YEARS_CACHE_KEY);
     updateTag(CATEGORIES_CACHE_KEY);
     updateTag(NOMINATIONS_CACHE_KEY);
 
