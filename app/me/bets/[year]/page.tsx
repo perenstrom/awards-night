@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
@@ -7,15 +8,12 @@ import { getNominationData } from '@/lib/getNominationData';
 import { MainContainer } from '@/components/MainContainer';
 import { getLoggedInPlayer } from '@/lib/player';
 import { NominationList } from '@/components/NominationList';
+import { getYears } from '@/services/prisma';
 import { getBetsForPlayerCached } from '@/services/prisma/bets';
 import { Typography } from '@/components/base/Typography';
 import { Button } from '@/components/ui/button';
+import { NominationData } from '@/types/nominations';
 import { setBet } from '../actions';
-
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
 
 export const metadata: Metadata = {
   title: 'My predictions – Awards Night'
@@ -25,31 +23,51 @@ interface Props {
   params: Promise<{ year: string }>;
 }
 
-export default async function Page(props: Props) {
-  const rawParams = await props.params;
-  const params = z
-    .object({
-      year: yearParam
-    })
-    .safeParse(rawParams);
+export async function generateStaticParams() {
+  const years = await getYears();
+  return years.map(({ year }) => ({ year: String(year) }));
+}
 
-  if (params.success === false) notFound();
-
-  const nominationData = await getNominationData(params.data.year);
-  if (!nominationData) notFound();
-
+const PlayerNominationList = async ({
+  nominationData
+}: {
+  nominationData: NominationData;
+}) => {
   const player = await getLoggedInPlayer();
   if (!player) redirect('/');
 
-  const { year, categories } = nominationData;
-
+  const { year } = nominationData;
   const bets = await getBetsForPlayerCached(player.id, year.year);
+
+  return (
+    <NominationList
+      formAction={setBet}
+      nominationData={nominationData}
+      playerBets={bets}
+      actionDisabled={!year.bettingOpen}
+    />
+  );
+};
+
+const YearPredictions = async ({ params }: Props) => {
+  const parsedParams = z
+    .object({
+      year: yearParam
+    })
+    .safeParse(await params);
+
+  if (parsedParams.success === false) notFound();
+
+  const nominationData = await getNominationData(parsedParams.data.year);
+  if (!nominationData) notFound();
+
+  const { year, categories } = nominationData;
 
   // Go to presentation mode without group slug - let the presentation mode handle group selection
   const presentationUrl = `/${year.year}/${Object.values(categories)[0].slug}`;
 
   return (
-    <MainContainer>
+    <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <Typography variant="h1" noMargin={true} color="white">
           {year.bettingOpen
@@ -67,12 +85,28 @@ export default async function Page(props: Props) {
           </Button>
         </div>
       </div>
-      <NominationList
-        formAction={setBet}
-        nominationData={nominationData}
-        playerBets={bets}
-        actionDisabled={!year.bettingOpen}
-      />
+      <Suspense
+        fallback={
+          <NominationList
+            formAction={setBet}
+            nominationData={nominationData}
+            playerBets={[]}
+            actionDisabled={true}
+          />
+        }
+      >
+        <PlayerNominationList nominationData={nominationData} />
+      </Suspense>
+    </>
+  );
+};
+
+export default function Page(props: Props) {
+  return (
+    <MainContainer>
+      <Suspense>
+        <YearPredictions params={props.params} />
+      </Suspense>
     </MainContainer>
   );
 }

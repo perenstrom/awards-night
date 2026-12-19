@@ -9,6 +9,11 @@ vi.mock('next/cache', () => ({
   cacheLife: vi.fn()
 }));
 
+vi.mock('next/server', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('next/server')>()),
+  connection: vi.fn()
+}));
+
 beforeEach(async () => {
   vi.resetAllMocks();
 

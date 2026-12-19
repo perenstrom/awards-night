@@ -8,6 +8,7 @@ import {
   FILMS_CACHE_KEY,
   GROUP_BY_SLUG_CACHE_KEY,
   GROUPS_FOR_PLAYER_CACHE_KEY,
+  PLAYER_BY_AUTH_ID_CACHE_KEY,
   PLAYERS_WITH_BETS_CACHE_KEY,
   YEAR_CACHE_KEY,
   YEARS_CACHE_KEY
@@ -25,7 +26,11 @@ import {
   getGroupBySlug,
   getGroupsForPlayer
 } from '@/services/prisma/groups';
-import { getPlayersWithBetsForGroup } from '@/services/prisma/players';
+import prisma from '@/lib/prisma';
+import {
+  getPlayerByAuth0Id,
+  getPlayersWithBetsForGroup
+} from '@/services/prisma/players';
 import { getYears } from '@/services/prisma/years';
 
 vi.mock('next/cache', () => ({ cacheTag: vi.fn(), cacheLife: vi.fn() }));
@@ -92,4 +97,31 @@ describe('cached functions', () => {
       expect(cacheLife).toHaveBeenCalledWith('max');
     }
   );
+});
+
+describe('getPlayerByAuth0Id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('keeps a found player until the tag is cleared', async () => {
+    vi.mocked(prisma.player.findUnique).mockResolvedValueOnce({
+      id: 1,
+      auth0UserId: 'auth0|rolf',
+      name: 'Rolf Regular',
+      groups: []
+    } as never);
+
+    await getPlayerByAuth0Id('auth0|rolf');
+
+    expect(cacheTag).toHaveBeenCalledWith(PLAYER_BY_AUTH_ID_CACHE_KEY);
+    expect(cacheLife).toHaveBeenLastCalledWith('max');
+  });
+
+  it('keeps a missing player only briefly, since players are added outside the app', async () => {
+    await getPlayerByAuth0Id('auth0|unknown');
+
+    expect(cacheTag).toHaveBeenCalledWith(PLAYER_BY_AUTH_ID_CACHE_KEY);
+    expect(cacheLife).toHaveBeenLastCalledWith('seconds');
+  });
 });

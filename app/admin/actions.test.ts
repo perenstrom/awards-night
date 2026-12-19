@@ -183,6 +183,7 @@ describe('called by an admin', () => {
     expect(prisma.playerToGroup.create).toHaveBeenCalledOnce();
     expect(updateTag).toHaveBeenCalledWith('GROUPS_FOR_PLAYER_CACHE_KEY');
     expect(updateTag).toHaveBeenCalledWith('PLAYERS_WITH_BETS_CACHE_KEY');
+    expect(updateTag).toHaveBeenCalledWith('PLAYER_BY_AUTH_ID_CACHE_KEY');
   });
 
   it('removePlayerFromGroup clears the cached group memberships', async () => {
@@ -196,5 +197,6 @@ describe('called by an admin', () => {
     expect(prisma.playerToGroup.delete).toHaveBeenCalledOnce();
     expect(updateTag).toHaveBeenCalledWith('GROUPS_FOR_PLAYER_CACHE_KEY');
     expect(updateTag).toHaveBeenCalledWith('PLAYERS_WITH_BETS_CACHE_KEY');
+    expect(updateTag).toHaveBeenCalledWith('PLAYER_BY_AUTH_ID_CACHE_KEY');
   });
 });
