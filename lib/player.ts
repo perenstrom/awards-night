@@ -1,17 +1,14 @@
+import { cache } from 'react';
+import { connection } from 'next/server';
 import { getPlayerByAuth0Id } from '@/services/prisma/players';
 import { auth0 } from './auth0';
 
-export const getLoggedInPlayer = async () => {
+export const getLoggedInPlayer = cache(async () => {
+  await connection();
   const session = await auth0.getSession();
-  const user = session?.user ?? null;
-  const auth0id = user?.sub as string;
+  const auth0id = session?.user?.sub;
 
-  if (!auth0id) {
-    console.log('No auth0id found on user session');
+  if (!auth0id) return null;
 
-    return null;
-  }
-  const player = await getPlayerByAuth0Id(auth0id);
-
-  return player;
-};
+  return getPlayerByAuth0Id(auth0id);
+});

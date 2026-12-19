@@ -1,10 +1,9 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { getAllNominationData } from '@/lib/getNominationData';
-import { playerIdKey } from '@/lib/authorization';
 import { getBettingDataForPlayer } from '@/lib/getBettingData';
 import { YearCard } from '@/components/dashboard/YearCard';
-import { auth0 } from '@/lib/auth0';
+import { getLoggedInPlayer } from '@/lib/player';
 import YearListWrapper from './YearListWrapper';
 
 const betsForYear = (
@@ -17,13 +16,12 @@ const betsForYear = (
 };
 
 export default async function YearList() {
-  const session = await auth0.getSession();
-  if (!session) redirect('/');
+  const player = await getLoggedInPlayer();
+  if (!player) redirect('/');
 
-  const playerId = session.user[playerIdKey] as number;
   const nominationData = await getAllNominationData();
 
-  const bettingData = await getBettingDataForPlayer(playerId, nominationData);
+  const bettingData = await getBettingDataForPlayer(player.id, nominationData);
 
   return (
     <YearListWrapper>
