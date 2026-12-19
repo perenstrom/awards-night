@@ -1,7 +1,6 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { auth0 } from '@/lib/auth0';
 import { NominationsWrapper } from '@/components/presentationMode/NominationsWrapper';
 import { getLoggedInPlayer } from '@/lib/player';
 import { BettingData } from '@/types/nominations';
@@ -25,9 +24,6 @@ export default async function CategoryLayout(
     children?: React.ReactNode;
   }
 ) {
-  const session = await auth0.getSession();
-  if (!session) redirect('/');
-
   const rawParams = await props.params;
   const params = z
     .object({
