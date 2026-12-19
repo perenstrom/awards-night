@@ -29,7 +29,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run db:test:reseed
       - run: npm run build
+        env:
+          DB_CONNECTION_STRING: postgresql://postgres:postgres@127.0.0.1:54338/awards_night?sslmode=disable
 
   database-tests:
     runs-on: ubuntu-latest

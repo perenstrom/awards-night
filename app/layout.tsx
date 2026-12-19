@@ -1,8 +1,6 @@
 import './global.css';
 import { Metadata } from 'next';
-import { Auth0Provider } from '@auth0/nextjs-auth0';
 import localFont from 'next/font/local';
-import { auth0 } from '@/lib/auth0';
 
 const title = 'Awards Night – Social prediction for the Academy Awards';
 export const metadata: Metadata = {
@@ -38,13 +36,11 @@ const cormorantGaramond = localFont({
   adjustFontFallback: 'Times New Roman'
 });
 
-export default async function RootLayout({
+export default function RootLayout({
   children
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth0.getSession();
-
   return (
     <html
       lang="en"
@@ -78,9 +74,7 @@ export default async function RootLayout({
         <meta name="msapplication-TileColor" content="#bba267" />
         <meta name="theme-color" content="#bba267" />
       </head>
-      <body className="dark">
-        <Auth0Provider user={session?.user}>{children}</Auth0Provider>
-      </body>
+      <body className="dark">{children}</body>
     </html>
   );
 }

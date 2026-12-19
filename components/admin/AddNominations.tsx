@@ -9,7 +9,7 @@ import { AddNominationsForm } from './AddNominationsForm';
 
 const getCategories = unstable_cache(
   async (categories: string[]) => prismaGetCategories(categories),
-  [],
+  ['components/admin/AddNominations:getCategories'],
   { tags: [CATEGORIES_CACHE_KEY] }
 );
 

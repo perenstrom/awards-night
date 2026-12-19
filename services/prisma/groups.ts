@@ -23,7 +23,7 @@ export const getGroupBySlug = unstable_cache(
       return prismaMap.group.fromPrisma(result);
     }
   },
-  [],
+  ['services/prisma/groups:getGroupBySlug'],
   { tags: [GROUP_BY_SLUG_CACHE_KEY] }
 );
 
@@ -51,7 +51,7 @@ export const getGroupsForPlayer = unstable_cache(
       );
     }
   },
-  [],
+  ['services/prisma/groups:getGroupsForPlayer'],
   { tags: [GROUPS_FOR_PLAYER_CACHE_KEY] }
 );
 
@@ -71,7 +71,7 @@ export const getAllGroups = unstable_cache(
 
     return result.map((group) => prismaMap.group.fromPrisma(group));
   },
-  [],
+  ['services/prisma/groups:getAllGroups'],
   { tags: [ALL_GROUPS_CACHE_KEY] }
 );
 
@@ -92,7 +92,7 @@ export const getAllPlayers = unstable_cache(
       prismaMap.playerWithGroups.fromPrisma(player)
     );
   },
-  [],
+  ['services/prisma/groups:getAllPlayers'],
   { tags: [ALL_PLAYERS_CACHE_KEY] }
 );
 

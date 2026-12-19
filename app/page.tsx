@@ -1,6 +1,15 @@
+import { Suspense } from 'react';
 import { Mail } from 'lucide-react';
-import { LoginLink } from '@/components/LoginLink';
-import { GetStartedButton } from './_components/GetStartedButton';
+import { LoginLink, LoginLinkPlaceholder } from '@/components/LoginLink';
+import {
+  GetStartedButton,
+  GetStartedButtonPlaceholder
+} from './_components/GetStartedButton';
+
+const loginWrapperClassName =
+  'leading-none transition-opacity duration-300 ease-in';
+const loginLinkClassName =
+  'font-bebas-neue text-[13px] tracking-[0.15em] text-white/75 no-underline';
 
 const features = [
   {
@@ -37,10 +46,19 @@ export default function Page() {
 
         {/* Login – top right */}
         <div className="relative z-10 flex justify-end p-6 lg:p-8">
-          <LoginLink
-            className="leading-none transition-opacity duration-300 ease-in"
-            linkClassName="font-bebas-neue text-[13px] tracking-[0.15em] text-white/75 no-underline"
-          />
+          <Suspense
+            fallback={
+              <LoginLinkPlaceholder
+                className={loginWrapperClassName}
+                linkClassName={loginLinkClassName}
+              />
+            }
+          >
+            <LoginLink
+              className={loginWrapperClassName}
+              linkClassName={loginLinkClassName}
+            />
+          </Suspense>
         </div>
 
         {/* Branding – bottom */}
@@ -95,7 +113,9 @@ export default function Page() {
         </ol>
 
         <div className="flex gap-3 flex-wrap">
-          <GetStartedButton />
+          <Suspense fallback={<GetStartedButtonPlaceholder />}>
+            <GetStartedButton />
+          </Suspense>
           <a
             href="mailto:hello@awardsnight.app"
             className="font-bebas-neue text-[16px] lg:text-[17px] tracking-[0.15em] border border-gold text-gold px-8 lg:px-10 py-3.5 inline-flex items-center gap-2 no-underline"
