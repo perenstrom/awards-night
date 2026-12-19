@@ -167,4 +167,33 @@ describe('called by an admin', () => {
     });
     expect(updateTag).toHaveBeenCalledWith('NOMINATIONS_CACHE_KEY');
   });
+
+  it('createYear clears the cached year list', async () => {
+    vi.mocked(prisma.year.create).mockResolvedValue({ year: 2026 } as never);
+
+    await callsWithValidInput.createYear();
+
+    expect(updateTag).toHaveBeenCalledWith('YEARS_CACHE_KEY');
+  });
+
+  it('addPlayerToGroup clears the cached group memberships', async () => {
+    await callsWithValidInput.addPlayerToGroup();
+
+    expect(prisma.playerToGroup.create).toHaveBeenCalledOnce();
+    expect(updateTag).toHaveBeenCalledWith('GROUPS_FOR_PLAYER_CACHE_KEY');
+    expect(updateTag).toHaveBeenCalledWith('PLAYERS_WITH_BETS_CACHE_KEY');
+  });
+
+  it('removePlayerFromGroup clears the cached group memberships', async () => {
+    vi.mocked(prisma.playerToGroup.findMany).mockResolvedValue([
+      { playerId: 1, groupId: 1 },
+      { playerId: 1, groupId: 2 }
+    ] as never);
+
+    await callsWithValidInput.removePlayerFromGroup();
+
+    expect(prisma.playerToGroup.delete).toHaveBeenCalledOnce();
+    expect(updateTag).toHaveBeenCalledWith('GROUPS_FOR_PLAYER_CACHE_KEY');
+    expect(updateTag).toHaveBeenCalledWith('PLAYERS_WITH_BETS_CACHE_KEY');
+  });
 });
