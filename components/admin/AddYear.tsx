@@ -5,7 +5,7 @@ import { AddYearForm } from './AddYearForm';
 
 const getCategories = unstable_cache(
   async (categories: string[]) => prismaGetCategories(categories),
-  [],
+  ['components/admin/AddYear:getCategories'],
   { tags: [CATEGORIES_CACHE_KEY] }
 );
 

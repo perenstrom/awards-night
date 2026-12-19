@@ -20,14 +20,14 @@ import { calculateCompletedCategories } from '@/utils/nominations';
 export const YEAR_CACHE_KEY = 'YEAR_CACHE_KEY';
 const getYear = unstable_cache(
   async (year: number) => prismaGetYear(year),
-  [],
+  ['lib/getNominationData:getYear'],
   { tags: [YEAR_CACHE_KEY] }
 );
 
 export const CATEGORIES_CACHE_KEY = 'CATEGORIES_CACHE_KEY';
 const getCategories = unstable_cache(
   async (categories: string[]) => prismaGetCategories(categories),
-  [],
+  ['lib/getNominationData:getCategories'],
   { tags: [CATEGORIES_CACHE_KEY] }
 );
 
@@ -40,7 +40,7 @@ const getNominations = unstable_cache(
 
     return unfilteredNominations.filter((n) => !!n);
   },
-  [],
+  ['lib/getNominationData:getNominations'],
   { tags: [NOMINATIONS_CACHE_KEY] }
 );
 
@@ -50,7 +50,7 @@ const getFilms = unstable_cache(
     const films = await Promise.all(ids.map((id) => getFilm(id)));
     return films.filter((f) => !!f);
   },
-  [],
+  ['lib/getNominationData:getFilms'],
   { tags: [FILMS_CACHE_KEY] }
 );
 

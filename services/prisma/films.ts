@@ -44,7 +44,7 @@ export const getFilms = unstable_cache(
         .sort((a, b) => a.name.localeCompare(b.name));
     }
   }),
-  [],
+  ['services/prisma/films:getFilms'],
   { tags: ['FILMS_CACHE_KEY'] }
 );
 

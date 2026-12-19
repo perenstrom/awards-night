@@ -31,7 +31,7 @@ export const getPlayersWithBetsForGroup = unstable_cache(
       );
     }
   },
-  [],
+  ['services/prisma/players:getPlayersWithBetsForGroup'],
   { tags: [PLAYERS_WITH_BETS_CACHE_KEY] }
 );
 
