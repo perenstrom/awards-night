@@ -18,12 +18,16 @@ import {
   NOMINATIONS_CACHE_KEY
 } from '@/lib/getNominationData';
 
-const getNominationCached = unstable_cache(getNomination, [], {
-  tags: [NOMINATIONS_CACHE_KEY]
-});
+const getNominationCached = unstable_cache(
+  getNomination,
+  ['app/me/bets/actions:getNominationCached'],
+  {
+    tags: [NOMINATIONS_CACHE_KEY]
+  }
+);
 const getCategoryWithNominationsForYearCached = unstable_cache(
   getCategoryWithNominationsForYear,
-  [],
+  ['app/me/bets/actions:getCategoryWithNominationsForYearCached'],
   { tags: [NOMINATIONS_CACHE_KEY, CATEGORIES_CACHE_KEY] }
 );
 

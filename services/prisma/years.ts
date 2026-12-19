@@ -46,7 +46,7 @@ export const getYears = unstable_cache(
       return result.map((year) => prismaMap.baseYear.fromPrisma(year));
     }
   }),
-  [],
+  ['services/prisma/years:getYears'],
   { tags: [YEARS_CACHE_KEY] }
 );
 

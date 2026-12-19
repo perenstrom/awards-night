@@ -75,7 +75,7 @@ export const getBetsForNominations = unstable_cache(
       return result.map((bet) => prismaMap.bet.fromPrisma(bet));
     }
   }),
-  [],
+  ['services/prisma/bets:getBetsForNominations'],
   { tags: [BETS_FOR_NOMINATIONS_CACHE_KEY] }
 );
 
@@ -108,9 +108,13 @@ export const getBetsForPlayer = cache(
   }
 );
 export const BETS_FOR_PLAYER_CACHE_KEY = 'BETS_FOR_PLAYER_CACHE_KEY';
-export const getBetsForPlayerCached = unstable_cache(getBetsForPlayer, [], {
-  tags: [BETS_FOR_PLAYER_CACHE_KEY]
-});
+export const getBetsForPlayerCached = unstable_cache(
+  getBetsForPlayer,
+  ['services/prisma/bets:getBetsForPlayerCached'],
+  {
+    tags: [BETS_FOR_PLAYER_CACHE_KEY]
+  }
+);
 
 export const updateBet = async (
   betId: number,
