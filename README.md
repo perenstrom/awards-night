@@ -35,7 +35,7 @@ All clones and worktrees on a machine share the same test database. `npm run dev
 
 ## Deploying
 
-Awards Night runs as two Coolify apps, staging and production. Coolify's own auto-deploy is off for both, so GitHub Actions is the only thing that triggers a deploy. Each app's Build Command is `npx prisma migrate deploy && npm run build`, so migrations run before the new code goes live.
+Awards Night runs as two Coolify apps, staging and production. Coolify's own auto-deploy is off for both, so GitHub Actions is the only thing that triggers a deploy. Each app's Build Command is `npx prisma migrate deploy && npm run build`, so migrations run before the new code goes live. Both apps mark `DB_CONNECTION_STRING` as available at build time in their environment variables, since `prisma migrate deploy` and `next build` both read the database. CI's `build` job builds against the seeded test database instead.
 
 - **Staging** deploys when a push to `main` passes the checks (the `deploy-staging` job in `.github/workflows/checks.yml`).
 - **Production** deploys when a release PR is merged (see [Releasing](#releasing)), or when someone runs the "Deploy to production" workflow (`.github/workflows/deploy-production.yml`) by hand. Either way the workflow refuses any ref but `main`, waits until `verify`, `build`, `database-tests` and `browser-tests` are green on the commit it deploys, moves the `production` branch to that commit, triggers the deploy, waits for Coolify to report it finished, and fails unless Coolify deployed that exact commit.
