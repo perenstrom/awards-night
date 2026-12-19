@@ -22,6 +22,8 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    env:
+      DB_CONNECTION_STRING: postgresql://postgres:postgres@127.0.0.1:54338/awards_night?sslmode=disable
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -30,9 +32,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run db:test:reseed
-      - run: npm run build
-        env:
-          DB_CONNECTION_STRING: postgresql://postgres:postgres@127.0.0.1:54338/awards_night?sslmode=disable
+      - id: build
+        run: npm run build
+      - name: Debug prerender errors (never deployed)
+        if: failure() && steps.build.outcome == 'failure'
+        run: npx next build --debug-prerender
 
   database-tests:
     runs-on: ubuntu-latest

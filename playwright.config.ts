@@ -35,6 +35,7 @@ export default defineConfig({
       url: appUrl,
       timeout: 180_000,
       env: {
+        EXPOSE_TESTING_API: '1',
         TMDB_BASE_URL: `${fakeTmdbUrl}/3`,
         TMDB_POSTER_BASE_URL: `${fakeTmdbUrl}/t/p/w342`
       }
