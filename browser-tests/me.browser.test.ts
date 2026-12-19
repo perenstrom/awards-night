@@ -28,23 +28,29 @@ test("a year's predictions show the nominations before the player's bets and yea
 }) => {
   await logIn(context, 'player');
 
+  const heading = page.getByRole('heading', { name: '2026 predictions' });
   const nomination = page.getByRole('button', { name: 'Reinhold Pascoe' });
   const otherYear = page.locator('a[href="/me/bets/2025"]');
 
-  await instant(
-    page,
-    async () => {
-      await page.goto('/me/bets/2026');
+  // Other tests clear the year data tags, which expires the prerendered page
+  // until a visit renders it again.
+  await expect(async () => {
+    await page.goto('/me/bets/2026');
+    await expect(heading).toBeVisible();
 
-      await expect(
-        page.getByRole('heading', { name: '2026 predictions' })
-      ).toBeVisible();
-      await expect(nomination).toBeVisible();
-      await expect(nomination).toBeDisabled();
-      await expect(otherYear).toHaveCount(0);
-    },
-    { baseURL }
-  );
+    await instant(
+      page,
+      async () => {
+        await page.goto('/me/bets/2026');
+
+        await expect(heading).toBeVisible({ timeout: 1000 });
+        await expect(nomination).toBeVisible();
+        await expect(nomination).toBeDisabled();
+        await expect(otherYear).toHaveCount(0);
+      },
+      { baseURL }
+    );
+  }).toPass({ timeout: 15000 });
 
   await expect(nomination).toBeEnabled();
   await expect(otherYear).toBeVisible();
