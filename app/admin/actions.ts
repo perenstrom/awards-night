@@ -19,6 +19,14 @@ import { getNomination, updateNomination } from '@/services/prisma/nominations';
 import { getStatusMessage } from '@/utils/statusMessages';
 import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
 import {
+  ALL_GROUPS_CACHE_KEY,
+  ALL_PLAYERS_CACHE_KEY,
+  addPlayerToGroup as addPlayerToGroupPrisma,
+  createGroup as createGroupPrisma,
+  deleteGroup as deleteGroupPrisma,
+  removePlayerFromGroup as removePlayerFromGroupPrisma
+} from '@/services/prisma/groups';
+import {
   closeYear as closeYearPrisma,
   closeBetting as closeBettingPrisma,
   createYear as createYearPrisma,
@@ -231,13 +239,9 @@ export const createGroup = async (
   }
 
   try {
-    const { createGroup: createGroupService } = await import(
-      '@/services/prisma/groups'
-    );
+    await createGroupPrisma(rawName, rawSlug, ownerId);
 
-    await createGroupService(rawName, rawSlug, ownerId);
-
-    updateTag('ALL_GROUPS_CACHE_KEY');
+    updateTag(ALL_GROUPS_CACHE_KEY);
     return getStatusMessage(
       'success',
       `Group "${rawName}" created successfully.`
@@ -264,14 +268,10 @@ export const addPlayerToGroup = async (
     const playerId = parseInt(rawPlayerId, 10);
     const groupId = parseInt(rawGroupId, 10);
 
-    const { addPlayerToGroup: addPlayerToGroupService } = await import(
-      '@/services/prisma/groups'
-    );
+    await addPlayerToGroupPrisma(playerId, groupId);
 
-    await addPlayerToGroupService(playerId, groupId);
-
-    updateTag('ALL_GROUPS_CACHE_KEY');
-    updateTag('ALL_PLAYERS_CACHE_KEY');
+    updateTag(ALL_GROUPS_CACHE_KEY);
+    updateTag(ALL_PLAYERS_CACHE_KEY);
     return getStatusMessage('success', 'Player added to group.');
   } catch (error) {
     const errorMessage =
@@ -301,13 +301,10 @@ export const removePlayerFromGroup = async (
     const playerId = parseInt(rawPlayerId, 10);
     const groupId = parseInt(rawGroupId, 10);
 
-    const { removePlayerFromGroup: removePlayerFromGroupService } =
-      await import('@/services/prisma/groups');
+    await removePlayerFromGroupPrisma(playerId, groupId);
 
-    await removePlayerFromGroupService(playerId, groupId);
-
-    updateTag('ALL_GROUPS_CACHE_KEY');
-    updateTag('ALL_PLAYERS_CACHE_KEY');
+    updateTag(ALL_GROUPS_CACHE_KEY);
+    updateTag(ALL_PLAYERS_CACHE_KEY);
     return getStatusMessage('success', 'Player removed from group.');
   } catch (error) {
     const errorMessage =
@@ -331,13 +328,9 @@ export const deleteGroup = async (
   try {
     const groupId = parseInt(rawGroupId, 10);
 
-    const { deleteGroup: deleteGroupService } = await import(
-      '@/services/prisma/groups'
-    );
+    await deleteGroupPrisma(groupId);
 
-    await deleteGroupService(groupId);
-
-    updateTag('ALL_GROUPS_CACHE_KEY');
+    updateTag(ALL_GROUPS_CACHE_KEY);
     return getStatusMessage('success', 'Group deleted successfully.');
   } catch (error) {
     const errorMessage =
