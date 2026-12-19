@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { z } from 'zod';
 import { notFound } from 'next/navigation';
@@ -6,15 +7,17 @@ import { yearParam } from '@/lib/yearParam';
 import { MainContainer } from '@/components/MainContainer';
 import { getNominationData } from '@/lib/getNominationData';
 import { Typography } from '@/components/base/Typography';
-
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
+import { getYears } from '@/services/prisma';
 
 type Props = {
-  params: Promise<{ year: number }>;
+  params: Promise<{ year: string }>;
 };
+
+export async function generateStaticParams() {
+  const years = await getYears();
+  return years.map(({ year }) => ({ year: String(year) }));
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   return {
@@ -22,22 +25,21 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 }
 
-export default async function Page(props: Props) {
-  const rawParams = await props.params;
-  const params = z
+const Nominations = async ({ params }: Props) => {
+  const parsedParams = z
     .object({
       year: yearParam
     })
-    .safeParse(rawParams);
+    .safeParse(await params);
 
-  if (params.success === false) notFound();
+  if (parsedParams.success === false) notFound();
 
-  const nominationData = await getNominationData(params.data.year);
+  const nominationData = await getNominationData(parsedParams.data.year);
   if (!nominationData) notFound();
   const { year } = nominationData;
 
   return (
-    <MainContainer>
+    <>
       <Typography variant="h1" color="white">
         Nominations for {year.year}
       </Typography>
@@ -48,6 +50,16 @@ export default async function Page(props: Props) {
           </li>
         ))}
       </ul>
+    </>
+  );
+};
+
+export default function Page(props: Props) {
+  return (
+    <MainContainer>
+      <Suspense>
+        <Nominations params={props.params} />
+      </Suspense>
     </MainContainer>
   );
 }
