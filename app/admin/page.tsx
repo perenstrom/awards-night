@@ -10,6 +10,11 @@ import { Typography } from '@/components/base/Typography';
 import { RevalidateTag } from '@/components/admin/RevalidateTag';
 import { GroupAdmin } from '@/components/admin/GroupAdmin';
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export const metadata: Metadata = {
   title: 'Admin dashboard – Awards Night'
 };
