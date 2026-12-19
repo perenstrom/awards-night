@@ -1,7 +1,12 @@
 import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 import {
-  getCategories as prismaGetCategories,
+  FILMS_CACHE_KEY,
+  NOMINATIONS_CACHE_KEY,
+  YEAR_CACHE_KEY
+} from '@/lib/cacheTags';
+import {
+  getCategories,
   getFilm,
   getYear as prismaGetYear,
   getYears
@@ -17,21 +22,12 @@ import {
 import { Nullable } from '@/types/utilityTypes';
 import { calculateCompletedCategories } from '@/utils/nominations';
 
-export const YEAR_CACHE_KEY = 'YEAR_CACHE_KEY';
 const getYear = unstable_cache(
   async (year: number) => prismaGetYear(year),
   ['lib/getNominationData:getYear'],
   { tags: [YEAR_CACHE_KEY] }
 );
 
-export const CATEGORIES_CACHE_KEY = 'CATEGORIES_CACHE_KEY';
-const getCategories = unstable_cache(
-  async (categories: string[]) => prismaGetCategories(categories),
-  ['lib/getNominationData:getCategories'],
-  { tags: [CATEGORIES_CACHE_KEY] }
-);
-
-export const NOMINATIONS_CACHE_KEY = 'NOMINATIONS_CACHE_KEY';
 const getNominations = unstable_cache(
   async (nominationIDs: number[]) => {
     const unfilteredNominations = await Promise.all(
@@ -44,7 +40,6 @@ const getNominations = unstable_cache(
   { tags: [NOMINATIONS_CACHE_KEY] }
 );
 
-export const FILMS_CACHE_KEY = 'FILMS_CACHE_KEY';
 const getFilms = unstable_cache(
   async (ids: string[]) => {
     const films = await Promise.all(ids.map((id) => getFilm(id)));

@@ -1,4 +1,6 @@
 import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
+import { CATEGORIES_CACHE_KEY } from '@/lib/cacheTags';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
 import type { Category, Nomination } from '@/types/nominations';
@@ -32,8 +34,8 @@ export const getCategoryWithNominationsForYear = cache(
   }
 );
 
-export const getCategories = cache(
-  async (categories: string[]): Promise<Category[]> => {
+export const getCategories = unstable_cache(
+  cache(async (categories: string[]): Promise<Category[]> => {
     console.log('Getting categories');
     const args: Prisma.CategoryFindManyArgs =
       categories.length > 0
@@ -63,7 +65,9 @@ export const getCategories = cache(
 
       return addAdjacentCategories(formattedCategories);
     }
-  }
+  }),
+  ['services/prisma/categories:getCategories'],
+  { tags: [CATEGORIES_CACHE_KEY] }
 );
 
 export const getCategoriesWithNominationsForYear = cache(

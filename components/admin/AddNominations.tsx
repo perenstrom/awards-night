@@ -1,17 +1,5 @@
-import { unstable_cache } from 'next/cache';
-import {
-  getCategories as prismaGetCategories,
-  getFilms,
-  getYears
-} from '@/services/prisma';
-import { CATEGORIES_CACHE_KEY } from '@/lib/getNominationData';
+import { getCategories, getFilms, getYears } from '@/services/prisma';
 import { AddNominationsForm } from './AddNominationsForm';
-
-const getCategories = unstable_cache(
-  async (categories: string[]) => prismaGetCategories(categories),
-  ['components/admin/AddNominations:getCategories'],
-  { tags: [CATEGORIES_CACHE_KEY] }
-);
 
 export const AddNominations = async () => {
   const categories = await getCategories([]);

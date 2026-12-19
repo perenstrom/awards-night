@@ -1,5 +1,9 @@
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
+import {
+  BETS_FOR_NOMINATIONS_CACHE_KEY,
+  BETS_FOR_PLAYER_CACHE_KEY
+} from '@/lib/cacheTags';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
 import { Bet } from '@/types/nominations';
@@ -58,7 +62,6 @@ export const getBet = cache(
   }
 );
 
-export const BETS_FOR_NOMINATIONS_CACHE_KEY = 'BETS_FOR_NOMINATIONS_CACHE_KEY';
 export const getBetsForNominations = unstable_cache(
   cache(async (nominations: number[]): Promise<Bet[]> => {
     console.log('Finding bets for nominations');
@@ -107,7 +110,6 @@ export const getBetsForPlayer = cache(
     }
   }
 );
-export const BETS_FOR_PLAYER_CACHE_KEY = 'BETS_FOR_PLAYER_CACHE_KEY';
 export const getBetsForPlayerCached = unstable_cache(
   getBetsForPlayer,
   ['services/prisma/bets:getBetsForPlayerCached'],
