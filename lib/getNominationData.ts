@@ -1,5 +1,5 @@
-import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import {
   FILMS_CACHE_KEY,
   NOMINATIONS_CACHE_KEY,
@@ -22,32 +22,31 @@ import {
 import { Nullable } from '@/types/utilityTypes';
 import { calculateCompletedCategories } from '@/utils/nominations';
 
-const getYear = unstable_cache(
-  async (year: number) => prismaGetYear(year),
-  ['lib/getNominationData:getYear'],
-  { tags: [YEAR_CACHE_KEY] }
-);
+const getYear = async (year: number) => {
+  'use cache';
+  cacheUntilTagCleared(YEAR_CACHE_KEY);
 
-const getNominations = unstable_cache(
-  async (nominationIDs: number[]) => {
-    const unfilteredNominations = await Promise.all(
-      nominationIDs.map((nom) => getNomination(nom))
-    );
+  return prismaGetYear(year);
+};
 
-    return unfilteredNominations.filter((n) => !!n);
-  },
-  ['lib/getNominationData:getNominations'],
-  { tags: [NOMINATIONS_CACHE_KEY] }
-);
+const getNominations = async (nominationIDs: number[]) => {
+  'use cache';
+  cacheUntilTagCleared(NOMINATIONS_CACHE_KEY);
 
-const getFilms = unstable_cache(
-  async (ids: string[]) => {
-    const films = await Promise.all(ids.map((id) => getFilm(id)));
-    return films.filter((f) => !!f);
-  },
-  ['lib/getNominationData:getFilms'],
-  { tags: [FILMS_CACHE_KEY] }
-);
+  const unfilteredNominations = await Promise.all(
+    nominationIDs.map((nom) => getNomination(nom))
+  );
+
+  return unfilteredNominations.filter((n) => !!n);
+};
+
+const getFilms = async (ids: string[]) => {
+  'use cache';
+  cacheUntilTagCleared(FILMS_CACHE_KEY);
+
+  const films = await Promise.all(ids.map((id) => getFilm(id)));
+  return films.filter((f) => !!f);
+};
 
 export const getNominationData = cache(
   async (year: number): Promise<Nullable<NominationData>> => {

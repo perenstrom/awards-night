@@ -31,7 +31,7 @@ The settings come from `.env.test`, which takes priority over both `.env.local` 
 
 The seed only runs against an empty, local database, so it never overwrites existing data. The IDs, names and Auth0 IDs in `prisma/seedData.ts` are fixed, and tests can import them.
 
-All clones and worktrees on a machine share the same test database. `npm run dev`, `npm run dev:test` and `npm run test:browser` share Next's data cache; run `npm run cache:clear` before going back to `npm run dev`.
+All clones and worktrees on a machine share the same test database.
 
 ## Deploying
 

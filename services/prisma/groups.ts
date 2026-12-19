@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import prisma from '@/lib/prisma';
 import { Group, Player } from '@/types/nominations';
 import { prismaMap } from '@/services/maps/prismaMap';
@@ -9,93 +9,89 @@ import {
   GROUPS_FOR_PLAYER_CACHE_KEY
 } from '@/lib/cacheTags';
 
-export const getGroupBySlug = unstable_cache(
-  async (slug: string): Promise<Group | null> => {
-    console.log(`Finding group with slug ${slug}`);
-    const result = await prisma.group.findUnique({
-      where: {
-        slug: slug
-      }
-    });
+export const getGroupBySlug = async (slug: string): Promise<Group | null> => {
+  'use cache';
+  cacheUntilTagCleared(GROUP_BY_SLUG_CACHE_KEY);
 
-    if (!result) {
-      return null;
-    } else {
-      return prismaMap.group.fromPrisma(result);
+  console.log(`Finding group with slug ${slug}`);
+  const result = await prisma.group.findUnique({
+    where: {
+      slug: slug
     }
-  },
-  ['services/prisma/groups:getGroupBySlug'],
-  { tags: [GROUP_BY_SLUG_CACHE_KEY] }
-);
+  });
 
-export const getGroupsForPlayer = unstable_cache(
-  async (playerId: number): Promise<Group[]> => {
-    console.log(`Finding groups for player ${playerId}`);
-    const result = await prisma.player.findUnique({
-      where: {
-        id: playerId
-      },
-      include: {
-        groups: {
-          include: {
-            group: true
-          }
+  if (!result) {
+    return null;
+  } else {
+    return prismaMap.group.fromPrisma(result);
+  }
+};
+
+export const getGroupsForPlayer = async (
+  playerId: number
+): Promise<Group[]> => {
+  'use cache';
+  cacheUntilTagCleared(GROUPS_FOR_PLAYER_CACHE_KEY);
+
+  console.log(`Finding groups for player ${playerId}`);
+  const result = await prisma.player.findUnique({
+    where: {
+      id: playerId
+    },
+    include: {
+      groups: {
+        include: {
+          group: true
         }
       }
-    });
-
-    if (!result || !result.groups) {
-      return [];
-    } else {
-      return result.groups.map((playerGroup) =>
-        prismaMap.group.fromPrisma(playerGroup.group)
-      );
     }
-  },
-  ['services/prisma/groups:getGroupsForPlayer'],
-  { tags: [GROUPS_FOR_PLAYER_CACHE_KEY] }
-);
+  });
 
-export const getAllGroups = unstable_cache(
-  async (): Promise<Group[]> => {
-    console.log('Finding all groups');
-    const result = await prisma.group.findMany({
-      include: {
-        owner: true,
-        players: {
-          include: {
-            player: true
-          }
-        }
-      }
-    });
-
-    return result.map((group) => prismaMap.group.fromPrisma(group));
-  },
-  ['services/prisma/groups:getAllGroups'],
-  { tags: [ALL_GROUPS_CACHE_KEY] }
-);
-
-export const getAllPlayers = unstable_cache(
-  async (): Promise<Player[]> => {
-    console.log('Finding all players');
-    const result = await prisma.player.findMany({
-      include: {
-        groups: {
-          include: {
-            group: true
-          }
-        }
-      }
-    });
-
-    return result.map((player) =>
-      prismaMap.playerWithGroups.fromPrisma(player)
+  if (!result || !result.groups) {
+    return [];
+  } else {
+    return result.groups.map((playerGroup) =>
+      prismaMap.group.fromPrisma(playerGroup.group)
     );
-  },
-  ['services/prisma/groups:getAllPlayers'],
-  { tags: [ALL_PLAYERS_CACHE_KEY] }
-);
+  }
+};
+
+export const getAllGroups = async (): Promise<Group[]> => {
+  'use cache';
+  cacheUntilTagCleared(ALL_GROUPS_CACHE_KEY);
+
+  console.log('Finding all groups');
+  const result = await prisma.group.findMany({
+    include: {
+      owner: true,
+      players: {
+        include: {
+          player: true
+        }
+      }
+    }
+  });
+
+  return result.map((group) => prismaMap.group.fromPrisma(group));
+};
+
+export const getAllPlayers = async (): Promise<Player[]> => {
+  'use cache';
+  cacheUntilTagCleared(ALL_PLAYERS_CACHE_KEY);
+
+  console.log('Finding all players');
+  const result = await prisma.player.findMany({
+    include: {
+      groups: {
+        include: {
+          group: true
+        }
+      }
+    }
+  });
+
+  return result.map((player) => prismaMap.playerWithGroups.fromPrisma(player));
+};
 
 export const slugExists = async (slug: string): Promise<boolean> => {
   console.log(`Checking if slug exists: ${slug}`);

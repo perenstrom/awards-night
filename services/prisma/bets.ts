@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { unstable_cache } from 'next/cache';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import {
   BETS_FOR_NOMINATIONS_CACHE_KEY,
   BETS_FOR_PLAYER_CACHE_KEY
@@ -62,25 +62,26 @@ export const getBet = cache(
   }
 );
 
-export const getBetsForNominations = unstable_cache(
-  cache(async (nominations: number[]): Promise<Bet[]> => {
-    console.log('Finding bets for nominations');
+export const getBetsForNominations = async (
+  nominations: number[]
+): Promise<Bet[]> => {
+  'use cache';
+  cacheUntilTagCleared(BETS_FOR_NOMINATIONS_CACHE_KEY);
 
-    const result = await prisma.bet.findMany({
-      where: {
-        nominationId: { in: nominations }
-      }
-    });
+  console.log('Finding bets for nominations');
 
-    if (!result || result.length === 0) {
-      return [];
-    } else {
-      return result.map((bet) => prismaMap.bet.fromPrisma(bet));
+  const result = await prisma.bet.findMany({
+    where: {
+      nominationId: { in: nominations }
     }
-  }),
-  ['services/prisma/bets:getBetsForNominations'],
-  { tags: [BETS_FOR_NOMINATIONS_CACHE_KEY] }
-);
+  });
+
+  if (!result || result.length === 0) {
+    return [];
+  } else {
+    return result.map((bet) => prismaMap.bet.fromPrisma(bet));
+  }
+};
 
 export const getBetsForPlayer = cache(
   async (playerId: number, year?: number): Promise<Bet[]> => {
@@ -110,13 +111,15 @@ export const getBetsForPlayer = cache(
     }
   }
 );
-export const getBetsForPlayerCached = unstable_cache(
-  getBetsForPlayer,
-  ['services/prisma/bets:getBetsForPlayerCached'],
-  {
-    tags: [BETS_FOR_PLAYER_CACHE_KEY]
-  }
-);
+export const getBetsForPlayerCached = async (
+  playerId: number,
+  year?: number
+): Promise<Bet[]> => {
+  'use cache';
+  cacheUntilTagCleared(BETS_FOR_PLAYER_CACHE_KEY);
+
+  return getBetsForPlayer(playerId, year);
+};
 
 export const updateBet = async (
   betId: number,
