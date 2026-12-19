@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getPlayerByAuth0Id } from '@/services/prisma/players';
 import { auth0 } from '@/lib/auth0';
+import { cn } from '@/lib/utils';
 
 interface LoginLinkProps {
   className: string;
@@ -30,3 +31,12 @@ export const LoginLink = async ({
     </div>
   );
 };
+
+export const LoginLinkPlaceholder = ({
+  className,
+  linkClassName
+}: LoginLinkProps) => (
+  <div className={className} aria-hidden>
+    <span className={cn(linkClassName, 'invisible')}>LOGIN</span>
+  </div>
+);
