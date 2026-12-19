@@ -10,18 +10,20 @@ import { Maybe, StatusMessage } from '@/types/utilityTypes';
 import { ERROR_CODES, getError } from '@/utils/errors';
 import { createError, createSuccess } from '@/utils/maybeHelper';
 import {
+  ALL_GROUPS_CACHE_KEY,
+  ALL_PLAYERS_CACHE_KEY,
   CATEGORIES_CACHE_KEY,
   FILMS_CACHE_KEY,
+  GROUPS_FOR_PLAYER_CACHE_KEY,
   NOMINATIONS_CACHE_KEY,
-  YEAR_CACHE_KEY
-} from '@/lib/getNominationData';
+  PLAYERS_WITH_BETS_CACHE_KEY,
+  YEAR_CACHE_KEY,
+  YEARS_CACHE_KEY
+} from '@/lib/cacheTags';
 import { getNomination, updateNomination } from '@/services/prisma/nominations';
 import { getStatusMessage } from '@/utils/statusMessages';
 import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
 import {
-  ALL_GROUPS_CACHE_KEY,
-  ALL_PLAYERS_CACHE_KEY,
-  GROUPS_FOR_PLAYER_CACHE_KEY,
   addPlayerToGroup as addPlayerToGroupPrisma,
   createGroup as createGroupPrisma,
   deleteGroup as deleteGroupPrisma,
@@ -31,10 +33,8 @@ import {
   closeYear as closeYearPrisma,
   closeBetting as closeBettingPrisma,
   createYear as createYearPrisma,
-  getYear,
-  YEARS_CACHE_KEY
+  getYear
 } from '@/services/prisma/years';
-import { PLAYERS_WITH_BETS_CACHE_KEY } from '@/services/prisma/players';
 
 export const createFilm = async (
   previousState: StatusMessage | null | undefined,

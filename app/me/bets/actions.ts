@@ -5,18 +5,18 @@ import { getLoggedInPlayer } from '@/lib/player';
 import {
   BETS_FOR_NOMINATIONS_CACHE_KEY,
   BETS_FOR_PLAYER_CACHE_KEY,
+  CATEGORIES_CACHE_KEY,
+  NOMINATIONS_CACHE_KEY,
+  PLAYERS_WITH_BETS_CACHE_KEY
+} from '@/lib/cacheTags';
+import {
   createBet,
   deleteBet,
   getBetsForPlayer,
   updateBet
 } from '@/services/prisma/bets';
-import { PLAYERS_WITH_BETS_CACHE_KEY } from '@/services/prisma/players';
 import { getNomination } from '@/services/prisma/nominations';
 import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
-import {
-  CATEGORIES_CACHE_KEY,
-  NOMINATIONS_CACHE_KEY
-} from '@/lib/getNominationData';
 
 const getNominationCached = unstable_cache(
   getNomination,

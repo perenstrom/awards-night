@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import { prismaMap } from '@/services/maps/prismaMap';
+import { YEARS_CACHE_KEY } from '@/lib/cacheTags';
 import type { Nullable } from '@/types/utilityTypes';
 import type { BaseYear, Year } from '@/types/nominations';
 import prisma from '@/lib/prisma';
@@ -28,7 +29,6 @@ export const getYear = cache(async (year: number): Promise<Nullable<Year>> => {
   }
 });
 
-export const YEARS_CACHE_KEY = 'YEARS_CACHE_KEY';
 export const getYears = unstable_cache(
   cache(async (): Promise<BaseYear[]> => {
     console.log('Getting years');

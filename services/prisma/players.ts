@@ -1,11 +1,11 @@
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import { prismaMap } from '@/services/maps/prismaMap';
+import { PLAYERS_WITH_BETS_CACHE_KEY } from '@/lib/cacheTags';
 import { Player } from '@/types/nominations';
 import { Nullable } from '@/types/utilityTypes';
 import prisma from '@/lib/prisma';
 
-export const PLAYERS_WITH_BETS_CACHE_KEY = 'PLAYERS_WITH_BETS_CACHE_KEY';
 export const getPlayersWithBetsForGroup = unstable_cache(
   async (group: number): Promise<Player[]> => {
     console.log(`Finding players with bets for group ${group}`);
@@ -56,7 +56,6 @@ export const getPlayerWithBets = cache(
   }
 );
 
-export const PLAYER_BY_AUTH_ID_CACHE_KEY = 'PLAYER_BY_AUTH_ID_CACHE_KEY';
 export const getPlayerByAuth0Id = async (
   auth0Id: string
 ): Promise<Nullable<Player>> => {

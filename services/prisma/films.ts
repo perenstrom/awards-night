@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
+import { FILMS_CACHE_KEY } from '@/lib/cacheTags';
 
 import type { Film } from '@/types/nominations';
 import type { Nullable } from '@/types/utilityTypes';
@@ -22,7 +23,6 @@ export const createFilm = async (film: Film): Promise<Nullable<Film>> => {
   }
 };
 
-export const FILMS_CACHE_KEY = 'FILMS_CACHE_KEY';
 export const getFilms = unstable_cache(
   cache(async (films: string[]): Promise<Film[]> => {
     console.log('Getting films');
@@ -45,7 +45,7 @@ export const getFilms = unstable_cache(
     }
   }),
   ['services/prisma/films:getFilms'],
-  { tags: ['FILMS_CACHE_KEY'] }
+  { tags: [FILMS_CACHE_KEY] }
 );
 
 export const getFilm = cache(async (film: string): Promise<Nullable<Film>> => {
