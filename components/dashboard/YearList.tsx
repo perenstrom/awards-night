@@ -22,13 +22,12 @@ export default async function YearList() {
 
   const playerId = session.user[playerIdKey] as number;
   const nominationData = await getAllNominationData();
-  if (!nominationData) redirect('/');
 
   const bettingData = await getBettingDataForPlayer(playerId, nominationData);
 
   return (
     <YearListWrapper>
-      {nominationData?.map((nomData) => (
+      {nominationData.map((nomData) => (
         <YearCard
           key={nomData.year.year}
           nominationData={nomData}

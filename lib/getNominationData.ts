@@ -56,96 +56,70 @@ const getFilms = unstable_cache(
 
 export const getNominationData = cache(
   async (year: number): Promise<Nullable<NominationData>> => {
-    try {
-      const yearData = await getYear(year);
-      if (!yearData) {
-        throw new Error('Error when fetching year data');
-      }
+    const yearData = await getYear(year);
+    if (!yearData) return null;
 
-      const categories = await getCategories(yearData.categories);
-      if (!categories) {
-        throw new Error('Error when fetching categories');
-      }
-      const normalizedCategories: NormalizedCategories = {};
-      categories.forEach((c) => {
-        normalizedCategories[c.slug] = c;
-      });
+    const categories = await getCategories(yearData.categories);
+    const normalizedCategories: NormalizedCategories = {};
+    categories.forEach((c) => {
+      normalizedCategories[c.slug] = c;
+    });
 
-      const nominations = await getNominations(yearData.nominations);
+    const nominations = await getNominations(yearData.nominations);
 
-      const normalizedNominations: NormalizedNominations = {};
-      nominations.forEach((n) => {
-        if (!n) return;
-        normalizedNominations[n.id] = n;
-        normalizedCategories[n.category].nominations.push(n.id);
-      });
+    const normalizedNominations: NormalizedNominations = {};
+    nominations.forEach((n) => {
+      if (!n) return;
+      normalizedNominations[n.id] = n;
+      normalizedCategories[n.category].nominations.push(n.id);
+    });
 
-      const filmsToFetch = nominations
-        .map((n) => n.film)
-        .sort((a, b) => b.localeCompare(a));
-      const films = await getFilms(filmsToFetch);
+    const filmsToFetch = nominations
+      .map((n) => n.film)
+      .sort((a, b) => b.localeCompare(a));
+    const films = await getFilms(filmsToFetch);
 
-      const normalizedFilms: NormalizedFilms = {};
-      films.forEach((f) => (normalizedFilms[f.imdbId] = f));
+    const normalizedFilms: NormalizedFilms = {};
+    films.forEach((f) => (normalizedFilms[f.imdbId] = f));
 
-      // Add decided property
-      categories.forEach((category) => {
-        const decided = category.nominations.some(
-          (nominationId) => normalizedNominations[nominationId].decided
-        );
+    // Add decided property
+    categories.forEach((category) => {
+      const decided = category.nominations.some(
+        (nominationId) => normalizedNominations[nominationId].decided
+      );
 
-        const sortedNominations = category.nominations.sort((a, b) =>
-          normalizedFilms[normalizedNominations[a].film].name.localeCompare(
-            normalizedFilms[normalizedNominations[b].film].name
-          )
-        );
-        category.nominations = sortedNominations;
-
-        category.decided = decided;
-        normalizedCategories[category.slug].decided = decided;
-      });
-
-      const meta = {
-        completedCategories: calculateCompletedCategories(
-          Object.values(normalizedCategories),
-          normalizedNominations
+      const sortedNominations = category.nominations.sort((a, b) =>
+        normalizedFilms[normalizedNominations[a].film].name.localeCompare(
+          normalizedFilms[normalizedNominations[b].film].name
         )
-      };
+      );
+      category.nominations = sortedNominations;
 
-      return {
-        year: yearData,
-        categories: normalizedCategories,
-        films: normalizedFilms,
-        nominations: normalizedNominations,
-        meta: meta
-      };
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+      category.decided = decided;
+      normalizedCategories[category.slug].decided = decided;
+    });
+
+    const meta = {
+      completedCategories: calculateCompletedCategories(
+        Object.values(normalizedCategories),
+        normalizedNominations
+      )
+    };
+
+    return {
+      year: yearData,
+      categories: normalizedCategories,
+      films: normalizedFilms,
+      nominations: normalizedNominations,
+      meta: meta
+    };
   }
 );
 
-export const getAllNominationData = async (): Promise<
-  Nullable<NominationData[]>
-> => {
-  try {
-    console.log('Getting all nomination data');
-    const years = await getYears();
-    if (!years) {
-      throw new Error('Error when fetching years');
-    }
-    console.log('Step 2');
-
-    const nominationData = await Promise.all(
-      years.map(async (year) => {
-        return getNominationData(year.year);
-      })
-    );
-    console.log('Step 3');
-    return nominationData.filter(Boolean) as NominationData[];
-  } catch (error) {
-    console.log(error);
-    return null;
-  }
+export const getAllNominationData = async (): Promise<NominationData[]> => {
+  const years = await getYears();
+  const nominationData = await Promise.all(
+    years.map((year) => getNominationData(year.year))
+  );
+  return nominationData.filter((data) => data != null);
 };

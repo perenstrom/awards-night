@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { z } from 'zod';
 import { clsx } from 'clsx';
+import { yearParam } from '@/lib/yearParam';
 import { getNominationData } from '@/lib/getNominationData';
 import { BetIcon, BettingData, Nomination } from '@/types/nominations';
 import { NominatedFilm } from '@/components/presentationMode/NominatedFilm';
@@ -25,24 +26,23 @@ export default async function Page(props: Props) {
   const rawParams = await props.params;
   const params = z
     .object({
-      year: z.string(),
+      year: yearParam,
       category: z.string(),
       groupSlug: z.array(z.string()).optional()
     })
     .safeParse(rawParams);
 
-  if (params.success === false) redirect('/');
+  if (params.success === false) notFound();
 
-  const nominationData = await getNominationData(
-    parseInt(params.data.year, 10)
-  );
-  if (!nominationData) redirect('/');
+  const nominationData = await getNominationData(params.data.year);
+  if (!nominationData) notFound();
   const {
     films,
     categories: normalizedCategories,
     nominations: normalizedNominations
   } = nominationData;
   const category = normalizedCategories[params.data.category];
+  if (!category) notFound();
 
   const categoryNominations: Nomination[] = category.nominations.map(
     (n) => normalizedNominations[n]
