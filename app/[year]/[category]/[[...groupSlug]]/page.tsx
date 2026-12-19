@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { z } from 'zod';
 import { clsx } from 'clsx';
 import { yearParam } from '@/lib/yearParam';
@@ -32,16 +32,17 @@ export default async function Page(props: Props) {
     })
     .safeParse(rawParams);
 
-  if (params.success === false) redirect('/');
+  if (params.success === false) notFound();
 
   const nominationData = await getNominationData(params.data.year);
-  if (!nominationData) redirect('/');
+  if (!nominationData) notFound();
   const {
     films,
     categories: normalizedCategories,
     nominations: normalizedNominations
   } = nominationData;
   const category = normalizedCategories[params.data.category];
+  if (!category) notFound();
 
   const categoryNominations: Nomination[] = category.nominations.map(
     (n) => normalizedNominations[n]

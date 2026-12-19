@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { z } from 'zod';
 import { yearParam } from '@/lib/yearParam';
 import { getNominationData } from '@/lib/getNominationData';
@@ -28,10 +28,10 @@ export default async function Page(props: Props) {
     })
     .safeParse(rawParams);
 
-  if (params.success === false) redirect('/admin');
+  if (params.success === false) notFound();
 
   const nominationData = await getNominationData(params.data.year);
-  if (!nominationData) redirect('/admin');
+  if (!nominationData) notFound();
 
   const player = await getLoggedInPlayer();
   if (!player) redirect('/');

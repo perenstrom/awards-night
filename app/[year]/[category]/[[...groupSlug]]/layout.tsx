@@ -1,5 +1,5 @@
 import React from 'react';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { z } from 'zod';
 import { yearParam } from '@/lib/yearParam';
 import { auth0 } from '@/lib/auth0';
@@ -38,7 +38,7 @@ export default async function CategoryLayout(
     })
     .safeParse(rawParams);
 
-  if (params.success === false) redirect('/');
+  if (params.success === false) notFound();
 
   const categorySlug = params.data.category;
   const groupSlug = params.data.groupSlug?.[0]; // Take the first segment as the group slug
@@ -47,8 +47,9 @@ export default async function CategoryLayout(
   if (!player) redirect('/');
 
   const nominationData = await getNominationData(params.data.year);
-  if (!nominationData) redirect('/');
+  if (!nominationData) notFound();
   const { year, categories: normalizedCategories } = nominationData;
+  if (!normalizedCategories[categorySlug]) notFound();
 
   // Get player's groups
   const playerGroups = await getGroupsForPlayer(player.id);

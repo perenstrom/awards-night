@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { z } from 'zod';
-import { redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { yearParam } from '@/lib/yearParam';
 import { MainContainer } from '@/components/MainContainer';
@@ -25,10 +25,10 @@ export default async function Page(props: Props) {
     })
     .safeParse(rawParams);
 
-  if (params.success === false) redirect('/');
+  if (params.success === false) notFound();
 
   const nominationData = await getNominationData(params.data.year);
-  if (!nominationData) redirect('/');
+  if (!nominationData) notFound();
   const { year } = nominationData;
 
   return (
