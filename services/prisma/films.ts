@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { unstable_cache } from 'next/cache';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
 import { FILMS_CACHE_KEY } from '@/lib/cacheTags';
@@ -23,30 +23,29 @@ export const createFilm = async (film: Film): Promise<Nullable<Film>> => {
   }
 };
 
-export const getFilms = unstable_cache(
-  cache(async (films: string[]): Promise<Film[]> => {
-    console.log('Getting films');
-    const args: Prisma.FilmFindManyArgs =
-      films.length > 0
-        ? {
-            where: {
-              imdbId: { in: films }
-            }
-          }
-        : {};
-    const result = await prisma.film.findMany(args);
+export const getFilms = async (films: string[]): Promise<Film[]> => {
+  'use cache';
+  cacheUntilTagCleared(FILMS_CACHE_KEY);
 
-    if (result.length === 0) {
-      return [];
-    } else {
-      return result
-        .map((film) => prismaMap.film.fromPrisma(film))
-        .sort((a, b) => a.name.localeCompare(b.name));
-    }
-  }),
-  ['services/prisma/films:getFilms'],
-  { tags: [FILMS_CACHE_KEY] }
-);
+  console.log('Getting films');
+  const args: Prisma.FilmFindManyArgs =
+    films.length > 0
+      ? {
+          where: {
+            imdbId: { in: films }
+          }
+        }
+      : {};
+  const result = await prisma.film.findMany(args);
+
+  if (result.length === 0) {
+    return [];
+  } else {
+    return result
+      .map((film) => prismaMap.film.fromPrisma(film))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }
+};
 
 export const getFilm = cache(async (film: string): Promise<Nullable<Film>> => {
   console.log(`Finding film with id ${film}`);

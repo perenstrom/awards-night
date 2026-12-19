@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { unstable_cache } from 'next/cache';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { prismaMap } from '@/services/maps/prismaMap';
 import { YEARS_CACHE_KEY } from '@/lib/cacheTags';
 import type { Nullable } from '@/types/utilityTypes';
@@ -29,26 +29,25 @@ export const getYear = cache(async (year: number): Promise<Nullable<Year>> => {
   }
 });
 
-export const getYears = unstable_cache(
-  cache(async (): Promise<BaseYear[]> => {
-    console.log('Getting years');
-    const result = await prisma.year.findMany({
-      orderBy: [
-        {
-          year: 'desc'
-        }
-      ]
-    });
+export const getYears = async (): Promise<BaseYear[]> => {
+  'use cache';
+  cacheUntilTagCleared(YEARS_CACHE_KEY);
 
-    if (result.length === 0) {
-      return [];
-    } else {
-      return result.map((year) => prismaMap.baseYear.fromPrisma(year));
-    }
-  }),
-  ['services/prisma/years:getYears'],
-  { tags: [YEARS_CACHE_KEY] }
-);
+  console.log('Getting years');
+  const result = await prisma.year.findMany({
+    orderBy: [
+      {
+        year: 'desc'
+      }
+    ]
+  });
+
+  if (result.length === 0) {
+    return [];
+  } else {
+    return result.map((year) => prismaMap.baseYear.fromPrisma(year));
+  }
+};
 
 export const connectCategoryToYear = async (
   category: string,

@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { unstable_cache } from 'next/cache';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { CATEGORIES_CACHE_KEY } from '@/lib/cacheTags';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
@@ -34,41 +34,40 @@ export const getCategoryWithNominationsForYear = cache(
   }
 );
 
-export const getCategories = unstable_cache(
-  cache(async (categories: string[]): Promise<Category[]> => {
-    console.log('Getting categories');
-    const args: Prisma.CategoryFindManyArgs =
-      categories.length > 0
-        ? {
-            where: {
-              slug: { in: categories }
-            },
-            include: {
-              yearsCategories: true
-            }
+export const getCategories = async (
+  categories: string[]
+): Promise<Category[]> => {
+  'use cache';
+  cacheUntilTagCleared(CATEGORIES_CACHE_KEY);
+
+  console.log('Getting categories');
+  const args: Prisma.CategoryFindManyArgs =
+    categories.length > 0
+      ? {
+          where: {
+            slug: { in: categories }
+          },
+          include: {
+            yearsCategories: true
           }
-        : {
-            include: {
-              yearsCategories: true
-            }
-          };
-    const result = (await prisma.category.findMany(
-      args
-    )) as CategoryWithYears[];
+        }
+      : {
+          include: {
+            yearsCategories: true
+          }
+        };
+  const result = (await prisma.category.findMany(args)) as CategoryWithYears[];
 
-    if (result.length === 0) {
-      return [];
-    } else {
-      const formattedCategories = result
-        .map((category) => prismaMap.category.withYears.fromPrisma(category))
-        .sort((a, b) => a.name.localeCompare(b.name));
+  if (result.length === 0) {
+    return [];
+  } else {
+    const formattedCategories = result
+      .map((category) => prismaMap.category.withYears.fromPrisma(category))
+      .sort((a, b) => a.name.localeCompare(b.name));
 
-      return addAdjacentCategories(formattedCategories);
-    }
-  }),
-  ['services/prisma/categories:getCategories'],
-  { tags: [CATEGORIES_CACHE_KEY] }
-);
+    return addAdjacentCategories(formattedCategories);
+  }
+};
 
 export const getCategoriesWithNominationsForYear = cache(
   async (

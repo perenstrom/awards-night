@@ -1,6 +1,7 @@
 'use server';
 
-import { unstable_cache, updateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { getLoggedInPlayer } from '@/lib/player';
 import {
   BETS_FOR_NOMINATIONS_CACHE_KEY,
@@ -18,18 +19,22 @@ import {
 import { getNomination } from '@/services/prisma/nominations';
 import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
 
-const getNominationCached = unstable_cache(
-  getNomination,
-  ['app/me/bets/actions:getNominationCached'],
-  {
-    tags: [NOMINATIONS_CACHE_KEY]
-  }
-);
-const getCategoryWithNominationsForYearCached = unstable_cache(
-  getCategoryWithNominationsForYear,
-  ['app/me/bets/actions:getCategoryWithNominationsForYearCached'],
-  { tags: [NOMINATIONS_CACHE_KEY, CATEGORIES_CACHE_KEY] }
-);
+const getNominationCached = async (nominationId: number) => {
+  'use cache';
+  cacheUntilTagCleared(NOMINATIONS_CACHE_KEY);
+
+  return getNomination(nominationId);
+};
+
+const getCategoryWithNominationsForYearCached = async (
+  category: string,
+  year: number
+) => {
+  'use cache';
+  cacheUntilTagCleared(NOMINATIONS_CACHE_KEY, CATEGORIES_CACHE_KEY);
+
+  return getCategoryWithNominationsForYear(category, year);
+};
 
 export const setBet = async (formData: FormData) => {
   const player = await getLoggedInPlayer();

@@ -1,39 +1,38 @@
 import { cache } from 'react';
-import { unstable_cache } from 'next/cache';
+import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { prismaMap } from '@/services/maps/prismaMap';
 import { PLAYERS_WITH_BETS_CACHE_KEY } from '@/lib/cacheTags';
 import { Player } from '@/types/nominations';
 import { Nullable } from '@/types/utilityTypes';
 import prisma from '@/lib/prisma';
 
-export const getPlayersWithBetsForGroup = unstable_cache(
-  async (group: number): Promise<Player[]> => {
-    console.log(`Finding players with bets for group ${group}`);
-    const result = await prisma.player.findMany({
-      where: {
-        groups: {
-          some: {
-            groupId: group
-          }
-        }
-      },
-      include: {
-        bets: true,
-        groups: true
-      }
-    });
+export const getPlayersWithBetsForGroup = async (
+  group: number
+): Promise<Player[]> => {
+  'use cache';
+  cacheUntilTagCleared(PLAYERS_WITH_BETS_CACHE_KEY);
 
-    if (!result || result.length === 0) {
-      return [];
-    } else {
-      return result.map((player) =>
-        prismaMap.playerWithBets.fromPrisma(player)
-      );
+  console.log(`Finding players with bets for group ${group}`);
+  const result = await prisma.player.findMany({
+    where: {
+      groups: {
+        some: {
+          groupId: group
+        }
+      }
+    },
+    include: {
+      bets: true,
+      groups: true
     }
-  },
-  ['services/prisma/players:getPlayersWithBetsForGroup'],
-  { tags: [PLAYERS_WITH_BETS_CACHE_KEY] }
-);
+  });
+
+  if (!result || result.length === 0) {
+    return [];
+  } else {
+    return result.map((player) => prismaMap.playerWithBets.fromPrisma(player));
+  }
+};
 
 export const getPlayerWithBets = cache(
   async (playerId: number): Promise<Player | null> => {
