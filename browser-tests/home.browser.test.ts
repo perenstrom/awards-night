@@ -1,5 +1,33 @@
 import { expect, test } from '@playwright/test';
+import { instant } from '@next/playwright';
 import { logIn } from './logIn';
+
+test('the home page shows its static shell before the login links stream in', async ({
+  page,
+  baseURL
+}) => {
+  await instant(
+    page,
+    async () => {
+      await page.goto('/');
+
+      await expect(
+        page.getByRole('heading', { name: 'PREDICT. COMPETE. WATCH.' })
+      ).toBeVisible();
+      await expect(
+        page.getByRole('link', { name: 'LEARN MORE' })
+      ).toBeVisible();
+      await expect(page.getByRole('link', { name: 'LOGIN' })).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'GET STARTED' })).toHaveCount(
+        0
+      );
+    },
+    { baseURL }
+  );
+
+  await expect(page.getByRole('link', { name: 'LOGIN' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'GET STARTED' })).toBeVisible();
+});
 
 test('an anonymous visitor is sent to log in from the home page', async ({
   page
