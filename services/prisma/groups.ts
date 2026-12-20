@@ -5,27 +5,8 @@ import { prismaMap } from '@/services/maps/prismaMap';
 import {
   ALL_GROUPS_CACHE_KEY,
   ALL_PLAYERS_CACHE_KEY,
-  GROUP_BY_SLUG_CACHE_KEY,
   GROUPS_FOR_PLAYER_CACHE_KEY
 } from '@/lib/cacheTags';
-
-export const getGroupBySlug = async (slug: string): Promise<Group | null> => {
-  'use cache';
-  cacheUntilTagCleared(GROUP_BY_SLUG_CACHE_KEY);
-
-  console.log(`Finding group with slug ${slug}`);
-  const result = await prisma.group.findUnique({
-    where: {
-      slug: slug
-    }
-  });
-
-  if (!result) {
-    return null;
-  } else {
-    return prismaMap.group.fromPrisma(result);
-  }
-};
 
 export const getGroupsForPlayer = async (
   playerId: number

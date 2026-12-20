@@ -1,15 +1,14 @@
 import { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { clsx } from 'clsx';
 import { yearParam } from '@/lib/yearParam';
 import { getNominationData } from '@/lib/getNominationData';
-import { BetIcon, BettingData, Nomination } from '@/types/nominations';
+import { Nomination } from '@/types/nominations';
 import { NominatedFilm } from '@/components/presentationMode/NominatedFilm';
-import { getLoggedInPlayer } from '@/lib/player';
-import { getBettingData, getBettingDataBySlug } from '@/lib/getBettingData';
-import { getGroupsForPlayer } from '@/services/prisma/groups';
-import { normalizeBets, normalizePlayers } from '@/utils/normalizer';
+import { getBettingData } from '@/lib/getBettingData';
+import { getSelectedGroup } from '@/lib/presentationGroups';
+import { betIconsForNomination } from '@/utils/nominations';
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
 // Remove this opt-out after verifying the segment passes validation without it.
@@ -53,58 +52,12 @@ export default async function Page(props: Props) {
     (n) => normalizedNominations[n]
   );
 
-  const player = await getLoggedInPlayer();
-  if (!player) redirect('/');
-
-  // Get player's groups
-  const playerGroups = await getGroupsForPlayer(player.id);
-  if (playerGroups.length === 0) redirect('/');
-
-  // Determine which group to use
-  let selectedGroup = playerGroups[0]; // Default to first group
-  let bettingData: BettingData;
-
-  const groupSlug = params.data.groupSlug?.[0]; // Take the first segment as the group slug
-
-  if (groupSlug) {
-    // Check if player belongs to the requested group
-    const requestedGroup = playerGroups.find((g) => g.slug === groupSlug);
-    if (!requestedGroup) {
-      // Player doesn't belong to this group, redirect to default
-      redirect(`/${params.data.year}/${params.data.category}`);
-    }
-    selectedGroup = requestedGroup;
-    bettingData = await getBettingDataBySlug(nominationData, groupSlug);
-  } else {
-    // No group slug provided, use first group
-    bettingData = await getBettingData(nominationData, selectedGroup.id);
-  }
-
-  const { players, bets, nominationBets } = bettingData;
-  const normalizedPlayers = normalizePlayers(players);
-  const normalizedBets = normalizeBets(bets);
-
-  const prepareBets = (nominationId: number): BetIcon[] => {
-    if (!normalizedPlayers || !normalizedBets || !nominationBets) {
-      return [];
-    }
-
-    const betsForNomination = nominationBets[nominationId]
-      ? nominationBets[nominationId].map((betId) => normalizedBets[betId])
-      : [];
-
-    const betIconData: BetIcon[] = betsForNomination
-      .filter((bet) => normalizedPlayers[bet.player]) // Filter out bets for players not in current group
-      .map((bet) => ({
-        id: `${normalizedPlayers[bet.player].name}-${
-          normalizedPlayers[bet.player].id
-        }`,
-        letter: normalizedPlayers[bet.player].name[0],
-        style: normalizedPlayers[bet.player].style
-      }));
-
-    return betIconData;
-  };
+  const group = await getSelectedGroup(
+    params.data.year,
+    params.data.category,
+    params.data.groupSlug?.[0]
+  );
+  const bettingData = await getBettingData(nominationData, group.id);
 
   return (
     <div className="flex basis-full grow flex-col bg-[linear-gradient(180deg,#24242e_0%,#111115_24.3%)] p-[3em] pt-[1em]">
@@ -123,7 +76,7 @@ export default async function Page(props: Props) {
             poster={films[nomination.film].poster}
             title={films[nomination.film].name}
             nominee={nomination.nominee}
-            bets={prepareBets(nomination.id)}
+            bets={betIconsForNomination(bettingData, nomination.id)}
             won={nomination.won}
           />
         ))}

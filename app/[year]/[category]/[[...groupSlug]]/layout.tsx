@@ -1,13 +1,14 @@
 import React from 'react';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { yearParam } from '@/lib/yearParam';
 import { NominationsWrapper } from '@/components/presentationMode/NominationsWrapper';
-import { getLoggedInPlayer } from '@/lib/player';
-import { BettingData } from '@/types/nominations';
-import { getBettingData, getBettingDataBySlug } from '@/lib/getBettingData';
+import { getBettingData } from '@/lib/getBettingData';
 import { getNominationData } from '@/lib/getNominationData';
-import { getGroupsForPlayer } from '@/services/prisma/groups';
+import {
+  getLoggedInPlayerGroups,
+  getSelectedGroup
+} from '@/lib/presentationGroups';
 import { LeaderboardItemSmall } from '@/components/presentationMode/LeaderboardItemSmall';
 import { LeaderboardItemRest } from '@/components/presentationMode/LeaderboardItemSmallRest';
 import { LeaderboardItem } from '@/components/presentationMode/LeaderboardItem';
@@ -44,35 +45,18 @@ export default async function CategoryLayout(
   const categorySlug = params.data.category;
   const groupSlug = params.data.groupSlug?.[0]; // Take the first segment as the group slug
 
-  const player = await getLoggedInPlayer();
-  if (!player) redirect('/');
-
   const nominationData = await getNominationData(params.data.year);
   if (!nominationData) notFound();
   const { year, categories: normalizedCategories } = nominationData;
   if (!normalizedCategories[categorySlug]) notFound();
 
-  // Get player's groups
-  const playerGroups = await getGroupsForPlayer(player.id);
-  if (playerGroups.length === 0) redirect('/');
-
-  // Determine which group to use
-  let selectedGroup = playerGroups[0]; // Default to first group
-  let bettingData: BettingData;
-
-  if (groupSlug) {
-    // Check if player belongs to the requested group
-    const requestedGroup = playerGroups.find((g) => g.slug === groupSlug);
-    if (!requestedGroup) {
-      // Player doesn't belong to this group, redirect to default
-      redirect(`/${params.data.year}/${params.data.category}`);
-    }
-    selectedGroup = requestedGroup;
-    bettingData = await getBettingDataBySlug(nominationData, groupSlug);
-  } else {
-    // No group slug provided, use first group
-    bettingData = await getBettingData(nominationData, selectedGroup.id);
-  }
+  const playerGroups = await getLoggedInPlayerGroups();
+  const selectedGroup = await getSelectedGroup(
+    year.year,
+    categorySlug,
+    groupSlug
+  );
+  const bettingData = await getBettingData(nominationData, selectedGroup.id);
 
   const { players } = bettingData;
   const playersSortedByCorrect = players.sort((a, b) => b.correct - a.correct);

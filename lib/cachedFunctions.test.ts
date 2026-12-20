@@ -6,7 +6,6 @@ import {
   BETS_FOR_PLAYER_CACHE_KEY,
   CATEGORIES_CACHE_KEY,
   FILMS_CACHE_KEY,
-  GROUP_BY_SLUG_CACHE_KEY,
   GROUPS_FOR_PLAYER_CACHE_KEY,
   PLAYER_BY_AUTH_ID_CACHE_KEY,
   PLAYERS_WITH_BETS_CACHE_KEY,
@@ -23,7 +22,6 @@ import { getFilms } from '@/services/prisma/films';
 import {
   getAllGroups,
   getAllPlayers,
-  getGroupBySlug,
   getGroupsForPlayer
 } from '@/services/prisma/groups';
 import prisma from '@/lib/prisma';
@@ -67,7 +65,6 @@ const cachedFunctions: [string, () => Promise<unknown>, string][] = [
   ],
   ['getCategories', () => getCategories([]), CATEGORIES_CACHE_KEY],
   ['getFilms', () => getFilms([]), FILMS_CACHE_KEY],
-  ['getGroupBySlug', () => getGroupBySlug('a'), GROUP_BY_SLUG_CACHE_KEY],
   [
     'getGroupsForPlayer',
     () => getGroupsForPlayer(1),

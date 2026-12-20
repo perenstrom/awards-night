@@ -4,7 +4,6 @@ import {
   getBetsForPlayerCached
 } from '@/services/prisma/bets';
 import { getPlayersWithBetsForGroup } from '@/services/prisma/players';
-import { getGroupBySlug } from '@/services/prisma/groups';
 import {
   Bet,
   BettingData,
@@ -98,24 +97,6 @@ export const getBettingData = cache(
         nominationBets: filteredNominationBets
       };
     }
-  }
-);
-
-export const getBettingDataBySlug = cache(
-  async (
-    nominationData: NominationData,
-    groupSlug: string
-  ): Promise<BettingData> => {
-    const group = await getGroupBySlug(groupSlug);
-    if (!group) {
-      return {
-        bets: [],
-        players: [],
-        nominationBets: {}
-      };
-    }
-
-    return getBettingData(nominationData, group.id);
   }
 );
 
