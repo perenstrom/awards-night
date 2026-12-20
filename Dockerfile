@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-
 # Node comes from the version in .nvmrc, so the image can't drift from it. A
 # FROM line can't read a file, so this stage installs the official binaries.
 FROM debian:trixie-slim AS node
@@ -40,7 +38,7 @@ RUN apt-get update \
   && apt-get install --yes --no-install-recommends ca-certificates openssl \
   && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json prisma.config.ts ./
-COPY prisma ./prisma
+COPY prisma/schema.prisma ./prisma/
 RUN npm ci
 COPY . .
 ARG DB_CONNECTION_STRING
