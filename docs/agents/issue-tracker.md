@@ -5,7 +5,7 @@ Issues and specs for this repo live in Linear, in the [Awards Night](https://lin
 ## Conventions
 
 - **Create an issue**: `save_issue` without an `id`, with `team: PER` and `project: P-PER-3`.
-- **Read an issue**: `get_issue` with the `PER-<n>` identifier, plus `list_comments` for the discussion.
+- **Read an issue**: `get_issue` with the `PER-<n>` identifier, plus `list_comments` for the discussion. Closed tickets get archived to stay under the free plan's issue cap; a `PER-` ID that Linear doesn't have is in `docs/ticket-ledger.md`, with pointers to any ADR or CONTEXT.md entry it produced.
 - **List issues**: `list_issues` with `project: P-PER-3`, filtering by label or state. Pass `includeArchived: true` when looking for old tickets.
 - **Comment on an issue**: `save_comment` with `issueId`.
 - **Apply / remove labels**: `save_issue` with `addLabels` / `removeLabels`. Don't use `labels`, which replaces the full set.
