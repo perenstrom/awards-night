@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { Player } from '@/types/nominations';
 import { LeaderboardItem } from './LeaderboardItem';
 import { LeaderboardItemSmall } from './LeaderboardItemSmall';
@@ -112,14 +113,17 @@ export const LeaderboardSkeleton = ({
         [1, 2, 3, 4].map((place) => (
           <li
             key={place}
-            className={`mb-2.5 text-base first:mb-1.5 first:px-2 first:py-0.5 first:text-xl ${placeholderClassName}`}
+            className={clsx(
+              'mb-2.5 text-base first:mb-1.5 first:px-2 first:py-0.5 first:text-xl',
+              placeholderClassName
+            )}
           >
             &nbsp;
           </li>
         ))}
       <ol className={gridClassName}>
         {[1, 2, 3, 4, 5, 6].map((slot) => (
-          <li key={slot} className={`flex-1 ${placeholderClassName}`}>
+          <li key={slot} className={clsx('flex-1', placeholderClassName)}>
             &nbsp;
           </li>
         ))}

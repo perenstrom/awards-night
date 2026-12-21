@@ -3,14 +3,14 @@
 import { ReactNode } from 'react';
 import { usePresentationSegments } from './usePresentationSegments';
 
-export const SelectedGroup = ({
-  byGroupSlug,
+export const SelectedGroupLeaderboard = ({
+  leaderboardsByGroupSlug,
   defaultGroupSlug
 }: {
-  byGroupSlug: Record<string, ReactNode>;
+  leaderboardsByGroupSlug: Record<string, ReactNode>;
   defaultGroupSlug: string;
 }) => {
   const { groupSlug = defaultGroupSlug } = usePresentationSegments();
 
-  return byGroupSlug[groupSlug] ?? null;
+  return leaderboardsByGroupSlug[groupSlug] ?? null;
 };

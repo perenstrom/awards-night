@@ -15,7 +15,7 @@ import {
   Leaderboard,
   LeaderboardSkeleton
 } from '@/components/presentationMode/Leaderboard';
-import { SelectedGroup } from '@/components/presentationMode/SelectedGroup';
+import { SelectedGroupLeaderboard } from '@/components/presentationMode/SelectedGroupLeaderboard';
 
 interface Props {
   params: Promise<{ year: string }>;
@@ -44,8 +44,8 @@ const GroupLeaderboards = async ({
   );
 
   return (
-    <SelectedGroup
-      byGroupSlug={Object.fromEntries(leaderboards)}
+    <SelectedGroupLeaderboard
+      leaderboardsByGroupSlug={Object.fromEntries(leaderboards)}
       defaultGroupSlug={groups[0].slug}
     />
   );
