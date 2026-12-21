@@ -21,6 +21,21 @@ _Avoid_: Live, closed
 The last phase of a year. Bets and winners are both locked.
 _Avoid_: Complete, closed
 
+### Films and nominations
+
+**Film**:
+A motion picture that can be nominated.
+_Avoid_: Movie
+
+**Category**:
+An award given each year, such as Best Picture. Each year uses a chosen set of categories.
+
+**Nomination**:
+A film put forward in one category for one year, optionally naming a nominee. It is what bets are placed on and what can be marked as a winner.
+
+**Nominee**:
+The person or people named on a nomination, such as an actor or a director. Categories like Best Picture have none.
+
 ### Bets and winners
 
 **Bet**:
