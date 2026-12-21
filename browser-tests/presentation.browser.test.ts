@@ -1,6 +1,18 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Request } from '@playwright/test';
 import { instant } from '@next/playwright';
 import { logIn } from './logIn';
+
+const isServerAction = (request: Request) => !!request.headers()['next-action'];
+
+const isRouterRefresh = (request: Request) => {
+  const headers = request.headers();
+  return (
+    headers['rsc'] === '1' &&
+    !!headers['next-router-state-tree'] &&
+    !headers['next-router-prefetch'] &&
+    !headers['next-action']
+  );
+};
 
 test('only the visible presentation view keeps refreshing after moving to another category', async ({
   page,
@@ -12,10 +24,10 @@ test('only the visible presentation view keeps refreshing after moving to anothe
   await page.clock.install();
 
   let refreshes = 0;
+  let serverActions = 0;
   page.on('request', (request) => {
-    if (request.method() === 'POST' && request.headers()['next-action']) {
-      refreshes++;
-    }
+    if (isServerAction(request)) serverActions++;
+    if (isRouterRefresh(request)) refreshes++;
   });
 
   await page.goto('/2025/best-actress');
@@ -32,6 +44,7 @@ test('only the visible presentation view keeps refreshing after moving to anothe
   await expect.poll(() => refreshes).toBe(3);
   await page.waitForTimeout(1_000);
   expect(refreshes).toBe(3);
+  expect(serverActions).toBe(0);
 });
 
 test("a category shows its nominations before the player's leaderboard streams in", async ({
