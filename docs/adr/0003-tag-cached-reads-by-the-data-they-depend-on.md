@@ -13,3 +13,5 @@ Each cached read tags itself with the data it depends on, and each mutation clea
 
 - Categories are shared between years, so they keep only the type-wide `categories` tag, cleared when a year is created.
 - Films are only ever created, so they keep only the type-wide `films` tag.
+- Mutations clear tags with `updateTag`, not `revalidateTag(tag, 'max')`, which serves stale data first: a player or admin must see their own bet or winner straight away.
+- Looking a player up by Auth0 id caches a miss for seconds only, since players are added outside the app and a cached miss would lock a new player out.

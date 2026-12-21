@@ -6,6 +6,8 @@ ADR 0001 needs the database during `next build`. Coolify built the app with Rail
 
 - **Attach the Railpack builder to the `coolify` network:** unsupported by Coolify, and the frontend would still ignore the host flags.
 - **Expose the database on a host port for the build:** opens a port to the database. Rejected.
+- **Coolify's pre- or post-deployment command:** the pre-deployment command runs in the old container, and a failing post-deployment command doesn't stop the deploy, which leaves new code on the old schema.
+- **Run migrations in `postinstall` or `npm run build`:** installing or building would migrate whatever database `DB_CONNECTION_STRING` points at, so CI and agents couldn't build without touching one.
 - **Revert ADR 0001:** rejected, because year content is static and should stay prerendered.
 
 ## Consequences
@@ -14,3 +16,4 @@ ADR 0001 needs the database during `next build`. Coolify built the app with Rail
 - A build on a separate Coolify build server would lose database access.
 - Migrations apply before the build, so a failed build leaves the old containers running on the migrated schema. Migrations must therefore stay backward-compatible: expand first, contract in a later release.
 - The Dockerfile has to be maintained, Node version included. It installs the version in `.nvmrc`, so bumping `.nvmrc` is enough, and CI's `Docker build` workflow catches a broken Dockerfile before it reaches Coolify.
+- Staging needs its own database. Every staging build migrates the database it builds against, so a staging app pointed at production would apply migrations to production before a release, skipping the checks and the `production` branch.
