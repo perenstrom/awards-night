@@ -44,10 +44,10 @@ export const Leaderboard = ({
                 showScore={false}
               />
             ))}
-            {players.length > 18 ? (
+            {players.length > 19 ? (
               <LeaderboardItemRest />
             ) : (
-              players.length === 18 && (
+              players.length === 19 && (
                 <LeaderboardItemSmall
                   name={players[18].name}
                   correct={0}
