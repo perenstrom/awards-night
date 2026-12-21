@@ -54,7 +54,16 @@ A category with at least one winner.
 ### Players and groups
 
 **Player**:
-A person taking part in the game, who places bets.
+A person taking part in the game, who places bets. A player can sign in only once they have accepted an invite.
+_Avoid_: User, account, member
+
+**Admin**:
+A player who can also run the game: manage years and their nominations, and set winners.
+_Avoid_: Organizer, superuser
+
+**Invite**:
+A one-time link an admin creates for a player and sends them however they like. Opening it lets the player choose how they sign in.
+_Avoid_: Invitation code, sign-up link
 
 **Group**:
 A set of players who compete against each other. A player can be in several groups, and sees only their own groups' bets.
