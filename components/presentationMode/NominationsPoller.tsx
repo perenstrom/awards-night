@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { revalidatePath } from '@/app/[year]/(presentation)/actions';
+import { useRouter } from 'next/navigation';
 
 export const NominationsPoller = (props: {
   bettingOpen: boolean;
@@ -9,14 +9,15 @@ export const NominationsPoller = (props: {
   children: React.ReactNode;
 }) => {
   const { children, bettingOpen, awardsFinished } = props;
+  const router = useRouter();
 
   useEffect(() => {
     if (!bettingOpen && !awardsFinished) {
-      const interval = setInterval(() => revalidatePath('/'), 10000);
+      const interval = setInterval(() => router.refresh(), 10000);
 
       return () => clearInterval(interval);
     }
-  }, [awardsFinished, bettingOpen]);
+  }, [awardsFinished, bettingOpen, router]);
 
   return <>{children}</>;
 };
