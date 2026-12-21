@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import YearList from '@/components/dashboard/YearList';
+import { YearListWithSkeleton } from '@/components/dashboard/YearListWithSkeleton';
 
 export default function BetsLayout({
   children
@@ -9,7 +9,7 @@ export default function BetsLayout({
   return (
     <div className="flex min-h-screen w-screen">
       <Suspense fallback={null}>
-        <YearList />
+        <YearListWithSkeleton />
       </Suspense>
       {children}
     </div>

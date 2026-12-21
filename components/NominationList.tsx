@@ -8,8 +8,15 @@ export const NominationList: React.FC<{
   formAction: FormAction;
   nominationData: NominationData;
   playerBets?: Bet[];
+  playerBetsPending?: boolean;
   actionDisabled: boolean;
-}> = async ({ formAction, nominationData, playerBets, actionDisabled }) => {
+}> = async ({
+  formAction,
+  nominationData,
+  playerBets,
+  playerBetsPending,
+  actionDisabled
+}) => {
   const { year, categories, nominations, films } = nominationData;
 
   return (Object.values(categories) as Category[]).map((category) => (
@@ -38,6 +45,7 @@ export const NominationList: React.FC<{
                 activeBet={activeBet}
                 pressed={playerBets ? activeBet : nomination.won}
                 disabled={actionDisabled}
+                betPending={playerBetsPending}
               />
             );
           })}

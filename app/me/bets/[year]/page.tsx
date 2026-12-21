@@ -91,6 +91,7 @@ const YearPredictions = async ({ params }: Props) => {
             formAction={setBet}
             nominationData={nominationData}
             playerBets={[]}
+            playerBetsPending={true}
             actionDisabled={true}
           />
         }

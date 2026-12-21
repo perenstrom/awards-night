@@ -6,12 +6,14 @@ import { PredictionCheckbox } from './PredictionCheckbox';
 interface Props {
   selected: boolean;
   nominationId: number;
+  betPending: boolean;
   state: 'neutral' | 'correct' | 'incorrect';
 }
 
 export const CheckboxWrapper = ({
   selected,
   nominationId,
+  betPending,
   state = 'neutral'
 }: Props) => {
   const status = useFormStatus();
@@ -22,6 +24,11 @@ export const CheckboxWrapper = ({
   const loading = formNominationId === nominationId && status.pending;
 
   return (
-    <PredictionCheckbox selected={selected} loading={loading} state={state} />
+    <PredictionCheckbox
+      selected={selected}
+      loading={loading}
+      betPending={betPending}
+      state={state}
+    />
   );
 };
