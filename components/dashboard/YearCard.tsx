@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import Link from 'next/link';
-import { Bet, NominationData } from '@/types/nominations';
+import { BaseYear, Bet, NominationData } from '@/types/nominations';
 import styles from './YearCard.module.css';
 import { YearCardWrapper } from './YearCardWrapper';
 import { YearCardChevron } from './YearCardChevron';
@@ -168,6 +168,19 @@ const getProgressData = (
   }
 };
 
+const stateRowClassName = 'flex justify-between items-center mt-[18px]';
+const stateTextClassName = 'text-[0.8rem] font-light leading-[normal]';
+
+const YearCardHeading = ({ year }: { year: BaseYear }) => (
+  <h2 className="text-[0.95rem] not-italic font-bold leading-[normal] m-0">
+    {year.year}
+    <small className="text-[0.65rem] italic font-normal leading-[normal] m-0">
+      {' '}
+      - {year.name}
+    </small>
+  </h2>
+);
+
 interface Props {
   nominationData: NominationData;
   bets: Bet[];
@@ -210,14 +223,9 @@ export const YearCard: React.FC<Props> = ({ nominationData, bets }) => {
   return (
     <Link className="no-underline" href={`/me/bets/${year.year}`}>
       <YearCardWrapper year={year.year}>
-        <h2 className="text-[0.95rem] not-italic font-bold leading-[normal] m-0">
-          {year.year}
-          <small className="text-[0.65rem] italic font-normal leading-[normal] m-0">
-            {' '}- {year.name}
-          </small>
-        </h2>
-        <div className="flex justify-between items-center mt-[18px]">
-          <p className="text-[0.8rem] font-light leading-[normal]">{stateText}</p>
+        <YearCardHeading year={year} />
+        <div className={stateRowClassName}>
+          <p className={stateTextClassName}>{stateText}</p>
           <YearCardChevron year={year.year} />
         </div>
         <div className={styles.progressWrapper}>

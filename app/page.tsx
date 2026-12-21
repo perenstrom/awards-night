@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 import { Mail } from 'lucide-react';
-import { LoginLink, LoginLinkPlaceholder } from '@/components/LoginLink';
+import { LoginLink, LoginLinkSkeleton } from '@/components/LoginLink';
 import {
   GetStartedButton,
-  GetStartedButtonPlaceholder
+  GetStartedButtonSkeleton
 } from './_components/GetStartedButton';
 
 const loginWrapperClassName =
@@ -48,7 +48,7 @@ export default function Page() {
         <div className="relative z-10 flex justify-end p-6 lg:p-8">
           <Suspense
             fallback={
-              <LoginLinkPlaceholder
+              <LoginLinkSkeleton
                 className={loginWrapperClassName}
                 linkClassName={loginLinkClassName}
               />
@@ -113,7 +113,7 @@ export default function Page() {
         </ol>
 
         <div className="flex gap-3 flex-wrap">
-          <Suspense fallback={<GetStartedButtonPlaceholder />}>
+          <Suspense fallback={<GetStartedButtonSkeleton />}>
             <GetStartedButton />
           </Suspense>
           <a

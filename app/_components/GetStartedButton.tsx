@@ -15,7 +15,7 @@ export const GetStartedButton = async () => {
   );
 };
 
-export const GetStartedButtonPlaceholder = () => (
+export const GetStartedButtonSkeleton = () => (
   <span aria-hidden className={cn(buttonClassName, 'invisible')}>
     GET STARTED
   </span>

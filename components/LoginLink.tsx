@@ -28,7 +28,7 @@ export const LoginLink = async ({
   );
 };
 
-export const LoginLinkPlaceholder = ({
+export const LoginLinkSkeleton = ({
   className,
   linkClassName
 }: LoginLinkProps) => (
