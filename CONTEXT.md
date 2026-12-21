@@ -24,14 +24,17 @@ _Avoid_: Complete, closed
 ### Films and nominations
 
 **Film**:
-A motion picture that can be nominated.
+A movie that can be nominated, identified by its IMDb ID. Its details are copied from TMDB when an admin adds it.
 _Avoid_: Movie
+
+**Poster**:
+A film's TMDB poster image. A film may have none.
 
 **Category**:
 An award given each year, such as Best Picture. Each year uses a chosen set of categories.
 
 **Nomination**:
-A film put forward in one category for one year, optionally naming a nominee. It is what bets are placed on and what can be marked as a winner.
+A film put forward in one category for one year, optionally naming a nominee. It is what bets are placed on and what can be marked as a winner. Its film was released in its year or one of the two years before.
 
 **Nominee**:
 The person or people named on a nomination, such as an actor or a director. Categories like Best Picture have none.
@@ -48,11 +51,14 @@ A nomination an admin has marked as having won its category. A category can have
 **Decided category**:
 A category with at least one winner.
 
-### Films
+### Players and groups
 
-**Film**:
-A movie that can be nominated, identified by its IMDb ID. Its details are copied from TMDB when an admin adds it.
-_Avoid_: Movie
+**Player**:
+A person taking part in the game, who places bets.
 
-**Poster**:
-A film's TMDB poster image. A film may have none.
+**Group**:
+A set of players who compete against each other. A player can be in several groups, and sees only their own groups' bets.
+
+**Presentation view**:
+The view shown during the ceremony, one category at a time, with one group's bets and leaderboard.
+_Avoid_: Presentation mode
