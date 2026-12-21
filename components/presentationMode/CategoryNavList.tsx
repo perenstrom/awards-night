@@ -1,5 +1,8 @@
+'use client';
+
 import { clsx } from 'clsx';
 import Link from 'next/link';
+import { usePresentationSegments } from './usePresentationSegments';
 
 interface Category {
   slug: string;
@@ -8,17 +11,12 @@ interface Category {
 
 interface Props {
   categories: Category[];
-  currentSlug: string;
   year: number;
-  groupSlug?: string;
 }
 
-export const CategoryNavList = ({
-  categories,
-  currentSlug,
-  year,
-  groupSlug
-}: Props) => {
+export const CategoryNavList = ({ categories, year }: Props) => {
+  const { category: currentSlug, groupSlug } = usePresentationSegments();
+
   return (
     <ul className="mx-0 mb-[0.5em] mt-0 list-none p-0 text-[0.8em] font-medium leading-normal text-text-primary">
       {categories.map((category) => (
@@ -31,6 +29,7 @@ export const CategoryNavList = ({
                 : 'text-text-primary'
             )}
             href={`/${year}/${category.slug}${groupSlug ? `/${groupSlug}` : ''}`}
+            prefetch={true}
           >
             {category.name}
           </Link>

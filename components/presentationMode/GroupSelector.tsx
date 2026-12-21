@@ -1,26 +1,20 @@
 'use client';
 
 import React from 'react';
-import { usePathname } from 'next/navigation';
 import { Group } from '@/types/nominations';
+import { usePresentationSegments } from './usePresentationSegments';
 
 interface GroupSelectorProps {
   groups: Group[];
   year: number;
-  category: string;
 }
 
 export const GroupSelector: React.FC<GroupSelectorProps> = ({
   groups,
-  year,
-  category
+  year
 }) => {
-  const pathname = usePathname();
-
-  // Extract current group slug from pathname
-  // Path format: /{year}/{category}/{groupSlug} or /{year}/{category}
-  const pathSegments = pathname.split('/');
-  const currentGroupSlug = pathSegments.length > 3 ? pathSegments[3] : '';
+  const { category, groupSlug: currentGroupSlug = '' } =
+    usePresentationSegments();
 
   return (
     <div className="mt-auto pt-4 border-t border-white/10 flex flex-col gap-2">

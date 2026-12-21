@@ -1,10 +1,12 @@
 import {
   Bet,
+  BettingData,
   Category,
   NormalizedNominations,
   Player
 } from '@/types/nominations';
 import {
+  betIconsForNomination,
   calculateCompletedCategories,
   addPlayersWinnings
 } from './nominations';
@@ -174,5 +176,41 @@ describe('calculatePlayerWinnings', () => {
       bets
     );
     expect(enhancedPlayers).toEqual(expectedPlayers);
+  });
+});
+
+describe('betIconsForNomination', () => {
+  const groupPlayers: Player[] = [
+    { id: 1, bets: [1], correct: 0, name: 'Ada', groups: [1], style: 3 },
+    { id: 2, bets: [2], correct: 0, name: 'Bo', groups: [1], style: 7 }
+  ];
+  const bettingData: BettingData = {
+    players: groupPlayers,
+    bets: [
+      { id: 1, player: 1, nomination: 10 },
+      { id: 2, player: 2, nomination: 10 },
+      { id: 3, player: 99, nomination: 10 }
+    ],
+    nominationBets: { 10: [1, 2, 3] }
+  };
+
+  it("shows an icon for each group player's bet on the nomination", () => {
+    expect(betIconsForNomination(bettingData, 10)).toEqual([
+      { id: 'Ada-1', letter: 'A', style: 3 },
+      { id: 'Bo-2', letter: 'B', style: 7 }
+    ]);
+  });
+
+  it('shows no icons for a nomination nobody bet on', () => {
+    expect(betIconsForNomination(bettingData, 11)).toEqual([]);
+  });
+
+  it('shows no icons while betting is open and the bets are hidden', () => {
+    expect(
+      betIconsForNomination(
+        { players: groupPlayers, bets: [], nominationBets: {} },
+        10
+      )
+    ).toEqual([]);
   });
 });

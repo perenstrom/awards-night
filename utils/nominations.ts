@@ -1,5 +1,7 @@
 import {
   Bet,
+  BetIcon,
+  BettingData,
   Category,
   NormalizedNominations,
   Player
@@ -56,3 +58,21 @@ export const getBetForNomination = (bets: Bet[], nominationId: number) => {
     return filteredBets[0];
   }
 };
+
+export const betIconsForNomination = (
+  { players, bets, nominationBets }: BettingData,
+  nominationId: number
+): BetIcon[] =>
+  (nominationBets[nominationId] ?? []).flatMap((betId) => {
+    const bet = bets.find(({ id }) => id === betId);
+    const player = players.find(({ id }) => id === bet?.player);
+    if (!player) return [];
+
+    return [
+      {
+        id: `${player.name}-${player.id}`,
+        letter: player.name[0],
+        style: player.style
+      }
+    ];
+  });
