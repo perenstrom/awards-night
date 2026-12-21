@@ -32,3 +32,12 @@ A nomination an admin has marked as having won its category. A category can have
 
 **Decided category**:
 A category with at least one winner.
+
+### Films
+
+**Film**:
+A movie that can be nominated, identified by its IMDb ID. Its details are copied from TMDB when an admin adds it.
+_Avoid_: Movie
+
+**Poster**:
+A film's TMDB poster image. A film may have none.
