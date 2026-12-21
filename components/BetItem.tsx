@@ -13,6 +13,7 @@ interface Props {
   activeBet?: boolean;
   pressed: boolean;
   disabled?: boolean;
+  betPending?: boolean;
 }
 
 const getState = (won: boolean, decided: boolean, activeBet: boolean) => {
@@ -29,7 +30,8 @@ export const BetItemComponent: React.FC<Props> = ({
   decided,
   activeBet = false,
   pressed,
-  disabled = false
+  disabled = false,
+  betPending = false
 }) => {
   return (
     <button
@@ -39,6 +41,7 @@ export const BetItemComponent: React.FC<Props> = ({
       value={nominationId}
       disabled={disabled}
       aria-pressed={pressed}
+      aria-busy={betPending || undefined}
     >
       <li
         className={clsx(
@@ -54,6 +57,7 @@ export const BetItemComponent: React.FC<Props> = ({
         <CheckboxWrapper
           selected={activeBet}
           nominationId={nominationId}
+          betPending={betPending}
           state={getState(won, decided, activeBet)}
         />
         <FilmPoster poster={poster} />

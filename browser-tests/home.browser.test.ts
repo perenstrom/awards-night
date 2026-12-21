@@ -6,6 +6,9 @@ test('the home page shows its static shell before the login links stream in', as
   page,
   baseURL
 }) => {
+  const learnMore = page.getByRole('link', { name: 'LEARN MORE' });
+  let shellPosition: Awaited<ReturnType<typeof learnMore.boundingBox>> = null;
+
   await instant(
     page,
     async () => {
@@ -14,19 +17,20 @@ test('the home page shows its static shell before the login links stream in', as
       await expect(
         page.getByRole('heading', { name: 'PREDICT. COMPETE. WATCH.' })
       ).toBeVisible();
-      await expect(
-        page.getByRole('link', { name: 'LEARN MORE' })
-      ).toBeVisible();
+      await expect(learnMore).toBeVisible();
       await expect(page.getByRole('link', { name: 'LOGIN' })).toHaveCount(0);
       await expect(page.getByRole('link', { name: 'GET STARTED' })).toHaveCount(
         0
       );
+
+      shellPosition = await learnMore.boundingBox();
     },
     { baseURL }
   );
 
   await expect(page.getByRole('link', { name: 'LOGIN' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'GET STARTED' })).toBeVisible();
+  expect(await learnMore.boundingBox()).toEqual(shellPosition);
 });
 
 test('an anonymous visitor is sent to log in from the home page', async ({

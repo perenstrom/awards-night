@@ -169,7 +169,8 @@ const getProgressData = (
 };
 
 const stateRowClassName = 'flex justify-between items-center mt-[18px]';
-const stateTextClassName = 'text-[0.8rem] font-light leading-[normal]';
+const stateTextClassName =
+  'md:min-h-[2lh] text-[0.8rem] font-light leading-[normal]';
 
 const YearCardHeading = ({ year }: { year: BaseYear }) => (
   <h2 className="text-[0.95rem] not-italic font-bold leading-[normal] m-0">
@@ -255,3 +256,31 @@ export const YearCard: React.FC<Props> = ({ nominationData, bets }) => {
     </Link>
   );
 };
+
+export const YearCardSkeleton = ({ year }: { year: BaseYear }) => (
+  <YearCardWrapper year={year.year}>
+    <YearCardHeading year={year} />
+    <div className={stateRowClassName}>
+      <p className={stateTextClassName}>
+        <span
+          aria-hidden
+          className="inline-block w-40 animate-pulse rounded-sm bg-white/10"
+        >
+          &nbsp;
+        </span>
+      </p>
+      <YearCardChevron year={year.year} />
+    </div>
+    <div aria-hidden className={styles.progressWrapper}>
+      <progress
+        className={clsx(
+          styles.progressBar,
+          styles.backgroundGray,
+          'animate-pulse'
+        )}
+        value={0}
+        max={1}
+      />
+    </div>
+  </YearCardWrapper>
+);

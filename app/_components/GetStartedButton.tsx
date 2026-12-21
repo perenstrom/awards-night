@@ -16,7 +16,10 @@ export const GetStartedButton = async () => {
 };
 
 export const GetStartedButtonSkeleton = () => (
-  <span aria-hidden className={cn(buttonClassName, 'invisible')}>
+  <span
+    aria-hidden
+    className={cn(buttonClassName, 'animate-pulse bg-gold/20 text-transparent')}
+  >
     GET STARTED
   </span>
 );

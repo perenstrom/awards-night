@@ -33,6 +33,13 @@ export const LoginLinkSkeleton = ({
   linkClassName
 }: LoginLinkProps) => (
   <div className={className} aria-hidden>
-    <span className={cn(linkClassName, 'invisible')}>LOGIN</span>
+    <span
+      className={cn(
+        linkClassName,
+        'animate-pulse rounded-sm bg-white/10 text-transparent'
+      )}
+    >
+      LOGIN
+    </span>
   </div>
 );

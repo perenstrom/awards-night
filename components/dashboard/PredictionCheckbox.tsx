@@ -3,12 +3,14 @@ import { clsx } from 'clsx';
 interface Props {
   selected: boolean;
   loading: boolean;
+  betPending: boolean;
   state: 'neutral' | 'correct' | 'incorrect';
 }
 
 export const PredictionCheckbox = ({
   selected,
   loading,
+  betPending,
   state = 'neutral'
 }: Props) => {
   return (
@@ -18,7 +20,8 @@ export const PredictionCheckbox = ({
         {
           'text-text-primary': selected,
           'text-active-green': state === 'correct',
-          'text-incorrect-red': state === 'incorrect'
+          'text-incorrect-red': state === 'incorrect',
+          'animate-pulse': betPending
         }
       )}
       xmlns="http://www.w3.org/2000/svg"
