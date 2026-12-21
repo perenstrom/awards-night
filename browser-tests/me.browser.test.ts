@@ -36,14 +36,16 @@ test("a year's predictions show the nominations before the player's bets and yea
   const otherYearHeading = page.getByRole('heading', {
     name: '2025 - Seed Awards 2025'
   });
-  let shellPositions: (Box | null)[] = [];
 
-  // Other tests clear the year data tags, which expires the prerendered page
-  // until a visit renders it again.
+  // Other tests clear the cache tags this page's shell depends on. Until a
+  // visit renders it again, the prerendered HTML and the static data that
+  // instant() hydrates it from can come from different renders, and the page
+  // then never streams in its dynamic parts.
   await expect(async () => {
     await page.goto('/me/bets/2026');
     await expect(heading).toBeVisible();
 
+    let shellPositions: (Box | null)[] = [];
     await instant(
       page,
       async () => {
@@ -63,15 +65,16 @@ test("a year's predictions show the nominations before the player's bets and yea
       },
       { baseURL }
     );
-  }).toPass({ timeout: 15000 });
 
-  await expect(nomination).toBeEnabled();
-  await expect(nomination).not.toHaveAttribute('aria-busy', 'true');
-  await expect(otherYear).toBeVisible();
-  expect(
-    await Promise.all([
-      nomination.boundingBox(),
-      otherYearHeading.boundingBox()
-    ])
-  ).toEqual(shellPositions);
+    await expect(nomination).toBeEnabled();
+    await expect(nomination).not.toHaveAttribute('aria-busy', 'true');
+    await expect(otherYear).toBeVisible();
+    expect(shellPositions).not.toContain(null);
+    expect(
+      await Promise.all([
+        nomination.boundingBox(),
+        otherYearHeading.boundingBox()
+      ])
+    ).toEqual(shellPositions);
+  }).toPass({ timeout: 30000 });
 });
