@@ -11,14 +11,14 @@ One edition of the awards, with its categories, nominations, bets and winners.
 _Avoid_: Edition, season
 
 **Betting open**:
-The first phase of a year. Players can place, move and remove bets; winners can't be set.
+The first phase of a year. Players can place, move and remove bets; winners can't be set. An admin can add, change or remove nominations.
 
 **Ceremony**:
-The second phase of a year, after betting closes and before the year is finished. Bets are locked, and an admin sets winners.
+The second phase of a year, after betting closes and before the year is finished. Bets are locked, and an admin sets winners. Nominations are locked, except for fixes to a nominee's name.
 _Avoid_: Live, closed
 
 **Finished**:
-The last phase of a year. Bets and winners are both locked.
+The last phase of a year. Bets and winners are both locked. Nominations are locked, except for fixes to a nominee's name.
 _Avoid_: Complete, closed
 
 ### Films and nominations
