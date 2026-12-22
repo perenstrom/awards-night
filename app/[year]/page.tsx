@@ -46,7 +46,10 @@ const Nominations = async ({ params }: Props) => {
       <ul className="text-text-primary [&_a]:text-text-primary">
         {Object.values(nominationData.categories).map((category) => (
           <li key={category.slug}>
-            <Link href={`/${year.year}/${category.slug}`}>{category.name}</Link>
+            {/* Logged out, each prefetch would start an Auth0 login. */}
+            <Link href={`/${year.year}/${category.slug}`} prefetch={false}>
+              {category.name}
+            </Link>
           </li>
         ))}
       </ul>

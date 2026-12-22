@@ -7,6 +7,12 @@ import { isAdminKey } from './lib/authorization';
 const isUnder = (pathname: string, prefix: string) =>
   pathname === prefix || pathname.startsWith(`${prefix}/`);
 
+const redirectToLogin = ({ nextUrl, url }: NextRequest) => {
+  const loginUrl = new URL('/auth/login', url);
+  loginUrl.searchParams.set('returnTo', nextUrl.pathname + nextUrl.search);
+  return NextResponse.redirect(loginUrl);
+};
+
 const presentationRoute = /^\/\d{4}\/[^/]+(\/.*)?$/;
 
 export async function proxy(request: NextRequest) {
@@ -17,7 +23,10 @@ export async function proxy(request: NextRequest) {
 
   if (loggedInOnly) {
     const session = await auth0.getSession(request);
-    if (!session || (adminOnly && !session.user[isAdminKey])) {
+    if (!session) {
+      return redirectToLogin(request);
+    }
+    if (adminOnly && !session.user[isAdminKey]) {
       return NextResponse.redirect(new URL('/', request.url));
     }
   }

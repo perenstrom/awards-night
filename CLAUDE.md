@@ -53,7 +53,7 @@ The tests share one database and can run in any order, so give each test data th
 
 To switch roles, repeat steps 2–4. Setting a new cookie without logging out first silently keeps the old role, because the app makes the cookie unreadable to JavaScript.
 
-A new cookie lasts one hour, and visiting any page outside `/me/` extends it. When it has expired, pages that need a login redirect to `/`; repeat steps 2–4 to log in again.
+A new cookie lasts one hour, and visiting any page outside `/me/` extends it. When it has expired, pages that need a login redirect to `/auth/login`, which shows a 500 error page here; repeat steps 2–4 to log in again.
 
 ## Agent skills
 
