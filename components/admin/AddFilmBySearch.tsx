@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useActionState } from 'react';
+import React, { useRef, useState, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Nullable, StatusMessage } from '@/types/utilityTypes';
 import { TmdbFilmResult } from '@/types/nominations';
@@ -10,6 +10,10 @@ import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Alert } from '@/components/base/Alert';
 import { AdminSection } from '@/components/admin/AdminSection';
+import {
+  submitWithoutReset,
+  useAdminForm
+} from '@/components/admin/useAdminForm';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { createFilmByTmdb, searchFilms } from '../../app/admin/actions';
 
@@ -65,15 +69,22 @@ export const AddFilmBySearch = () => {
     searchFilms,
     null
   );
-  const [statusMessageCreate, saveAction] = useActionState(
-    createFilmByTmdb,
-    null
-  );
+  const [searchResults, setSearchResults] =
+    useState<Nullable<TmdbFilmResult[]>>(null);
+
+  const searchFormElement = useRef<HTMLFormElement>(null);
+  const searchFilmInputElement = useRef<HTMLInputElement>(null);
+  const {
+    statusMessage: statusMessageCreate,
+    formProps
+  } = useAdminForm(createFilmByTmdb, () => {
+    setSearchResults([]);
+    searchFormElement.current?.reset();
+    searchFilmInputElement.current?.focus();
+  });
 
   const [statusMessage, setStatusMessage] =
     useState<Nullable<StatusMessage>>(null);
-  const [searchResults, setSearchResults] =
-    useState<Nullable<TmdbFilmResult[]>>(null);
 
   const [previousSearchResultsResponse, setPreviousSearchResultsResponse] =
     useState(searchResultsResponse);
@@ -96,28 +107,20 @@ export const AddFilmBySearch = () => {
     useState(statusMessageCreate);
   if (statusMessageCreate !== previousStatusMessageCreate) {
     setPreviousStatusMessageCreate(statusMessageCreate);
-    if (statusMessageCreate?.severity !== 'error') setSearchResults([]);
     if (statusMessageCreate) setStatusMessage(statusMessageCreate);
   }
 
-  const searchFilmInputElement = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (
-      statusMessageCreate?.severity !== 'error' &&
-      searchFilmInputElement.current
-    ) {
-      searchFilmInputElement.current.value = '';
-      searchFilmInputElement.current.focus();
-    }
-  }, [statusMessageCreate]);
-
   return (
     <AdminSection title="Search and add films">
-      <form action={searchAction}>
+      <form
+        ref={searchFormElement}
+        action={searchAction}
+        onSubmit={submitWithoutReset(searchAction)}
+      >
         <SearchFormContent inputRef={searchFilmInputElement} />
       </form>
       {searchResults && searchResults.length > 0 && (
-        <form action={saveAction}>
+        <form {...formProps}>
           <ul className="mt-4">
             {searchResults.map((film) => (
               <SearchResult film={film} key={film.tmdbId} />

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { RefObject, useEffect, useRef, useActionState, useState } from 'react';
+import React, { RefObject, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Category } from '@/types/nominations';
 import { Button } from '@/components/ui/button';
@@ -13,17 +13,16 @@ import {
 } from '@/components/ui/field';
 import { Alert } from '@/components/base/Alert';
 import { AdminSection } from '@/components/admin/AdminSection';
+import { useAdminForm } from '@/components/admin/useAdminForm';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { createYear } from '../../app/admin/actions';
 
 const FormContent: React.FC<{
   yearInputRef: RefObject<HTMLInputElement | null>;
-  nameInputRef: RefObject<HTMLInputElement | null>;
-  dateInputRef: RefObject<HTMLInputElement | null>;
   categories: Category[];
   allSelected: boolean;
   onToggleAll: () => void;
-}> = ({ yearInputRef, nameInputRef, dateInputRef, categories, allSelected, onToggleAll }) => {
+}> = ({ yearInputRef, categories, allSelected, onToggleAll }) => {
   const { pending } = useFormStatus();
 
   return (
@@ -46,7 +45,6 @@ const FormContent: React.FC<{
           <Field className="min-w-48 flex-1">
             <FieldLabel htmlFor="name">Name</FieldLabel>
             <Input
-              ref={nameInputRef}
               id="name"
               name="name"
               type="text"
@@ -56,7 +54,7 @@ const FormContent: React.FC<{
           </Field>
           <Field className="min-w-40 flex-1">
             <FieldLabel htmlFor="date">Date</FieldLabel>
-            <Input ref={dateInputRef} id="date" name="date" type="date" required />
+            <Input id="date" name="date" type="date" required />
           </Field>
         </AdminFieldRow>
 
@@ -117,11 +115,15 @@ interface AddYearFormProps {
 export const AddYearForm: React.FC<AddYearFormProps> = ({
   availableCategories
 }) => {
-  const [statusMessage, createYearAction] = useActionState(createYear, null);
   const yearInputRef = useRef<HTMLInputElement>(null);
-  const nameInputRef = useRef<HTMLInputElement>(null);
-  const dateInputRef = useRef<HTMLInputElement>(null);
   const [allSelected, setAllSelected] = useState(false);
+  const { statusMessage, formProps } = useAdminForm(
+    createYear,
+    () => {
+      setAllSelected(false);
+      yearInputRef.current?.focus();
+    }
+  );
 
   const handleToggleAll = () => {
     const checkboxes = document.querySelectorAll(
@@ -136,35 +138,11 @@ export const AddYearForm: React.FC<AddYearFormProps> = ({
     setAllSelected(newState);
   };
 
-  const [previousStatusMessage, setPreviousStatusMessage] =
-    useState(statusMessage);
-  if (statusMessage !== previousStatusMessage) {
-    setPreviousStatusMessage(statusMessage);
-    if (statusMessage?.severity === 'success') setAllSelected(false);
-  }
-
-  useEffect(() => {
-    if (statusMessage?.severity === 'success') {
-      if (yearInputRef.current) yearInputRef.current.value = '';
-      if (nameInputRef.current) nameInputRef.current.value = '';
-      if (dateInputRef.current) dateInputRef.current.value = '';
-
-      const checkboxes = document.querySelectorAll('input[name="categories"]');
-      checkboxes.forEach((checkbox) => {
-        (checkbox as HTMLInputElement).checked = false;
-      });
-
-      if (yearInputRef.current) yearInputRef.current.focus();
-    }
-  }, [statusMessage]);
-
   return (
     <AdminSection title="Add year">
-      <form action={createYearAction}>
+      <form {...formProps}>
         <FormContent
           yearInputRef={yearInputRef}
-          nameInputRef={nameInputRef}
-          dateInputRef={dateInputRef}
           categories={availableCategories}
           allSelected={allSelected}
           onToggleAll={handleToggleAll}

@@ -1,7 +1,6 @@
 'use client';
 import React, {
   ReactElement,
-  useEffect,
   useMemo,
   useState,
   useActionState
@@ -11,6 +10,7 @@ import { BaseYear, Category, Film } from '@/types/nominations';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Field, FieldLabel } from '@/components/ui/field';
+import { useAdminForm } from '@/components/admin/useAdminForm';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { AdminSection } from '@/components/admin/AdminSection';
 import {
@@ -151,14 +151,8 @@ export const AddNominationsForm: React.FC<Props> = ({
     setNominationCount(parseInt(nominationCountSelectValue, 10));
   };
 
-  const [statusMessage, formAction] = useActionState(createNominations, null);
-  const formElement = React.useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (statusMessage?.severity !== 'error' && formElement.current) {
-      formElement.current.reset();
-    }
-  }, [statusMessage]);
+  const { statusMessage, formProps } =
+    useAdminForm(createNominations);
 
   return (
     <AdminSection title="Add nominations">
@@ -192,7 +186,7 @@ export const AddNominationsForm: React.FC<Props> = ({
           </AdminFieldRow>
         </form>
         <div className="mt-4">
-          <form action={formAction} ref={formElement}>
+          <form {...formProps}>
             <AdminFieldRow>
               <Field className="min-w-32">
                 <FieldLabel htmlFor="year">Year</FieldLabel>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { RefObject, useEffect, useRef, useActionState } from 'react';
+import React, { RefObject, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,6 +8,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Alert } from '@/components/base/Alert';
 import { AdminSection } from '@/components/admin/AdminSection';
+import { useAdminForm } from '@/components/admin/useAdminForm';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { tags } from '@/lib/cacheTags';
 import { revalidateTag } from '../../app/admin/actions';
@@ -53,22 +54,15 @@ const FormContent: React.FC<{
 };
 
 export const RevalidateTag = () => {
-  const [statusMessage, revalidateTagAction] = useActionState(
-    revalidateTag,
-    null
-  );
   const tagInputElement = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (statusMessage?.severity !== 'error' && tagInputElement.current) {
-      tagInputElement.current.value = '';
-      tagInputElement.current.focus();
-    }
-  }, [statusMessage]);
+  const { statusMessage, formProps } = useAdminForm(
+    revalidateTag,
+    () => tagInputElement.current?.focus()
+  );
 
   return (
     <AdminSection title="Revalidate Tag">
-      <form action={revalidateTagAction}>
+      <form {...formProps}>
         <FormContent inputRef={tagInputElement} />
       </form>
       {statusMessage && (
