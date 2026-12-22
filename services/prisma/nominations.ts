@@ -22,6 +22,48 @@ export const createNominations = async (
   }
 };
 
+export const createNominationsInEmptyCategories = async (
+  year: number,
+  nominations: Omit<Nomination, 'id'>[]
+) => {
+  console.log('Creating nominations in categories without any');
+  return prisma.$transaction(async (tx) => {
+    // The lock makes another import, or closing the betting, wait until this one is done.
+    const [lockedYear] = await tx.$queryRaw<{ betting_open: boolean }[]>`
+      SELECT betting_open FROM years WHERE year = ${year} FOR UPDATE
+    `;
+    if (!lockedYear?.betting_open) return null;
+
+    const existingNominations = await tx.nomination.findMany({
+      where: {
+        yearId: year,
+        categoryId: { in: nominations.map(({ category }) => category) }
+      },
+      distinct: ['categoryId'],
+      select: { categoryId: true }
+    });
+    const skippedCategories = existingNominations.map(
+      ({ categoryId }) => categoryId
+    );
+    const newNominations = nominations.filter(
+      ({ category }) => !skippedCategories.includes(category)
+    );
+
+    const { count: linkedCount } = await tx.yearToCategory.createMany({
+      data: newNominations.map(({ category }) => ({
+        yearId: year,
+        categoryId: category
+      })),
+      skipDuplicates: true
+    });
+    const { count: nominationCount } = await tx.nomination.createMany({
+      data: newNominations.map(prismaMap.nomination.toPrisma)
+    });
+
+    return { nominationCount, linkedCount, skippedCategories };
+  });
+};
+
 export const getNomination = cache(
   async (nomination: number): Promise<Nomination | null> => {
     console.log('Finding single nomination: ', nomination);

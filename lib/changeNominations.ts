@@ -10,6 +10,9 @@ import { getGenericErrorMessage, getStatusMessage } from '@/utils/statusMessages
 import type { Bet, Nomination } from '@/types/nominations';
 import type { StatusMessage } from '@/types/utilityTypes';
 
+export const addingLockedMessage =
+  'Nominations can only be added while betting is open.';
+
 type NewNomination = Pick<
   Nomination,
   'year' | 'category' | 'film' | 'nominee'
@@ -45,10 +48,7 @@ export const saveAddedNomination = async (
     return getGenericErrorMessage();
   }
   if (!year.bettingOpen) {
-    return getStatusMessage(
-      'error',
-      'Nominations can only be added while betting is open.'
-    );
+    return getStatusMessage('error', addingLockedMessage);
   }
   if (await isAlreadyNominated(nomination)) return getDuplicateMessage();
 
