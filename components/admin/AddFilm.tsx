@@ -1,6 +1,6 @@
 'use client';
 
-import React, { RefObject, useEffect, useRef, useActionState } from 'react';
+import React, { RefObject, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,6 +8,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Alert } from '@/components/base/Alert';
 import { AdminSection } from '@/components/admin/AdminSection';
+import { useAdminForm } from '@/components/admin/useAdminForm';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { createFilm } from '../../app/admin/actions';
 
@@ -38,19 +39,15 @@ const FormContent: React.FC<{
 };
 
 export const AddFilm = () => {
-  const [statusMessage, createFilmAction] = useActionState(createFilm, null);
   const imdbIdInputElement = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (statusMessage?.severity !== 'error' && imdbIdInputElement.current) {
-      imdbIdInputElement.current.value = '';
-      imdbIdInputElement.current.focus();
-    }
-  }, [statusMessage]);
+  const { statusMessage, formProps } = useAdminForm(
+    createFilm,
+    () => imdbIdInputElement.current?.focus()
+  );
 
   return (
     <AdminSection title="Add film">
-      <form action={createFilmAction}>
+      <form {...formProps}>
         <FormContent inputRef={imdbIdInputElement} />
       </form>
       {statusMessage && (
