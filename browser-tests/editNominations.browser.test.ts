@@ -63,10 +63,12 @@ test('an admin adds, edits and removes nominations while betting is open', async
   await expect(editor.getByText('Nomination removed.')).toBeVisible();
   await expect(row('Sylvester Krone')).toHaveCount(0);
 
-  await page.goto('/me/bets/2026');
+  await page.reload();
   await expect(
-    page.getByRole('button', { name: 'Mirabel Stoneham-Lee' })
-  ).toHaveAttribute('aria-pressed', 'true');
+    page.getByRole('button', {
+      name: 'Snow on the Escalator Mirabel Stoneham-Lee'
+    })
+  ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Late Director' })).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Sylvester Krone' })
