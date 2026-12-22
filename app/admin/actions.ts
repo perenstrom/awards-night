@@ -9,7 +9,13 @@ import {
   saveAddedNomination,
   saveEditedNomination
 } from '@/lib/changeNominations';
+import {
+  findFilmDetails,
+  previewImport,
+  saveImport
+} from '@/lib/importNominations';
 import { searchFilms as searchFilmsTmdb } from '@/services/tmdb';
+import type { ImportedNomination } from '@/types/nominationImport';
 import { BaseYear, TmdbFilmResult } from '@/types/nominations';
 import { Maybe, Nullable, StatusMessage } from '@/types/utilityTypes';
 import { ERROR_CODES, getError } from '@/utils/errors';
@@ -106,6 +112,33 @@ export const createNominations = async (
   });
 
   updateTag(tags.year(year));
+  return result;
+};
+
+export const previewNominationImport = async (year: number, text: string) => {
+  if (!(await isAdmin())) return;
+
+  return previewImport(year, text);
+};
+
+export const findFilm = async (imdbOrTmdbId: string) => {
+  if (!(await isAdmin())) return;
+
+  return findFilmDetails(imdbOrTmdbId);
+};
+
+export const importNominations = async (
+  year: number,
+  nominations: ImportedNomination[]
+) => {
+  if (!(await isAdmin())) return;
+
+  const { result, hasLinkedCategories } = await saveImport(year, nominations);
+
+  updateTag(tags.films);
+  if (result.success && result.nominationCount > 0) updateTag(tags.year(year));
+  if (hasLinkedCategories) updateTag(tags.categories);
+
   return result;
 };
 

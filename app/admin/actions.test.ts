@@ -77,6 +77,17 @@ const callsWithValidInput: Record<
         nominees: 'Niki Marvin'
       })
     ),
+  previewNominationImport: () =>
+    actions.previewNominationImport(2026, 'Best Picture,Alien'),
+  findFilm: () => actions.findFilm('tt0111161'),
+  importNominations: () =>
+    actions.importNominations(2026, [
+      {
+        categorySlug: 'best-picture',
+        filmImdbId: 'tt0111161',
+        nominee: 'Niki Marvin'
+      }
+    ]),
   addNomination: () =>
     actions.addNomination(
       null,
