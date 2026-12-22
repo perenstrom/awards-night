@@ -29,10 +29,14 @@ export const getFilmByImdb = (
 ): Promise<Nullable<ExternalFilm>> => getFilm(imdbId);
 
 export const searchFilms = (
-  searchString: string
+  searchString: string,
+  releaseYear?: number
 ): Promise<TmdbFilmResult[]> => {
+  const query = encodeURIComponent(searchString);
+  const yearFilter = releaseYear ? `&primary_release_year=${releaseYear}` : '';
+
   return fetch(
-    `${process.env.TMDB_BASE_URL}/search/movie?api_key=${process.env.TMDB_API_KEY}&language=en-US&query=${searchString}`
+    `${process.env.TMDB_BASE_URL}/search/movie?api_key=${process.env.TMDB_API_KEY}&language=en-US&query=${query}${yearFilter}`
   )
     .then((response) => response.json())
     .then((data: MovieSearchResults) => {

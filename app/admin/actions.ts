@@ -46,10 +46,10 @@ export const createFilm = async (
   const imdb = formData.get('imdbId') as string;
   if (!imdb) return;
 
-  const result = await saveFilm(imdb);
+  const { statusMessage } = await saveFilm(imdb);
   updateTag(tags.films);
 
-  return result;
+  return statusMessage;
 };
 
 export const createFilmByTmdb = async (
@@ -61,10 +61,10 @@ export const createFilmByTmdb = async (
   const tmdbId = formData.get('tmdbId') as string;
   if (!tmdbId) return;
 
-  const result = await saveFilmByTmdbId(tmdbId);
+  const { statusMessage } = await saveFilmByTmdbId(tmdbId);
   updateTag(tags.films);
 
-  return result;
+  return statusMessage;
 };
 
 export const searchFilms = async (
