@@ -23,6 +23,13 @@ const expectRedirectHome = (response: NextResponse) => {
   expect(response.headers.get('location')).toBe('http://localhost:3400/');
 };
 
+const expectRedirectToLogin = (response: NextResponse, returnTo: string) => {
+  expect(response.status).toBe(307);
+  expect(response.headers.get('location')).toBe(
+    `http://localhost:3400/auth/login?returnTo=${returnTo}`
+  );
+};
+
 const loggedInOnly = [
   '/me',
   '/me/bets',
@@ -38,12 +45,22 @@ describe('logged out', () => {
   beforeEach(() => logInAs(null));
 
   test.each([...loggedInOnly, ...adminOnly])(
-    'redirects %s to the home page',
+    'redirects %s to login and back',
     async (path) => {
-      expectRedirectHome(await proxy(request(path)));
+      expectRedirectToLogin(
+        await proxy(request(path)),
+        encodeURIComponent(path)
+      );
       expect(auth0.middleware).not.toHaveBeenCalled();
     }
   );
+
+  test('keeps the query string of the requested page in returnTo', async () => {
+    expectRedirectToLogin(
+      await proxy(request('/2026/best-picture?group=1&view=all')),
+      '%2F2026%2Fbest-picture%3Fgroup%3D1%26view%3Dall'
+    );
+  });
 
   test.each(publicPaths)('passes %s to the Auth0 middleware', async (path) => {
     expect(await proxy(request(path))).toBe(middlewareResponse);
