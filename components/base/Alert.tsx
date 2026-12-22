@@ -2,7 +2,7 @@ import { Severity } from '@/types/utilityTypes';
 
 type Props = {
   severity: Severity;
-  message: string;
+  message: React.ReactNode;
 };
 
 export const Alert = (props: Props) => {

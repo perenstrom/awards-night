@@ -17,7 +17,28 @@ export const fakeFilmAddedByImdbId = {
   poster_path: '/ladder-for-the-moon.svg'
 };
 
-export const fakeFilms = [fakeFilm, fakeFilmAddedByImdbId];
+export const fakeImportedFilm = {
+  id: 9004,
+  imdb_id: 'fake-tmdb-film-4',
+  title: 'Salt & Cinder #2',
+  release_date: '2002-10-04',
+  poster_path: '/salt-and-cinder-2.svg'
+};
+
+export const fakeRemakeOutsideWindow = {
+  id: 9005,
+  imdb_id: 'fake-tmdb-film-5',
+  title: 'Salt & Cinder #2: The Remake',
+  release_date: '2019-10-04',
+  poster_path: '/salt-and-cinder-2-remake.svg'
+};
+
+export const fakeFilms = [
+  fakeFilm,
+  fakeFilmAddedByImdbId,
+  fakeRemakeOutsideWindow,
+  fakeImportedFilm
+];
 
 export const fakeFilmWithoutDetails = {
   id: 9003,

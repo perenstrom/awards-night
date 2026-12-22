@@ -5,6 +5,7 @@ import { AddYear } from '@/components/admin/AddYear';
 import { AddFilm } from '@/components/admin/AddFilm';
 import { AddFilmBySearch } from '@/components/admin/AddFilmBySearch';
 import { AddNominations } from '@/components/admin/AddNominations';
+import { ImportNominations } from '@/components/admin/ImportNominations';
 import { isAdmin } from '@/lib/authorization';
 import { Typography } from '@/components/base/Typography';
 import { RevalidateTag } from '@/components/admin/RevalidateTag';
@@ -32,6 +33,7 @@ export default async function Page() {
       <AddFilm />
       <AddFilmBySearch />
       <AddNominations />
+      <ImportNominations />
       <RevalidateTag />
       <GroupAdmin />
     </MainContainer>
