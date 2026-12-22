@@ -51,7 +51,9 @@ export const searchFilms = (
 const formatTmdbFilm = (film: MovieDetails): ExternalFilm => ({
   imdbId: film.imdb_id || '',
   name: film.title || '',
-  poster: `${process.env.TMDB_POSTER_BASE_URL}${film.poster_path}`,
+  poster: film.poster_path
+    ? `${process.env.TMDB_POSTER_BASE_URL}${film.poster_path}`
+    : null,
   releaseDate: film.release_date
 });
 

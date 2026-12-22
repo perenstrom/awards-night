@@ -46,7 +46,7 @@ interface BaseFilm {
 }
 export interface Film extends BaseFilm {
   imdbId: string;
-  poster: string;
+  poster: string | null;
 }
 export type ExternalFilm = Omit<Film, 'id'>;
 export interface TmdbFilmResult extends BaseFilm {
