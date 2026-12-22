@@ -8,7 +8,7 @@ interface Props {
   won: boolean;
   decided: boolean;
   filmName: string;
-  poster: string;
+  poster: string | null;
   nominee: string;
   activeBet?: boolean;
   pressed: boolean;

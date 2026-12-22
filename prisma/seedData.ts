@@ -89,12 +89,12 @@ const film = (
   imdbId: string,
   name: string,
   releaseDate: string,
-  color: string
+  color: string | null
 ) => ({
   imdbId,
   name,
   releaseDate: new Date(releaseDate),
-  posterUrl: poster(color)
+  posterUrl: color && poster(color)
 });
 
 export const films = {
@@ -131,7 +131,7 @@ export const films = {
   ),
   turnip: film('seed-film-7', 'Goodbye, Mister Turnip', '2025-03-28', 'purple'),
   ferry: film('seed-film-8', 'The Last Ferry to Nowhere', '2025-07-11', 'navy'),
-  moths: film('seed-film-9', 'Orchestra of Moths', '2025-10-31', 'sienna')
+  withoutPoster: film('seed-film-9', 'Orchestra of Moths', '2025-10-31', null)
 } satisfies Record<string, Prisma.FilmCreateManyInput>;
 
 const nominate = (
@@ -226,22 +226,22 @@ export const nominations = [
   ...nominate(years.bettingOpen, categories.picture, [
     [25, films.turnip, 'Beatrix Hollander'],
     [26, films.ferry, 'Magnus Tillerby'],
-    [27, films.moths, 'Odile Ravenscar']
+    [27, films.withoutPoster, 'Odile Ravenscar']
   ]),
   ...nominate(years.bettingOpen, categories.director, [
     [28, films.turnip, 'Sylvester Krone'],
     [29, films.ferry, 'Mirabel Stoneham'],
-    [30, films.moths, 'Lazlo Winterbourne']
+    [30, films.withoutPoster, 'Lazlo Winterbourne']
   ]),
   ...nominate(years.bettingOpen, categories.actress, [
     [31, films.turnip, 'Gunhild Amory'],
     [32, films.ferry, 'Celestine Drury'],
-    [33, films.moths, 'Tamsin Eklöv']
+    [33, films.withoutPoster, 'Tamsin Eklöv']
   ]),
   ...nominate(years.bettingOpen, categories.score, [
     [34, films.turnip, 'Reinhold Pascoe'],
     [35, films.ferry, 'Isaura Blomqvist-Hale'],
-    [36, films.moths, 'Crispin Vale']
+    [36, films.withoutPoster, 'Crispin Vale']
   ])
 ] satisfies Prisma.NominationCreateManyInput[];
 

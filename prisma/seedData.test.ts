@@ -161,8 +161,19 @@ describe('seed data', () => {
   });
 
   it('loads no poster over the network', () => {
-    Object.values(films).forEach((film) =>
-      expect(film.posterUrl).toMatch(/^data:image\//)
-    );
+    Object.values(films)
+      .filter((film) => film.posterUrl !== null)
+      .forEach((film) => expect(film.posterUrl).toMatch(/^data:image\//));
+  });
+
+  it('nominates a film without a poster while betting is open', () => {
+    const { imdbId, posterUrl } = films.withoutPoster;
+
+    expect(posterUrl).toBeNull();
+    expect(
+      nominations.some(
+        (n) => n.filmId === imdbId && n.yearId === years.bettingOpen.year
+      )
+    ).toBe(true);
   });
 });

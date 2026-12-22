@@ -1,9 +1,10 @@
 import { BetIcon as BetIconType } from '@/types/nominations';
+import { PosterPlaceholder } from '../PosterPlaceholder';
 import styles from './NominatedFilm.module.css';
 
 interface NominationsProps {
   readonly visible?: boolean;
-  readonly poster: string;
+  readonly poster: string | null;
   readonly title: string;
   readonly nominee?: string;
   readonly bets: BetIconType[];
@@ -27,7 +28,11 @@ export const NominatedFilm: React.FC<NominationsProps> = ({
       }
     >
       <div className={styles.poster}>
-        <img className={styles.image} src={poster} alt={title} />
+        {poster === null ? (
+          <PosterPlaceholder className="w-full aspect-2/3" label={title} />
+        ) : (
+          <img className={styles.image} src={poster} alt={title} />
+        )}
       </div>
       {won && (
         <div className={styles.trophy}>

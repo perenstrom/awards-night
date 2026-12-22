@@ -106,7 +106,7 @@ export const prismaMap = {
     fromPrisma: (filmResponse: PrismaFilm): Film => ({
       imdbId: filmResponse.imdbId,
       name: filmResponse.name,
-      poster: filmResponse.posterUrl || '',
+      poster: filmResponse.posterUrl,
       releaseDate: filmResponse.releaseDate?.toDateString() || ''
     }),
     toPrisma: (film: Film): Prisma.FilmCreateInput => ({

@@ -42,11 +42,11 @@ export type NormalizedCategories = Record<string, Category>;
 
 interface BaseFilm {
   name: string;
-  poster: string;
   releaseDate?: string;
 }
 export interface Film extends BaseFilm {
   imdbId: string;
+  poster: string | null;
 }
 export type ExternalFilm = Omit<Film, 'id'>;
 export interface TmdbFilmResult extends BaseFilm {
