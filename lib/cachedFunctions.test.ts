@@ -1,17 +1,4 @@
 import { cacheLife, cacheTag } from 'next/cache';
-import {
-  ALL_GROUPS_CACHE_KEY,
-  ALL_PLAYERS_CACHE_KEY,
-  BETS_FOR_NOMINATIONS_CACHE_KEY,
-  BETS_FOR_PLAYER_CACHE_KEY,
-  CATEGORIES_CACHE_KEY,
-  FILMS_CACHE_KEY,
-  GROUPS_FOR_PLAYER_CACHE_KEY,
-  PLAYER_BY_AUTH_ID_CACHE_KEY,
-  PLAYERS_WITH_BETS_CACHE_KEY,
-  YEAR_CACHE_KEY,
-  YEARS_CACHE_KEY
-} from '@/lib/cacheTags';
 import { getNominationData } from '@/lib/getNominationData';
 import {
   getBetsForNominations,
@@ -45,65 +32,120 @@ vi.mock('@/lib/prisma', () => {
       category: model(),
       film: model(),
       group: model(),
+      nomination: model(),
       player: model(),
       year: model()
     }
   };
 });
 
-const cachedFunctions: [string, () => Promise<unknown>, string][] = [
-  ['getNominationData', () => getNominationData(2026), YEAR_CACHE_KEY],
+const tagsPerRead = () =>
+  vi
+    .mocked(cacheTag)
+    .mock.calls.map((tags) => tags.filter((tag) => !tag.endsWith('_CACHE_KEY')));
+
+const cachedFunctions: [string, () => Promise<unknown>, string[]][] = [
   [
     'getBetsForNominations',
-    () => getBetsForNominations([1]),
-    BETS_FOR_NOMINATIONS_CACHE_KEY
+    () => getBetsForNominations([1], 2026),
+    ['bets', 'bets:year:2026']
   ],
   [
-    'getBetsForPlayerCached',
-    () => getBetsForPlayerCached(1, 2026),
-    BETS_FOR_PLAYER_CACHE_KEY
+    'getBetsForPlayerCached for one year',
+    () => getBetsForPlayerCached(12, 2026),
+    ['bets', 'bets:player:12']
   ],
-  ['getCategories', () => getCategories([]), CATEGORIES_CACHE_KEY],
-  ['getFilms', () => getFilms([]), FILMS_CACHE_KEY],
+  [
+    'getBetsForPlayerCached for all years',
+    () => getBetsForPlayerCached(12),
+    ['bets', 'bets:player:12']
+  ],
+  ['getCategories', () => getCategories([]), ['categories']],
+  ['getFilms', () => getFilms([]), ['films']],
   [
     'getGroupsForPlayer',
-    () => getGroupsForPlayer(1),
-    GROUPS_FOR_PLAYER_CACHE_KEY
+    () => getGroupsForPlayer(12),
+    ['groups', 'groups:player:12']
   ],
-  ['getAllGroups', () => getAllGroups(), ALL_GROUPS_CACHE_KEY],
-  ['getAllPlayers', () => getAllPlayers(), ALL_PLAYERS_CACHE_KEY],
-  [
-    'getPlayersWithBetsForGroup',
-    () => getPlayersWithBetsForGroup(1),
-    PLAYERS_WITH_BETS_CACHE_KEY
-  ],
-  ['getYears', () => getYears(), YEARS_CACHE_KEY]
+  ['getAllGroups', () => getAllGroups(), ['groups']],
+  ['getAllPlayers', () => getAllPlayers(), ['players']],
+  ['getYears', () => getYears(), ['years']]
 ];
 
-describe('cached functions', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
+beforeEach(() => {
+  vi.clearAllMocks();
+});
 
+describe('cached functions', () => {
   it.each(cachedFunctions)(
-    '%s tags its entry and keeps it until the tag is cleared',
-    async (_name, call, tag) => {
+    '%s tags its entry and keeps it until a tag is cleared',
+    async (_name, call, tags) => {
       await call();
 
-      expect(cacheTag).toHaveBeenCalledWith(tag);
-      expect(cacheLife).toHaveBeenCalledWith('max');
+      expect(tagsPerRead()).toEqual([tags]);
+      expect(cacheLife).toHaveBeenCalledExactlyOnceWith('max');
     }
   );
 });
 
-describe('getPlayerByAuth0Id', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+describe('getNominationData', () => {
+  it('tags a missing year, so creating the year clears it', async () => {
+    await getNominationData(2027);
+
+    expect(tagsPerRead()).toEqual([['years', 'year:2027']]);
+    expect(cacheLife).toHaveBeenCalledExactlyOnceWith('max');
   });
 
-  it('keeps a found player until the tag is cleared', async () => {
+  it("tags the year's own content with the year, and shared categories and films without it", async () => {
+    vi.mocked(prisma.year.findUnique).mockResolvedValueOnce({
+      year: 2026,
+      name: 'Oscars 2026',
+      date: new Date('2026-03-15'),
+      nominations: [],
+      yearsCategories: []
+    } as never);
+
+    await getNominationData(2026);
+
+    expect(tagsPerRead()).toEqual([
+      ['years', 'year:2026'],
+      ['categories'],
+      ['nominations', 'year:2026'],
+      ['films']
+    ]);
+  });
+});
+
+describe('getPlayersWithBetsForGroup', () => {
+  it("tags the group's members and each member's bets", async () => {
+    const player = { name: 'Rolf Regular', bets: [], groups: [] };
+    vi.mocked(prisma.player.findMany).mockResolvedValueOnce([
+      { ...player, id: 12 },
+      { ...player, id: 15 }
+    ] as never);
+
+    await getPlayersWithBetsForGroup(3);
+
+    expect(tagsPerRead().flat()).toEqual([
+      'players',
+      'members:group:3',
+      'bets:player:12',
+      'bets:player:15'
+    ]);
+    expect(cacheLife).toHaveBeenCalledExactlyOnceWith('max');
+  });
+
+  it('tags an empty group, so adding its first member clears it', async () => {
+    await getPlayersWithBetsForGroup(3);
+
+    expect(tagsPerRead().flat()).toEqual(['players', 'members:group:3']);
+  });
+});
+
+describe('getPlayerByAuth0Id', () => {
+  it('keeps a found player until a tag is cleared', async () => {
     vi.mocked(prisma.player.findUnique).mockResolvedValueOnce({
-      id: 1,
+      id: 12,
       auth0UserId: 'auth0|rolf',
       name: 'Rolf Regular',
       groups: []
@@ -111,14 +153,14 @@ describe('getPlayerByAuth0Id', () => {
 
     await getPlayerByAuth0Id('auth0|rolf');
 
-    expect(cacheTag).toHaveBeenCalledWith(PLAYER_BY_AUTH_ID_CACHE_KEY);
+    expect(tagsPerRead().flat()).toEqual(['players', 'groups:player:12']);
     expect(cacheLife).toHaveBeenLastCalledWith('max');
   });
 
   it('keeps a missing player only briefly, since players are added outside the app', async () => {
     await getPlayerByAuth0Id('auth0|unknown');
 
-    expect(cacheTag).toHaveBeenCalledWith(PLAYER_BY_AUTH_ID_CACHE_KEY);
+    expect(tagsPerRead().flat()).toEqual(['players']);
     expect(cacheLife).toHaveBeenLastCalledWith('seconds');
   });
 });

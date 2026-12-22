@@ -1,3 +1,18 @@
+export const tags = {
+  years: 'years',
+  nominations: 'nominations',
+  categories: 'categories',
+  films: 'films',
+  bets: 'bets',
+  groups: 'groups',
+  players: 'players',
+  year: (year: number) => `year:${year}`,
+  betsForYear: (year: number) => `bets:year:${year}`,
+  betsForPlayer: (playerId: number) => `bets:player:${playerId}`,
+  groupsForPlayer: (playerId: number) => `groups:player:${playerId}`,
+  membersOfGroup: (groupId: number) => `members:group:${groupId}`
+};
+
 export const YEAR_CACHE_KEY = 'YEAR_CACHE_KEY';
 export const YEARS_CACHE_KEY = 'YEARS_CACHE_KEY';
 export const CATEGORIES_CACHE_KEY = 'CATEGORIES_CACHE_KEY';

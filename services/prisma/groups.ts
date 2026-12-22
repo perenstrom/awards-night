@@ -5,14 +5,19 @@ import { prismaMap } from '@/services/maps/prismaMap';
 import {
   ALL_GROUPS_CACHE_KEY,
   ALL_PLAYERS_CACHE_KEY,
-  GROUPS_FOR_PLAYER_CACHE_KEY
+  GROUPS_FOR_PLAYER_CACHE_KEY,
+  tags
 } from '@/lib/cacheTags';
 
 export const getGroupsForPlayer = async (
   playerId: number
 ): Promise<Group[]> => {
   'use cache';
-  cacheUntilTagCleared(GROUPS_FOR_PLAYER_CACHE_KEY);
+  cacheUntilTagCleared(
+    GROUPS_FOR_PLAYER_CACHE_KEY,
+    tags.groups,
+    tags.groupsForPlayer(playerId)
+  );
 
   console.log(`Finding groups for player ${playerId}`);
   const result = await prisma.player.findUnique({
@@ -39,7 +44,7 @@ export const getGroupsForPlayer = async (
 
 export const getAllGroups = async (): Promise<Group[]> => {
   'use cache';
-  cacheUntilTagCleared(ALL_GROUPS_CACHE_KEY);
+  cacheUntilTagCleared(ALL_GROUPS_CACHE_KEY, tags.groups);
 
   console.log('Finding all groups');
   const result = await prisma.group.findMany({
@@ -58,7 +63,7 @@ export const getAllGroups = async (): Promise<Group[]> => {
 
 export const getAllPlayers = async (): Promise<Player[]> => {
   'use cache';
-  cacheUntilTagCleared(ALL_PLAYERS_CACHE_KEY);
+  cacheUntilTagCleared(ALL_PLAYERS_CACHE_KEY, tags.players);
 
   console.log('Finding all players');
   const result = await prisma.player.findMany({

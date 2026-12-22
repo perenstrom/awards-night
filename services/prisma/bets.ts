@@ -2,7 +2,8 @@ import { cache } from 'react';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import {
   BETS_FOR_NOMINATIONS_CACHE_KEY,
-  BETS_FOR_PLAYER_CACHE_KEY
+  BETS_FOR_PLAYER_CACHE_KEY,
+  tags
 } from '@/lib/cacheTags';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
@@ -63,10 +64,15 @@ export const getBet = cache(
 );
 
 export const getBetsForNominations = async (
-  nominations: number[]
+  nominations: number[],
+  year: number
 ): Promise<Bet[]> => {
   'use cache';
-  cacheUntilTagCleared(BETS_FOR_NOMINATIONS_CACHE_KEY);
+  cacheUntilTagCleared(
+    BETS_FOR_NOMINATIONS_CACHE_KEY,
+    tags.bets,
+    tags.betsForYear(year)
+  );
 
   console.log('Finding bets for nominations');
 
@@ -116,7 +122,11 @@ export const getBetsForPlayerCached = async (
   year?: number
 ): Promise<Bet[]> => {
   'use cache';
-  cacheUntilTagCleared(BETS_FOR_PLAYER_CACHE_KEY);
+  cacheUntilTagCleared(
+    BETS_FOR_PLAYER_CACHE_KEY,
+    tags.bets,
+    tags.betsForPlayer(playerId)
+  );
 
   return getBetsForPlayer(playerId, year);
 };

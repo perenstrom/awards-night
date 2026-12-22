@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
-import { FILMS_CACHE_KEY } from '@/lib/cacheTags';
+import { FILMS_CACHE_KEY, tags } from '@/lib/cacheTags';
 
 import type { Film } from '@/types/nominations';
 import type { Nullable } from '@/types/utilityTypes';
@@ -25,7 +25,7 @@ export const createFilm = async (film: Film): Promise<Nullable<Film>> => {
 
 export const getFilms = async (films: string[]): Promise<Film[]> => {
   'use cache';
-  cacheUntilTagCleared(FILMS_CACHE_KEY);
+  cacheUntilTagCleared(FILMS_CACHE_KEY, tags.films);
 
   console.log('Getting films');
   const args: Prisma.FilmFindManyArgs =
