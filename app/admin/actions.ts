@@ -5,14 +5,17 @@ import { isAdmin } from '@/lib/authorization';
 import { saveFilm, saveFilmByTmdbId } from '@/lib/saveFilm';
 import { saveNominations } from '@/lib/saveNominations';
 import { searchFilms as searchFilmsTmdb } from '@/services/tmdb';
-import { TmdbFilmResult } from '@/types/nominations';
+import { BaseYear, TmdbFilmResult } from '@/types/nominations';
 import { Maybe, StatusMessage } from '@/types/utilityTypes';
 import { ERROR_CODES, getError } from '@/utils/errors';
 import { createError, createSuccess } from '@/utils/maybeHelper';
 import { tags } from '@/lib/cacheTags';
 import { getNomination, updateNomination } from '@/services/prisma/nominations';
 import { getStatusMessage } from '@/utils/statusMessages';
-import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
+import {
+  getCategoriesWithNominationsForYear,
+  getCategoryWithNominationsForYear
+} from '@/services/prisma/categories';
 import {
   addPlayerToGroup as addPlayerToGroupPrisma,
   createGroup as createGroupPrisma,
@@ -110,6 +113,9 @@ export const setNominationsCount = async (
   return parseInt(nominationCount, 10);
 };
 
+const isInCeremony = (year: BaseYear) =>
+  !year.bettingOpen && !year.awardsFinished;
+
 export const setWinner = async (formData: FormData) => {
   if (!(await isAdmin())) return;
 
@@ -117,11 +123,11 @@ export const setWinner = async (formData: FormData) => {
   if (!rawNominationId) return;
   const nominationId = parseInt(rawNominationId, 10);
 
-  const year = formData.get('year') as string;
-  if (!year) return;
-
   const nomination = await getNomination(nominationId);
   if (!nomination) return;
+
+  const year = await getYear(nomination.year);
+  if (!year || !isInCeremony(year)) return;
 
   const category = await getCategoryWithNominationsForYear(
     nomination.category,
@@ -176,11 +182,22 @@ export const closeYear = async (formData: FormData) => {
 
   const rawYear = formData.get('year') as string;
   if (!rawYear) return;
-  const year = parseInt(rawYear, 10);
 
-  await closeYearPrisma(year);
+  const year = await getYear(parseInt(rawYear, 10));
+  if (!year || !isInCeremony(year)) return;
 
-  updateTag(tags.year(year));
+  const categories = await getCategoriesWithNominationsForYear(
+    year.categories,
+    year.year
+  );
+  const allCategoriesDecided = categories.every(({ nominations }) =>
+    nominations.some((nomination) => nomination.won)
+  );
+  if (!allCategoriesDecided) return;
+
+  await closeYearPrisma(year.year);
+
+  updateTag(tags.year(year.year));
 };
 
 export const closeBetting = async (formData: FormData) => {
@@ -188,11 +205,13 @@ export const closeBetting = async (formData: FormData) => {
 
   const rawYear = formData.get('year') as string;
   if (!rawYear) return;
-  const year = parseInt(rawYear, 10);
 
-  await closeBettingPrisma(year);
+  const year = await getYear(parseInt(rawYear, 10));
+  if (!year?.bettingOpen) return;
 
-  updateTag(tags.year(year));
+  await closeBettingPrisma(year.year);
+
+  updateTag(tags.year(year.year));
 };
 
 export const revalidateTag = async (
