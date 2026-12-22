@@ -39,10 +39,7 @@ vi.mock('@/lib/prisma', () => {
   };
 });
 
-const tagsPerRead = () =>
-  vi
-    .mocked(cacheTag)
-    .mock.calls.map((tags) => tags.filter((tag) => !tag.endsWith('_CACHE_KEY')));
+const tagsPerRead = () => vi.mocked(cacheTag).mock.calls;
 
 const cachedFunctions: [string, () => Promise<unknown>, string[]][] = [
   [

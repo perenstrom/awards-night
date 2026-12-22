@@ -9,18 +9,7 @@ import { TmdbFilmResult } from '@/types/nominations';
 import { Maybe, StatusMessage } from '@/types/utilityTypes';
 import { ERROR_CODES, getError } from '@/utils/errors';
 import { createError, createSuccess } from '@/utils/maybeHelper';
-import {
-  ALL_GROUPS_CACHE_KEY,
-  ALL_PLAYERS_CACHE_KEY,
-  CATEGORIES_CACHE_KEY,
-  FILMS_CACHE_KEY,
-  GROUPS_FOR_PLAYER_CACHE_KEY,
-  NOMINATIONS_CACHE_KEY,
-  PLAYER_BY_AUTH_ID_CACHE_KEY,
-  PLAYERS_WITH_BETS_CACHE_KEY,
-  YEAR_CACHE_KEY,
-  YEARS_CACHE_KEY
-} from '@/lib/cacheTags';
+import { tags } from '@/lib/cacheTags';
 import { getNomination, updateNomination } from '@/services/prisma/nominations';
 import { getStatusMessage } from '@/utils/statusMessages';
 import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
@@ -47,7 +36,7 @@ export const createFilm = async (
   if (!imdb) return;
 
   const result = await saveFilm(imdb);
-  updateTag(FILMS_CACHE_KEY);
+  updateTag(tags.films);
 
   return result;
 };
@@ -62,7 +51,7 @@ export const createFilmByTmdb = async (
   if (!tmdbId) return;
 
   const result = await saveFilmByTmdbId(tmdbId);
-  updateTag(FILMS_CACHE_KEY);
+  updateTag(tags.films);
 
   return result;
 };
@@ -90,23 +79,22 @@ export const createNominations = async (
 ) => {
   if (!(await isAdmin())) return;
 
-  const year = formData.get('year') as string;
+  const rawYear = formData.get('year') as string;
   const category = formData.get('category') as string;
   const films = formData.getAll('films') as string[];
   const nominees = formData.getAll('nominees') as string[];
 
-  if (!category || !year || !films || !nominees) return;
+  if (!category || !rawYear || !films || !nominees) return;
+  const year = parseInt(rawYear, 10);
 
   const result = await saveNominations({
     category,
-    year: parseInt(year, 10),
+    year,
     films,
     nominees
   });
 
-  updateTag(NOMINATIONS_CACHE_KEY);
-  updateTag(YEAR_CACHE_KEY);
-  updateTag(CATEGORIES_CACHE_KEY);
+  updateTag(tags.year(year));
   return result;
 };
 
@@ -180,9 +168,7 @@ export const setWinner = async (formData: FormData) => {
     ]);
   }
 
-  updateTag(NOMINATIONS_CACHE_KEY);
-  updateTag(YEAR_CACHE_KEY);
-  updateTag(CATEGORIES_CACHE_KEY);
+  updateTag(tags.year(nomination.year));
 };
 
 export const closeYear = async (formData: FormData) => {
@@ -194,7 +180,7 @@ export const closeYear = async (formData: FormData) => {
 
   await closeYearPrisma(year);
 
-  updateTag(YEAR_CACHE_KEY);
+  updateTag(tags.year(year));
 };
 
 export const closeBetting = async (formData: FormData) => {
@@ -206,7 +192,7 @@ export const closeBetting = async (formData: FormData) => {
 
   await closeBettingPrisma(year);
 
-  updateTag(YEAR_CACHE_KEY);
+  updateTag(tags.year(year));
 };
 
 export const revalidateTag = async (
@@ -245,7 +231,7 @@ export const createGroup = async (
   try {
     await createGroupPrisma(rawName, rawSlug, ownerId);
 
-    updateTag(ALL_GROUPS_CACHE_KEY);
+    updateTag(tags.groups);
     return getStatusMessage(
       'success',
       `Group "${rawName}" created successfully.`
@@ -255,6 +241,13 @@ export const createGroup = async (
       error instanceof Error ? error.message : 'Failed to create group.';
     return getStatusMessage('error', errorMessage);
   }
+};
+
+const clearGroupMembershipTags = (playerId: number, groupId: number) => {
+  updateTag(tags.groups);
+  updateTag(tags.players);
+  updateTag(tags.membersOfGroup(groupId));
+  updateTag(tags.groupsForPlayer(playerId));
 };
 
 export const addPlayerToGroup = async (
@@ -274,11 +267,7 @@ export const addPlayerToGroup = async (
 
     await addPlayerToGroupPrisma(playerId, groupId);
 
-    updateTag(ALL_GROUPS_CACHE_KEY);
-    updateTag(ALL_PLAYERS_CACHE_KEY);
-    updateTag(GROUPS_FOR_PLAYER_CACHE_KEY);
-    updateTag(PLAYERS_WITH_BETS_CACHE_KEY);
-    updateTag(PLAYER_BY_AUTH_ID_CACHE_KEY);
+    clearGroupMembershipTags(playerId, groupId);
     return getStatusMessage('success', 'Player added to group.');
   } catch (error) {
     const errorMessage =
@@ -310,11 +299,7 @@ export const removePlayerFromGroup = async (
 
     await removePlayerFromGroupPrisma(playerId, groupId);
 
-    updateTag(ALL_GROUPS_CACHE_KEY);
-    updateTag(ALL_PLAYERS_CACHE_KEY);
-    updateTag(GROUPS_FOR_PLAYER_CACHE_KEY);
-    updateTag(PLAYERS_WITH_BETS_CACHE_KEY);
-    updateTag(PLAYER_BY_AUTH_ID_CACHE_KEY);
+    clearGroupMembershipTags(playerId, groupId);
     return getStatusMessage('success', 'Player removed from group.');
   } catch (error) {
     const errorMessage =
@@ -340,7 +325,7 @@ export const deleteGroup = async (
 
     await deleteGroupPrisma(groupId);
 
-    updateTag(ALL_GROUPS_CACHE_KEY);
+    updateTag(tags.groups);
     return getStatusMessage('success', 'Group deleted successfully.');
   } catch (error) {
     const errorMessage =
@@ -406,10 +391,9 @@ export const createYear = async (
       return getStatusMessage('error', 'Failed to create year.');
     }
 
-    updateTag(YEAR_CACHE_KEY);
-    updateTag(YEARS_CACHE_KEY);
-    updateTag(CATEGORIES_CACHE_KEY);
-    updateTag(NOMINATIONS_CACHE_KEY);
+    updateTag(tags.years);
+    updateTag(tags.year(year));
+    updateTag(tags.categories);
 
     return getStatusMessage('success', `Year ${year} created successfully.`);
   } catch (error) {

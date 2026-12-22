@@ -2,11 +2,7 @@ import { cache } from 'react';
 import { cacheLife, cacheTag } from 'next/cache';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { prismaMap } from '@/services/maps/prismaMap';
-import {
-  PLAYER_BY_AUTH_ID_CACHE_KEY,
-  PLAYERS_WITH_BETS_CACHE_KEY,
-  tags
-} from '@/lib/cacheTags';
+import { tags } from '@/lib/cacheTags';
 import { Player } from '@/types/nominations';
 import { Nullable } from '@/types/utilityTypes';
 import prisma from '@/lib/prisma';
@@ -15,11 +11,7 @@ export const getPlayersWithBetsForGroup = async (
   group: number
 ): Promise<Player[]> => {
   'use cache';
-  cacheUntilTagCleared(
-    PLAYERS_WITH_BETS_CACHE_KEY,
-    tags.players,
-    tags.membersOfGroup(group)
-  );
+  cacheUntilTagCleared(tags.players, tags.membersOfGroup(group));
 
   console.log(`Finding players with bets for group ${group}`);
   const result = await prisma.player.findMany({
@@ -69,7 +61,7 @@ export const getPlayerByAuth0Id = async (
   auth0Id: string
 ): Promise<Nullable<Player>> => {
   'use cache';
-  cacheTag(PLAYER_BY_AUTH_ID_CACHE_KEY, tags.players);
+  cacheTag(tags.players);
 
   console.log(`Finding player with auth0id ${auth0Id}`);
   const result = await prisma.player.findUnique({

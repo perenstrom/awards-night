@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { prismaMap } from '@/services/maps/prismaMap';
-import { YEARS_CACHE_KEY, tags } from '@/lib/cacheTags';
+import { tags } from '@/lib/cacheTags';
 import type { Nullable } from '@/types/utilityTypes';
 import type { BaseYear, Year } from '@/types/nominations';
 import prisma from '@/lib/prisma';
@@ -31,7 +31,7 @@ export const getYear = cache(async (year: number): Promise<Nullable<Year>> => {
 
 export const getYears = async (): Promise<BaseYear[]> => {
   'use cache';
-  cacheUntilTagCleared(YEARS_CACHE_KEY, tags.years);
+  cacheUntilTagCleared(tags.years);
 
   console.log('Getting years');
   const result = await prisma.year.findMany({
