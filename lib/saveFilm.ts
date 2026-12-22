@@ -10,6 +10,26 @@ import {
 } from '@/utils/statusMessages';
 import { createFilm, getFilm } from '@/services/prisma/films';
 
+const addFilm = async (filmDetails: Film): Promise<StatusMessage> => {
+  let savedFilm = null;
+  try {
+    savedFilm = await createFilm(filmDetails);
+  } catch (error) {
+    // Error in prisma call
+    console.error(error);
+    return getGenericErrorMessage();
+  }
+
+  if (savedFilm) {
+    // Film successfully saved
+    return getStatusMessage('success', `${savedFilm.name} added.`);
+  } else {
+    // Error in saving
+    console.error('No film returned by save call');
+    return getGenericErrorMessage();
+  }
+};
+
 export const saveFilm = async (imdbId: string): Promise<StatusMessage> => {
   let film: Nullable<Film>;
   try {
@@ -39,23 +59,7 @@ export const saveFilm = async (imdbId: string): Promise<StatusMessage> => {
       );
     }
 
-    let savedFilm = null;
-    try {
-      savedFilm = await createFilm(filmDetails);
-    } catch (error) {
-      // Error in prisma call
-      console.error(error);
-      return getGenericErrorMessage();
-    }
-
-    if (savedFilm) {
-      // Film successfully saved
-      return getStatusMessage('success', `${savedFilm.name} added.`);
-    } else {
-      // Error in saving
-      console.error('No film returned by save call');
-      return getGenericErrorMessage();
-    }
+    return addFilm(filmDetails);
   } else {
     // Film is already in the system
     return getStatusMessage('info', `${film.name} is already added.`);
@@ -95,23 +99,7 @@ export const saveFilmByTmdbId = async (
 
   if (!film) {
     // Film is not already in the system
-    let savedFilm = null;
-    try {
-      savedFilm = await createFilm(filmDetails);
-    } catch (error) {
-      // Error in prisma call
-      console.error(error);
-      return getGenericErrorMessage();
-    }
-
-    if (savedFilm) {
-      // Film successfully saved
-      return getStatusMessage('success', `${savedFilm.name} added.`);
-    } else {
-      // Error in saving
-      console.error('No film returned by save call');
-      return getGenericErrorMessage();
-    }
+    return addFilm(filmDetails);
   } else {
     // Film is already in the system
     return getStatusMessage('info', `${film.name} is already added.`);
