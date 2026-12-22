@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.9.0](https://github.com/perenstrom/awards-night/compare/v4.8.0...v4.9.0) (2026-12-22)
+
+
+### Features
+
+* **admin:** add, edit and remove a category's nominations after they're saved (PER-581) ([#72](https://github.com/perenstrom/awards-night/issues/72)) ([a4a980d](https://github.com/perenstrom/awards-night/commit/a4a980d674b17f892710310d277e2dd0f1fa14a0))
+* **admin:** import a pasted list of nominations from the admin page (PER-591) ([#75](https://github.com/perenstrom/awards-night/issues/75)) ([e5bdb1a](https://github.com/perenstrom/awards-night/commit/e5bdb1afe556b892d6464e1a4ba9941559247e17))
+* **admin:** parse, match and save a pasted import of nominations (PER-590) ([#74](https://github.com/perenstrom/awards-night/issues/74)) ([01e1722](https://github.com/perenstrom/awards-night/commit/01e17228b2f57f810645d859e304c33771e4c085))
+* **auth:** send logged-out visitors to login and back to the page they asked for (PER-561) ([#71](https://github.com/perenstrom/awards-night/issues/71)) ([1167715](https://github.com/perenstrom/awards-night/commit/1167715dca64708718bb81fc60797053a897cb80))
+
+
+### Bug Fixes
+
+* **admin:** clear admin forms only after a successful submit (PER-550) ([#70](https://github.com/perenstrom/awards-night/issues/70)) ([523df4c](https://github.com/perenstrom/awards-night/commit/523df4c3b147aabed0ee76656c4a95ab62be2335))
+* enforce a year's phase rules in the bet, winner and closing actions ([#69](https://github.com/perenstrom/awards-night/issues/69)) ([a9cf6c0](https://github.com/perenstrom/awards-night/commit/a9cf6c01a5ae1982f3c90eebf06da0426d9b2273))
+* show a placeholder when a film has no poster ([#67](https://github.com/perenstrom/awards-night/issues/67)) ([b4f0779](https://github.com/perenstrom/awards-night/commit/b4f0779e1b6fdd7d48abe7fd0b215c287b20ca0b))
+* **tmdb:** encode search titles, accept a release year and return the saved film (PER-589) ([#73](https://github.com/perenstrom/awards-night/issues/73)) ([a674d32](https://github.com/perenstrom/awards-night/commit/a674d324889446ed3a13ff5858583d56cace7608))
+
+
+### Performance Improvements
+
+* **cache:** clear only the cached data a change affects ([#68](https://github.com/perenstrom/awards-night/issues/68)) ([7c6ef29](https://github.com/perenstrom/awards-night/commit/7c6ef2985324e4a019c1c4b016c7ef7139db2b48))
+* give the presentation route a static shell ([#54](https://github.com/perenstrom/awards-night/issues/54)) ([12cd4e2](https://github.com/perenstrom/awards-night/commit/12cd4e23f2f46a52523e366f97d83bbb63887f32))
+* refresh the presentation poller with router.refresh() instead of revalidatePath('/') ([#56](https://github.com/perenstrom/awards-night/issues/56)) ([45bcf99](https://github.com/perenstrom/awards-night/commit/45bcf99411a9f776b33e4906ad3adad7cb158694))
+* replace the empty Suspense fallbacks with content-matching skeletons ([#57](https://github.com/perenstrom/awards-night/issues/57)) ([afd283c](https://github.com/perenstrom/awards-night/commit/afd283c9b269d36236573ba7175cbfcaaea74df8))
+
 ## [4.8.0](https://github.com/perenstrom/awards-night/compare/v4.7.0...v4.8.0) (2026-12-20)
 
 
