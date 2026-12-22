@@ -6,6 +6,10 @@ import { MainContainer } from '@/components/MainContainer';
 import { getNominationData } from '@/lib/getNominationData';
 import { closeBetting, closeYear, setWinner } from '@/app/admin/actions';
 import { NominationList } from '@/components/NominationList';
+import { EditNominations } from '@/components/admin/EditNominations';
+import { getFilms } from '@/services/prisma';
+import { getBetsForNominations } from '@/services/prisma/bets';
+import { getEligibleFilms } from '@/utils/films';
 import { isAdmin } from '@/lib/authorization';
 import { Typography } from '@/components/base/Typography';
 import { Button } from '@/components/ui/button';
@@ -37,7 +41,15 @@ export default async function Page(props: Props) {
 
   const nominationData = await getNominationData(params.data.year);
   if (!nominationData) redirect('/admin');
-  const { year, meta, categories: normalizedCategories } = nominationData;
+  const {
+    year,
+    meta,
+    categories: normalizedCategories,
+    nominations,
+    films
+  } = nominationData;
+  const eligibleFilms = getEligibleFilms(await getFilms([]), year.year);
+  const bets = await getBetsForNominations(year.nominations, year.year);
 
   const completedCategoriesCount = meta.completedCategories;
   const categories = Object.values(normalizedCategories);
@@ -64,6 +76,20 @@ export default async function Page(props: Props) {
         formAction={setWinner}
         nominationData={nominationData}
         actionDisabled={year.bettingOpen || year.awardsFinished}
+        renderCategoryFooter={(category) => (
+          <EditNominations
+            year={year.year}
+            category={category}
+            nominations={category.nominations.map((id) => ({
+              id,
+              film: films[nominations[id].film],
+              nominee: nominations[id].nominee,
+              betCount: bets.filter((bet) => bet.nomination === id).length
+            }))}
+            eligibleFilms={eligibleFilms}
+            bettingOpen={year.bettingOpen}
+          />
+        )}
       />
     </MainContainer>
   );

@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { Nomination as PrismaNomination, Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
-import type { Nomination } from '@/types/nominations';
+import type { Bet, Nomination } from '@/types/nominations';
 import type { PartialBy } from '@/types/utilityTypes';
 import prisma from '@/lib/prisma';
 
@@ -76,4 +76,19 @@ export const updateNomination = async (
     }
     throw error;
   }
+};
+
+export const deleteNominationWithBets = async (
+  nominationId: number
+): Promise<Bet[]> => {
+  console.log('Deleting nomination and its bets');
+  return prisma.$transaction(async (tx) => {
+    const bets = await tx.bet.findMany({ where: { nominationId } });
+    await tx.bet.deleteMany({
+      where: { id: { in: bets.map((bet) => bet.id) } }
+    });
+    await tx.nomination.delete({ where: { id: nominationId } });
+
+    return bets.map((bet) => prismaMap.bet.fromPrisma(bet));
+  });
 };

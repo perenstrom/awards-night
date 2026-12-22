@@ -77,6 +77,23 @@ const callsWithValidInput: Record<
         nominees: 'Niki Marvin'
       })
     ),
+  addNomination: () =>
+    actions.addNomination(
+      null,
+      form({
+        year: '2026',
+        category: 'best-picture',
+        film: 'tt0111161',
+        nominee: 'Niki Marvin'
+      })
+    ),
+  editNomination: () =>
+    actions.editNomination(
+      null,
+      form({ nominationId: '1', film: 'tt0111161', nominee: 'Niki Marvin' })
+    ),
+  removeNomination: () =>
+    actions.removeNomination(null, form({ nominationId: '1' })),
   setNominationsCount: () =>
     actions.setNominationsCount(null, form({ nominationCount: '10' })),
   setWinner: () => actions.setWinner(form({ nominationId: '1' })),

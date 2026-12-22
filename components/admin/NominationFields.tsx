@@ -2,13 +2,7 @@
 
 import { Field, FieldLabel } from '@/components/ui/field';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
+import { FilmSelect } from '@/components/admin/FilmSelect';
 import { Input } from '@/components/ui/input';
 import { Film } from '@/types/nominations';
 
@@ -22,22 +16,12 @@ export const NominationFields = ({ availableFilms, index }: Props) => {
     <AdminFieldRow className="mt-4">
       <Field className="min-w-48 flex-1">
         <FieldLabel htmlFor={`film-${index}`}>Film</FieldLabel>
-        <Select name="films" defaultValue={availableFilms[0]?.imdbId}>
-          <SelectTrigger id={`film-${index}`}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {availableFilms.map((film) => (
-              <SelectItem key={film.imdbId} value={film.imdbId}>
-                {`${film.name}${
-                  film.releaseDate
-                    ? ` (${new Date(film.releaseDate).getFullYear()})`
-                    : ''
-                }`}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <FilmSelect
+          id={`film-${index}`}
+          name="films"
+          films={availableFilms}
+          defaultValue={availableFilms[0]?.imdbId}
+        />
       </Field>
       <Field className="min-w-40 flex-1">
         <FieldLabel htmlFor={`nominee-${index}`}>Nominee</FieldLabel>

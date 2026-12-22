@@ -21,6 +21,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import { Alert } from '@/components/base/Alert';
+import { getEligibleFilms } from '@/utils/films';
 import {
   createNominations,
   setNominationsCount
@@ -119,21 +120,10 @@ export const AddNominationsForm: React.FC<Props> = ({
     }
   }
 
-  const filteredFilms = useMemo(() => {
-    return availableFilms.filter((film) => {
-      if (!film.releaseDate) {
-        return false;
-      }
-
-      const releaseYear = new Date(film.releaseDate).getFullYear();
-
-      return (
-        releaseYear === selectedYear ||
-        releaseYear === selectedYear - 1 ||
-        releaseYear === selectedYear - 2
-      );
-    });
-  }, [availableFilms, selectedYear]);
+  const filteredFilms = useMemo(
+    () => getEligibleFilms(availableFilms, selectedYear),
+    [availableFilms, selectedYear]
+  );
 
   const filteredCategories = useMemo(() => {
     return availableCategories.filter((category) => {
