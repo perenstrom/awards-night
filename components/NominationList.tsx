@@ -17,11 +17,10 @@ export const NominationList: React.FC<{
   playerBetsPending,
   actionDisabled
 }) => {
-  const { year, categories, nominations, films } = nominationData;
+  const { categories, nominations, films } = nominationData;
 
   return (Object.values(categories) as Category[]).map((category) => (
     <form action={formAction} key={category.slug}>
-      <input type="hidden" name="year" value={year.year} />
       <div className="mb-8">
         <Typography variant="h2" color="white">
           {category.name}

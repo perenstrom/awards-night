@@ -12,6 +12,7 @@ import {
 } from '@/services/prisma/bets';
 import { getNomination } from '@/services/prisma/nominations';
 import { getCategoryWithNominationsForYear } from '@/services/prisma/categories';
+import { getYear } from '@/services/prisma/years';
 
 const getNominationCached = async (nominationId: number) => {
   'use cache';
@@ -46,19 +47,19 @@ export const setBet = async (formData: FormData) => {
   if (!rawNominationId) return;
   const nominationId = parseInt(rawNominationId, 10);
 
-  const year = formData.get('year') as string;
-  if (!year) return;
-
   const nomination = await getNominationCached(nominationId);
   if (!nomination) return;
 
+  const year = await getYear(nomination.year);
+  if (!year?.bettingOpen) return;
+
   const category = await getCategoryWithNominationsForYearCached(
     nomination.category,
-    parseInt(year, 10)
+    nomination.year
   );
   if (!category) return;
 
-  const allBets = await getBetsForPlayer(player.id, parseInt(year, 10));
+  const allBets = await getBetsForPlayer(player.id, nomination.year);
 
   const nominationIdsInCategory = category.nominations.map((n) => n.id);
   const betsInCurrentCategory = allBets.filter((b) =>

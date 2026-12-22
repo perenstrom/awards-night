@@ -46,6 +46,19 @@ const databaseCalls = () =>
     .flatMap((model) => Object.values<Mock>(model))
     .flatMap((method) => method.mock.calls);
 
+const mockYear = (phase: { bettingOpen: boolean; awardsFinished: boolean }) =>
+  vi.mocked(prisma.year.findUnique).mockResolvedValue({
+    year: 2026,
+    name: 'Oscars 2026',
+    date: new Date('2026-03-15'),
+    nominations: [],
+    yearsCategories: [],
+    ...phase
+  } as never);
+
+const bettingOpen = { bettingOpen: true, awardsFinished: false };
+const ceremony = { bettingOpen: false, awardsFinished: false };
+
 const callsWithValidInput: Record<
   keyof typeof actions,
   () => Promise<unknown>
@@ -66,7 +79,7 @@ const callsWithValidInput: Record<
     ),
   setNominationsCount: () =>
     actions.setNominationsCount(null, form({ nominationCount: '10' })),
-  setWinner: () => actions.setWinner(form({ nominationId: '1', year: '2026' })),
+  setWinner: () => actions.setWinner(form({ nominationId: '1' })),
   closeYear: () => actions.closeYear(form({ year: '2026' })),
   closeBetting: () => actions.closeBetting(form({ year: '2026' })),
   revalidateTag: () => actions.revalidateTag(null, form({ tag: 'year:2026' })),
@@ -129,6 +142,8 @@ describe('called by an admin', () => {
   beforeEach(() => logInAs({ [isAdminKey]: true }));
 
   it('closeBetting closes betting for the year', async () => {
+    mockYear(bettingOpen);
+
     await callsWithValidInput.closeBetting();
 
     expect(prisma.year.update).toHaveBeenCalledExactlyOnceWith({
@@ -148,6 +163,7 @@ describe('called by an admin', () => {
       won: false,
       decided: false
     };
+    mockYear(ceremony);
     vi.mocked(prisma.nomination.findUnique).mockResolvedValue(nomination);
     vi.mocked(prisma.category.findUnique).mockResolvedValue({
       slug: 'best-picture',
@@ -208,6 +224,9 @@ describe('called by an admin', () => {
   });
 
   it('closeYear clears only that year', async () => {
+    mockYear(ceremony);
+    vi.mocked(prisma.category.findMany).mockResolvedValue([]);
+
     await callsWithValidInput.closeYear();
 
     expect(clearedTags()).toEqual(['year:2026']);

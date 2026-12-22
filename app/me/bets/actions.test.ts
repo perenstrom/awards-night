@@ -24,7 +24,8 @@ vi.mock('@/lib/prisma', () => ({
     },
     category: { findUnique: vi.fn() },
     nomination: { findUnique: vi.fn() },
-    player: { findUnique: vi.fn() }
+    player: { findUnique: vi.fn() },
+    year: { findUnique: vi.fn() }
   }
 }));
 
@@ -38,7 +39,7 @@ const nomination = {
   decided: false
 };
 
-const betOnNomination = () => setBet(form({ nominationId: '1', year: '2026' }));
+const betOnNomination = () => setBet(form({ nominationId: '1' }));
 
 const tagsPerRead = () => vi.mocked(cacheTag).mock.calls;
 
@@ -56,6 +57,15 @@ beforeEach(() => {
     groups: []
   } as never);
   vi.mocked(prisma.nomination.findUnique).mockResolvedValue(nomination);
+  vi.mocked(prisma.year.findUnique).mockResolvedValue({
+    year: 2026,
+    name: 'Oscars 2026',
+    date: new Date('2026-03-15'),
+    bettingOpen: true,
+    awardsFinished: false,
+    nominations: [],
+    yearsCategories: []
+  } as never);
   vi.mocked(prisma.category.findUnique).mockResolvedValue({
     slug: 'best-picture',
     name: 'Best Picture',

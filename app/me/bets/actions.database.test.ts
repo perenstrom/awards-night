@@ -11,12 +11,7 @@ const isRegularsPick = (bet: { playerId: number; nominationId: number }) =>
   bet.playerId === players.regular.id && bet.nominationId === regularsPick;
 
 const betOn = (nominationId: number) =>
-  setBet(
-    form({
-      nominationId: String(nominationId),
-      year: String(years.bettingOpen.year)
-    })
-  );
+  setBet(form({ nominationId: String(nominationId) }));
 
 const allBets = () => prisma.bet.findMany({ orderBy: { id: 'asc' } });
 
@@ -64,5 +59,72 @@ describe('setBet', () => {
     await betOn(actressNominee);
 
     expect(await allBets()).toEqual(bets);
+  });
+
+  it.each([
+    {
+      phase: 'Ceremony',
+      change: 'place',
+      player: players.withoutBets,
+      nominationId: 13
+    },
+    {
+      phase: 'Ceremony',
+      change: 'move',
+      player: players.regular,
+      nominationId: 13
+    },
+    {
+      phase: 'Ceremony',
+      change: 'remove',
+      player: players.regular,
+      nominationId: 14
+    },
+    {
+      phase: 'Finished',
+      change: 'place',
+      player: players.withoutBets,
+      nominationId: 2
+    },
+    {
+      phase: 'Finished',
+      change: 'move',
+      player: players.regular,
+      nominationId: 2
+    },
+    {
+      phase: 'Finished',
+      change: 'remove',
+      player: players.regular,
+      nominationId: 1
+    }
+  ])(
+    'does not $change a bet in a year that is $phase',
+    async ({ player, nominationId }) => {
+      logInAs({ sub: player.auth0UserId });
+
+      await betOn(nominationId);
+
+      expect(await allBets()).toEqual(bets);
+    }
+  );
+
+  it("uses the nomination's own year, whatever year is sent with the form", async () => {
+    logInAs({ sub: players.regular.auth0UserId });
+
+    await setBet(
+      form({
+        nominationId: String(otherInSameCategory),
+        year: String(years.ceremony.year)
+      })
+    );
+
+    expect(await allBets()).toEqual(
+      bets.map((bet) =>
+        isRegularsPick(bet)
+          ? { ...bet, nominationId: otherInSameCategory }
+          : bet
+      )
+    );
   });
 });
