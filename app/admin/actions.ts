@@ -4,14 +4,22 @@ import { updateTag } from 'next/cache';
 import { isAdmin } from '@/lib/authorization';
 import { saveFilm, saveFilmByTmdbId } from '@/lib/saveFilm';
 import { saveNominations } from '@/lib/saveNominations';
+import {
+  deleteSavedNomination,
+  saveAddedNomination,
+  saveEditedNomination
+} from '@/lib/changeNominations';
 import { searchFilms as searchFilmsTmdb } from '@/services/tmdb';
 import { BaseYear, TmdbFilmResult } from '@/types/nominations';
-import { Maybe, StatusMessage } from '@/types/utilityTypes';
+import { Maybe, Nullable, StatusMessage } from '@/types/utilityTypes';
 import { ERROR_CODES, getError } from '@/utils/errors';
 import { createError, createSuccess } from '@/utils/maybeHelper';
 import { tags } from '@/lib/cacheTags';
-import { getNomination, updateNomination } from '@/services/prisma/nominations';
-import { getStatusMessage } from '@/utils/statusMessages';
+import {
+  getNomination,
+  updateNomination
+} from '@/services/prisma/nominations';
+import { getGenericErrorMessage, getStatusMessage } from '@/utils/statusMessages';
 import {
   getCategoriesWithNominationsForYear,
   getCategoryWithNominationsForYear
@@ -99,6 +107,71 @@ export const createNominations = async (
 
   updateTag(tags.year(year));
   return result;
+};
+
+export const addNomination = async (
+  previousState: Nullable<StatusMessage>,
+  formData: FormData
+) => {
+  if (!(await isAdmin())) return;
+
+  const rawYear = formData.get('year') as string;
+  const category = formData.get('category') as string;
+  const film = formData.get('film') as string;
+  const nominee = ((formData.get('nominee') as string) ?? '').trim();
+  if (!rawYear || !category || !film) return;
+  const year = parseInt(rawYear, 10);
+
+  const result = await saveAddedNomination({ year, category, film, nominee });
+  if (result.severity === 'success') updateTag(tags.year(year));
+
+  return result;
+};
+
+export const editNomination = async (
+  previousState: Nullable<StatusMessage>,
+  formData: FormData
+) => {
+  if (!(await isAdmin())) return;
+
+  const rawNominationId = formData.get('nominationId') as string;
+  const film = formData.get('film') as string | null;
+  const nominee = formData.get('nominee') as string | null;
+  if (!rawNominationId || nominee === null) return;
+
+  const nomination = await getNomination(parseInt(rawNominationId, 10));
+  if (!nomination) return getGenericErrorMessage();
+
+  const result = await saveEditedNomination(nomination, {
+    film: film || nomination.film,
+    nominee: nominee.trim()
+  });
+  if (result.severity === 'success') updateTag(tags.year(nomination.year));
+
+  return result;
+};
+
+export const removeNomination = async (
+  previousState: Nullable<StatusMessage>,
+  formData: FormData
+) => {
+  if (!(await isAdmin())) return;
+
+  const rawNominationId = formData.get('nominationId') as string;
+  if (!rawNominationId) return;
+
+  const nomination = await getNomination(parseInt(rawNominationId, 10));
+  if (!nomination) return getGenericErrorMessage();
+
+  const { statusMessage, deletedBets } =
+    await deleteSavedNomination(nomination);
+  if (statusMessage.severity === 'success') {
+    updateTag(tags.year(nomination.year));
+    updateTag(tags.betsForYear(nomination.year));
+    deletedBets.forEach((bet) => updateTag(tags.betsForPlayer(bet.player)));
+  }
+
+  return statusMessage;
 };
 
 export const setNominationsCount = async (

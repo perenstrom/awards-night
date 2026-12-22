@@ -10,18 +10,20 @@ export const NominationList: React.FC<{
   playerBets?: Bet[];
   playerBetsPending?: boolean;
   actionDisabled: boolean;
+  renderCategoryFooter?: (category: Category) => React.ReactNode;
 }> = async ({
   formAction,
   nominationData,
   playerBets,
   playerBetsPending,
-  actionDisabled
+  actionDisabled,
+  renderCategoryFooter
 }) => {
   const { categories, nominations, films } = nominationData;
 
   return (Object.values(categories) as Category[]).map((category) => (
-    <form action={formAction} key={category.slug}>
-      <div className="mb-8">
+    <div className="mb-8" key={category.slug}>
+      <form action={formAction}>
         <Typography variant="h2" color="white">
           {category.name}
         </Typography>
@@ -49,7 +51,8 @@ export const NominationList: React.FC<{
             );
           })}
         </ul>
-      </div>
-    </form>
+      </form>
+      {renderCategoryFooter?.(category)}
+    </div>
   ));
 };

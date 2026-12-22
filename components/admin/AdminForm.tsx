@@ -8,6 +8,7 @@ interface Props {
   action: AdminAction;
   onResult: (statusMessage: Nullable<StatusMessage>) => void;
   confirmation?: string;
+  label?: string;
   className?: string;
   children: React.ReactNode;
 }
@@ -16,6 +17,7 @@ export const AdminForm: React.FC<Props> = ({
   action,
   onResult,
   confirmation,
+  label,
   className,
   children
 }) => {
@@ -35,6 +37,7 @@ export const AdminForm: React.FC<Props> = ({
         }
         formProps.onSubmit(event);
       }}
+      aria-label={label}
       className={className}
     >
       {children}
