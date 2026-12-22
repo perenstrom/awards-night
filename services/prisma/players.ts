@@ -2,10 +2,7 @@ import { cache } from 'react';
 import { cacheLife, cacheTag } from 'next/cache';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { prismaMap } from '@/services/maps/prismaMap';
-import {
-  PLAYER_BY_AUTH_ID_CACHE_KEY,
-  PLAYERS_WITH_BETS_CACHE_KEY
-} from '@/lib/cacheTags';
+import { tags } from '@/lib/cacheTags';
 import { Player } from '@/types/nominations';
 import { Nullable } from '@/types/utilityTypes';
 import prisma from '@/lib/prisma';
@@ -14,7 +11,7 @@ export const getPlayersWithBetsForGroup = async (
   group: number
 ): Promise<Player[]> => {
   'use cache';
-  cacheUntilTagCleared(PLAYERS_WITH_BETS_CACHE_KEY);
+  cacheUntilTagCleared(tags.players, tags.membersOfGroup(group));
 
   console.log(`Finding players with bets for group ${group}`);
   const result = await prisma.player.findMany({
@@ -34,6 +31,7 @@ export const getPlayersWithBetsForGroup = async (
   if (!result || result.length === 0) {
     return [];
   } else {
+    cacheTag(...result.map((player) => tags.betsForPlayer(player.id)));
     return result.map((player) => prismaMap.playerWithBets.fromPrisma(player));
   }
 };
@@ -63,7 +61,7 @@ export const getPlayerByAuth0Id = async (
   auth0Id: string
 ): Promise<Nullable<Player>> => {
   'use cache';
-  cacheTag(PLAYER_BY_AUTH_ID_CACHE_KEY);
+  cacheTag(tags.players);
 
   console.log(`Finding player with auth0id ${auth0Id}`);
   const result = await prisma.player.findUnique({
@@ -80,6 +78,7 @@ export const getPlayerByAuth0Id = async (
     return null;
   }
 
+  cacheTag(tags.groupsForPlayer(result.id));
   cacheLife('max');
   return prismaMap.playerWithGroups.fromPrisma(result);
 };

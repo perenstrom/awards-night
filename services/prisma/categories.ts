@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
-import { CATEGORIES_CACHE_KEY } from '@/lib/cacheTags';
+import { tags } from '@/lib/cacheTags';
 import { Prisma } from '@prisma/generated';
 import { prismaMap } from '@/services/maps/prismaMap';
 import type { Category, Nomination } from '@/types/nominations';
@@ -38,7 +38,7 @@ export const getCategories = async (
   categories: string[]
 ): Promise<Category[]> => {
   'use cache';
-  cacheUntilTagCleared(CATEGORIES_CACHE_KEY);
+  cacheUntilTagCleared(tags.categories);
 
   console.log('Getting categories');
   const args: Prisma.CategoryFindManyArgs =

@@ -39,6 +39,8 @@ vi.mock('@/lib/prisma', () => {
 
 const fetchMock = vi.fn();
 
+const clearedTags = () => vi.mocked(updateTag).mock.calls.flat();
+
 const databaseCalls = () =>
   Object.values(prisma)
     .flatMap((model) => Object.values<Mock>(model))
@@ -67,8 +69,7 @@ const callsWithValidInput: Record<
   setWinner: () => actions.setWinner(form({ nominationId: '1', year: '2026' })),
   closeYear: () => actions.closeYear(form({ year: '2026' })),
   closeBetting: () => actions.closeBetting(form({ year: '2026' })),
-  revalidateTag: () =>
-    actions.revalidateTag(null, form({ tag: 'YEAR_CACHE_KEY' })),
+  revalidateTag: () => actions.revalidateTag(null, form({ tag: 'year:2026' })),
   createGroup: () =>
     actions.createGroup(
       null,
@@ -134,7 +135,7 @@ describe('called by an admin', () => {
       where: { year: 2026 },
       data: { bettingOpen: false }
     });
-    expect(updateTag).toHaveBeenCalledWith('YEAR_CACHE_KEY');
+    expect(clearedTags()).toEqual(['year:2026']);
   });
 
   it('setWinner marks the winner and decides the whole category', async () => {
@@ -166,24 +167,27 @@ describe('called by an admin', () => {
       where: { id: 2 },
       data: { decided: true }
     });
-    expect(updateTag).toHaveBeenCalledWith('NOMINATIONS_CACHE_KEY');
+    expect(clearedTags()).toEqual(['year:2026']);
   });
 
-  it('createYear clears the cached year list', async () => {
+  it('createYear clears the year lists, the year and the categories', async () => {
     vi.mocked(prisma.year.create).mockResolvedValue({ year: 2026 } as never);
 
     await callsWithValidInput.createYear();
 
-    expect(updateTag).toHaveBeenCalledWith('YEARS_CACHE_KEY');
+    expect(clearedTags()).toEqual(['years', 'year:2026', 'categories']);
   });
 
   it('addPlayerToGroup clears the cached group memberships', async () => {
     await callsWithValidInput.addPlayerToGroup();
 
     expect(prisma.playerToGroup.create).toHaveBeenCalledOnce();
-    expect(updateTag).toHaveBeenCalledWith('GROUPS_FOR_PLAYER_CACHE_KEY');
-    expect(updateTag).toHaveBeenCalledWith('PLAYERS_WITH_BETS_CACHE_KEY');
-    expect(updateTag).toHaveBeenCalledWith('PLAYER_BY_AUTH_ID_CACHE_KEY');
+    expect(clearedTags()).toEqual([
+      'groups',
+      'players',
+      'members:group:2',
+      'groups:player:1'
+    ]);
   });
 
   it('removePlayerFromGroup clears the cached group memberships', async () => {
@@ -195,8 +199,58 @@ describe('called by an admin', () => {
     await callsWithValidInput.removePlayerFromGroup();
 
     expect(prisma.playerToGroup.delete).toHaveBeenCalledOnce();
-    expect(updateTag).toHaveBeenCalledWith('GROUPS_FOR_PLAYER_CACHE_KEY');
-    expect(updateTag).toHaveBeenCalledWith('PLAYERS_WITH_BETS_CACHE_KEY');
-    expect(updateTag).toHaveBeenCalledWith('PLAYER_BY_AUTH_ID_CACHE_KEY');
+    expect(clearedTags()).toEqual([
+      'groups',
+      'players',
+      'members:group:2',
+      'groups:player:1'
+    ]);
+  });
+
+  it('closeYear clears only that year', async () => {
+    await callsWithValidInput.closeYear();
+
+    expect(clearedTags()).toEqual(['year:2026']);
+  });
+
+  it('createNominations clears only that year', async () => {
+    await callsWithValidInput.createNominations();
+
+    expect(clearedTags()).toEqual(['year:2026']);
+  });
+
+  it.each(['createFilm', 'createFilmByTmdb'] as const)(
+    '%s clears the films',
+    async (action) => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      await callsWithValidInput[action]();
+
+      expect(clearedTags()).toEqual(['films']);
+    }
+  );
+
+  it('createGroup clears the groups', async () => {
+    vi.mocked(prisma.group.findUnique).mockResolvedValue(null);
+    vi.mocked(prisma.player.findUnique).mockResolvedValue({ id: 1 } as never);
+    vi.mocked(prisma.group.create).mockResolvedValue({ id: 2 } as never);
+
+    await callsWithValidInput.createGroup();
+
+    expect(clearedTags()).toEqual(['groups']);
+  });
+
+  it('deleteGroup clears the groups', async () => {
+    vi.mocked(prisma.playerToGroup.findMany).mockResolvedValue([]);
+
+    await callsWithValidInput.deleteGroup();
+
+    expect(clearedTags()).toEqual(['groups']);
+  });
+
+  it('revalidateTag clears the tag the admin typed', async () => {
+    await callsWithValidInput.revalidateTag();
+
+    expect(clearedTags()).toEqual(['year:2026']);
   });
 });

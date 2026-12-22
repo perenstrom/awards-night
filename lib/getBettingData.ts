@@ -50,7 +50,10 @@ export const getBettingData = cache(
     const { bettingOpen } = nominationData.year;
 
     const players = await getPlayersWithBetsForGroup(group);
-    const bets = await getBetsForNominations(nominationData.year.nominations);
+    const bets = await getBetsForNominations(
+      nominationData.year.nominations,
+      nominationData.year.year
+    );
 
     const betIds = bets.map((b) => b.id);
     players.forEach((player) => {

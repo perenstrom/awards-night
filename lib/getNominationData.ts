@@ -1,10 +1,6 @@
 import { cache } from 'react';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
-import {
-  FILMS_CACHE_KEY,
-  NOMINATIONS_CACHE_KEY,
-  YEAR_CACHE_KEY
-} from '@/lib/cacheTags';
+import { tags } from '@/lib/cacheTags';
 import {
   getCategories,
   getFilm,
@@ -24,14 +20,14 @@ import { calculateCompletedCategories } from '@/utils/nominations';
 
 const getYear = async (year: number) => {
   'use cache';
-  cacheUntilTagCleared(YEAR_CACHE_KEY);
+  cacheUntilTagCleared(tags.years, tags.year(year));
 
   return prismaGetYear(year);
 };
 
-const getNominations = async (nominationIDs: number[]) => {
+const getNominations = async (nominationIDs: number[], year: number) => {
   'use cache';
-  cacheUntilTagCleared(NOMINATIONS_CACHE_KEY);
+  cacheUntilTagCleared(tags.nominations, tags.year(year));
 
   const unfilteredNominations = await Promise.all(
     nominationIDs.map((nom) => getNomination(nom))
@@ -42,7 +38,7 @@ const getNominations = async (nominationIDs: number[]) => {
 
 const getFilms = async (ids: string[]) => {
   'use cache';
-  cacheUntilTagCleared(FILMS_CACHE_KEY);
+  cacheUntilTagCleared(tags.films);
 
   const films = await Promise.all(ids.map((id) => getFilm(id)));
   return films.filter((f) => !!f);
@@ -59,7 +55,7 @@ export const getNominationData = cache(
       normalizedCategories[c.slug] = c;
     });
 
-    const nominations = await getNominations(yearData.nominations);
+    const nominations = await getNominations(yearData.nominations, year);
 
     const normalizedNominations: NormalizedNominations = {};
     nominations.forEach((n) => {

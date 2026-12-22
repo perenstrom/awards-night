@@ -1,15 +1,9 @@
 'use server';
 
-import { updateTag } from 'next/cache';
+import { cacheLife, cacheTag, updateTag } from 'next/cache';
 import { cacheUntilTagCleared } from '@/lib/cacheUntilTagCleared';
 import { getLoggedInPlayer } from '@/lib/player';
-import {
-  BETS_FOR_NOMINATIONS_CACHE_KEY,
-  BETS_FOR_PLAYER_CACHE_KEY,
-  CATEGORIES_CACHE_KEY,
-  NOMINATIONS_CACHE_KEY,
-  PLAYERS_WITH_BETS_CACHE_KEY
-} from '@/lib/cacheTags';
+import { tags } from '@/lib/cacheTags';
 import {
   createBet,
   deleteBet,
@@ -21,9 +15,17 @@ import { getCategoryWithNominationsForYear } from '@/services/prisma/categories'
 
 const getNominationCached = async (nominationId: number) => {
   'use cache';
-  cacheUntilTagCleared(NOMINATIONS_CACHE_KEY);
+  cacheTag(tags.nominations);
 
-  return getNomination(nominationId);
+  const nomination = await getNomination(nominationId);
+  if (!nomination) {
+    cacheLife('seconds');
+    return null;
+  }
+
+  cacheTag(tags.year(nomination.year));
+  cacheLife('max');
+  return nomination;
 };
 
 const getCategoryWithNominationsForYearCached = async (
@@ -31,7 +33,7 @@ const getCategoryWithNominationsForYearCached = async (
   year: number
 ) => {
   'use cache';
-  cacheUntilTagCleared(NOMINATIONS_CACHE_KEY, CATEGORIES_CACHE_KEY);
+  cacheUntilTagCleared(tags.nominations, tags.categories, tags.year(year));
 
   return getCategoryWithNominationsForYear(category, year);
 };
@@ -87,7 +89,6 @@ export const setBet = async (formData: FormData) => {
     });
   }
 
-  updateTag(PLAYERS_WITH_BETS_CACHE_KEY);
-  updateTag(BETS_FOR_PLAYER_CACHE_KEY);
-  updateTag(BETS_FOR_NOMINATIONS_CACHE_KEY);
+  updateTag(tags.betsForPlayer(player.id));
+  updateTag(tags.betsForYear(nomination.year));
 };

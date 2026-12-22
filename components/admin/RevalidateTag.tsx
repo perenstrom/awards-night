@@ -5,11 +5,16 @@ import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Alert } from '@/components/base/Alert';
 import { AdminSection } from '@/components/admin/AdminSection';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
+import { tags } from '@/lib/cacheTags';
 import { revalidateTag } from '../../app/admin/actions';
+
+const typeWideTags = Object.values(tags).filter(
+  (tag) => typeof tag === 'string'
+);
 
 const FormContent: React.FC<{
   inputRef: RefObject<HTMLInputElement | null>;
@@ -21,7 +26,12 @@ const FormContent: React.FC<{
       <AdminFieldRow>
         <Field className="min-w-48 max-w-md flex-1">
           <FieldLabel htmlFor="tag">Tag</FieldLabel>
-          <Input ref={inputRef} id="tag" name="tag" />
+          <Input
+            ref={inputRef}
+            id="tag"
+            name="tag"
+            aria-describedby="tag-hint"
+          />
         </Field>
         <Button
           name="action"
@@ -33,6 +43,11 @@ const FormContent: React.FC<{
         </Button>
         {pending && <Spinner className="size-8" />}
       </AdminFieldRow>
+      <FieldDescription id="tag-hint" className="last:mt-2">
+        Type-wide tags: {typeWideTags.join(', ')}. For one owner&apos;s data,
+        use {'<data>:<owner>:<id>'}, such as bets:player:12. For one year&apos;s
+        nominations and winners, use year:2026.
+      </FieldDescription>
     </>
   );
 };
