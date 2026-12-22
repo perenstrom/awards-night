@@ -1,9 +1,14 @@
 import type { Film } from '@/types/nominations';
 
-export const getEligibleFilms = (films: Film[], year: number) =>
-  films.filter((film) => {
-    if (!film.releaseDate) return false;
+export const isEligibleFilm = (
+  { releaseDate }: Pick<Film, 'releaseDate'>,
+  year: number
+) => {
+  if (!releaseDate) return false;
 
-    const releaseYear = new Date(film.releaseDate).getFullYear();
-    return releaseYear <= year && releaseYear >= year - 2;
-  });
+  const releaseYear = new Date(releaseDate).getFullYear();
+  return releaseYear <= year && releaseYear >= year - 2;
+};
+
+export const getEligibleFilms = (films: Film[], year: number) =>
+  films.filter((film) => isEligibleFilm(film, year));
