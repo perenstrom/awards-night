@@ -5,7 +5,7 @@ import { Group, Player } from '@/types/nominations';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { AdminAction, useAdminForm } from '@/components/admin/useAdminForm';
+import { AdminForm } from '@/components/admin/AdminForm';
 import { AdminFieldRow } from '@/components/admin/AdminFieldRow';
 import { Card, CardContent } from '@/components/ui/card';
 import { Alert } from '@/components/base/Alert';
@@ -24,38 +24,6 @@ import {
   deleteGroup,
   removePlayerFromGroup
 } from '@/app/admin/actions';
-
-const GroupForm: React.FC<{
-  action: AdminAction;
-  onResult: (statusMessage: Nullable<StatusMessage>) => void;
-  confirmation?: string;
-  className?: string;
-  children: React.ReactNode;
-}> = ({ action, onResult, confirmation, className, children }) => {
-  const { formProps } = useAdminForm(
-    async (previousState, formData) => {
-      const result = await action(previousState, formData);
-      onResult(result);
-      return result;
-    }
-  );
-
-  return (
-    <form
-      {...formProps}
-      onSubmit={(event) => {
-        if (confirmation && !confirm(confirmation)) {
-          event.preventDefault();
-          return;
-        }
-        formProps.onSubmit(event);
-      }}
-      className={className}
-    >
-      {children}
-    </form>
-  );
-};
 
 interface Props {
   groups: Group[];
@@ -81,7 +49,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
           <h3 className="mb-2 text-base font-semibold text-card-foreground">
             Create New Group
           </h3>
-          <GroupForm action={createGroup} onResult={setStatusMessage}>
+          <AdminForm action={createGroup} onResult={setStatusMessage}>
             <AdminFieldRow>
               <Field className="min-w-40 flex-1">
                 <FieldLabel htmlFor="group-name">Group Name</FieldLabel>
@@ -110,7 +78,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
                 <Button type="submit">Create</Button>
               </div>
             </AdminFieldRow>
-          </GroupForm>
+          </AdminForm>
         </div>
 
         {statusMessage && (
@@ -149,7 +117,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
                         </p>
                       </div>
                       {groupMembers.length === 0 && (
-                        <GroupForm
+                        <AdminForm
                           action={deleteGroup}
                           onResult={setStatusMessage}
                         >
@@ -157,7 +125,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
                           <Button type="submit" variant="destructive" size="sm">
                             Delete Group
                           </Button>
-                        </GroupForm>
+                        </AdminForm>
                       )}
                     </div>
 
@@ -175,7 +143,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
                               <span className="text-sm text-card-foreground">
                                 {member.name}
                               </span>
-                              <GroupForm
+                              <AdminForm
                                 action={removePlayerFromGroup}
                                 onResult={setStatusMessage}
                                 confirmation="Are you sure you want to remove this player? They must remain in at least one group."
@@ -198,7 +166,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
                                 >
                                   ✕
                                 </Button>
-                              </GroupForm>
+                              </AdminForm>
                             </div>
                           ))}
                         </div>
@@ -206,7 +174,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
                     )}
 
                     {playersNotInGroup.length > 0 && (
-                      <GroupForm
+                      <AdminForm
                         action={addPlayerToGroup}
                         onResult={setStatusMessage}
                         className="flex flex-wrap items-end gap-2"
@@ -236,7 +204,7 @@ export const GroupAdminClient: React.FC<Props> = ({ groups, players }) => {
                           </Select>
                         </Field>
                         <Button type="submit">Add Player</Button>
-                      </GroupForm>
+                      </AdminForm>
                     )}
                   </CardContent>
                 </Card>
